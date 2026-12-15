@@ -351,6 +351,8 @@ export default function Pricing({ onOpenModal }: PricingProps) {
               <img
                 src={PRICING_IMAGES[picType]![currentDrones]}
                 alt={`${picType} formation with ${currentDrones} drones`}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover block z-10 pointer-events-none"
               />
             ) : (

@@ -213,9 +213,13 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
                 onClick={() => handleCardClick(show)}
               >
                 <div className="show-card-bg absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
-                  <div
-                    className="w-full h-full bg-contain bg-center bg-black/90 bg-no-repeat p-2"
-                    style={{ backgroundImage: `url('${show.src}')` }}
+                  {/* A real img with lazy loading: the browser fetches each picture only when its card nears the screen. */}
+                  <img
+                    src={show.src}
+                    alt={`${show.name} by FLYBIT Dynamics`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain object-center bg-black/90 p-2 block"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:via-black/20 transition-colors duration-500" />
                 </div>

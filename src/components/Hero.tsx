@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { preload } from 'react-dom';
 import { mapPublicAssets } from '@/lib/public-assets';
 
 const HERO_IMAGES = mapPublicAssets([
@@ -27,6 +28,13 @@ interface HeroProps {
 export default function Hero({ onOpenModal }: HeroProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
+  // Highest slide shown so far. Only slides up to one ahead of it get their picture,
+  // so the page downloads 2 images at first instead of all 15.
+  const [furthest, setFurthest] = useState(0);
+
+  // Ask the browser for the first picture straight away, before the script runs.
+  preload(HERO_IMAGES[0], { as: 'image', fetchPriority: 'high' });
+
 
   // Extend images array with a clone of the first image for seamless looping
   const extendedImages = [...HERO_IMAGES, HERO_IMAGES[0]];
@@ -34,6 +42,8 @@ export default function Hero({ onOpenModal }: HeroProps) {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentIndex((prev) => prev + 1);
+      // One slide further each tick; it never shrinks, so seen slides keep their picture.
+      setFurthest((f) => Math.min(f + 1, HERO_IMAGES.length - 1));
     }, 4000); // Hold for 4 seconds
     return () => clearInterval(interval);
   }, []);
@@ -69,7 +79,9 @@ export default function Hero({ onOpenModal }: HeroProps) {
               key={idx}
               className="flex-shrink-0 w-full h-full"
               style={{
-                backgroundImage: `url('${src}')`,
+                // The last slide is a copy of the first, already downloaded.
+                backgroundImage:
+                  idx <= furthest + 1 || idx === extendedImages.length - 1 ? `url('${src}')` : undefined,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center 35%',
               }}

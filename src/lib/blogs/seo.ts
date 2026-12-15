@@ -71,9 +71,53 @@ export function buildFAQPageJsonLd(blog: BlogPost) {
   };
 }
 
+const TITLE_MAX = 60;
+const TITLE_WHOLE_MAX = 70;
+const DESCRIPTION_MAX = 160;
+
+/** Cut text at the last word break that fits, without a dangling joining word or comma. */
+function cutAtWord(text: string, max: number): string {
+  if (text.length <= max) return text;
+  let cut = text.slice(0, max + 1);
+  cut = cut.slice(0, cut.lastIndexOf(' ')).trim();
+  return cut.replace(/[\s,;:–—-]+(and|or|for|of|the|a|an|to|in|with|&)?$/i, '').replace(/[\s,;:–—-]+$/, '');
+}
+
+/** Search result title: the post's own words first, the brand only when it still fits in ~60 characters. */
+export function blogSearchTitle(raw: string): string {
+  const t = raw.trim().replace(/[.\s]+$/, '');
+  for (const suffix of [' | FLYBIT Dynamics Blog', ' | FLYBIT']) {
+    if (t.length + suffix.length <= TITLE_MAX) return t + suffix;
+  }
+  // A whole title a little over 60 reads better in results than one cut mid-phrase.
+  if (t.length <= TITLE_WHOLE_MAX) return t;
+  // Long title with a main part before a dash or colon: keep that part whole.
+  const head = t.split(/\s[–—-]\s|:\s/)[0].trim();
+  if (head.length >= 20 && head.length < t.length) return blogSearchTitle(head);
+  return cutAtWord(t, TITLE_MAX);
+}
+
+/** Search result description: whole sentences up to ~160 characters, else a clean cut with an ellipsis. */
+export function blogSearchDescription(raw: string): string {
+  const d = (raw || '').replace(/\s+/g, ' ').trim();
+  if (d.length <= DESCRIPTION_MAX) return d;
+  const sentences = d.match(/[^.!?]+[.!?]+/g) || [];
+  let out = '';
+  for (const s of sentences) {
+    const next = (out + s).trim();
+    if (next.length > DESCRIPTION_MAX) break;
+    out = next + ' ';
+  }
+  out = out.trim();
+  if (out.length >= 110) return out;
+  return cutAtWord(d, DESCRIPTION_MAX - 1) + '…';
+}
+
 export function buildBlogMetadata(blog: BlogPost) {
-  const title = `${blog.title} | FLYBIT Dynamics Blog`;
-  const description = blog.description;
+  // `absolute` stops the site-wide title template from adding the brand a second time.
+  const title = { absolute: blogSearchTitle(blog.title) };
+  const socialTitle = blog.title.trim().replace(/[.\s]+$/, '');
+  const description = blogSearchDescription(blog.description);
   // Social apps do not show AVIF previews; shareImage() falls back to the default JPEG.
   const image = shareImage(blog.image);
   const url = getBlogCanonicalUrl(blog.slug);
@@ -83,7 +127,7 @@ export function buildBlogMetadata(blog: BlogPost) {
     description,
     alternates: { canonical: url },
     openGraph: {
-      title,
+      title: socialTitle,
       description,
       url,
       type: 'article',
@@ -97,7 +141,7 @@ export function buildBlogMetadata(blog: BlogPost) {
     },
     twitter: {
       card: 'summary_large_image' as const,
-      title,
+      title: socialTitle,
       description,
       images: [image],
     },

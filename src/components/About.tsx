@@ -36,6 +36,8 @@ export default function About({ onOpenModal }: AboutProps) {
             <img
               src={publicAsset('/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_31.jpg')}
               alt="Globe drone formation at Science City — FLYBIT Dynamics"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-[center_28%] block"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
