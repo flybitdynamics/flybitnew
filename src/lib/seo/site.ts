@@ -31,7 +31,7 @@ export const BUSINESS = {
     'https://www.linkedin.com/company/flybitdynamics/',
     'https://www.instagram.com/flybitdynamics',
     'https://www.youtube.com/@FlybitDynamics',
-    'https://www.facebook.com/share/1DBPwVktrz/',
+    'https://www.facebook.com/flybitdynamics/',
   ],
 };
 

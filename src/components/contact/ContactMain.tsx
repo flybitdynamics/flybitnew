@@ -479,6 +479,18 @@ export default function ContactMain() {
                     </svg>
                     LinkedIn
                   </a>
+
+                  <a
+                    href="https://www.facebook.com/flybitdynamics/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="soc-btn flex items-center gap-2.5 px-5 py-2.5 border border-gold/12 hover:border-gold/40 text-white/90 hover:text-gold text-[0.72rem] tracking-[0.1em] rounded-[2px] transition-all duration-300 font-sans"
+                  >
+                    <svg viewBox="0 0 24 24" className="w-4 h-4 fill-none stroke-current stroke-[1.5]">
+                      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                    </svg>
+                    Facebook
+                  </a>
                 </div>
               </div>
             </div>
