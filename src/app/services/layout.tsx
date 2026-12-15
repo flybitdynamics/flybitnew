@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Drone Show Services in India | FLYBIT Dynamics",
-  description: "Explore our drone show services for weddings, corporate launches, festivals, and national events. Premier drone show provider in Jaipur, Udaipur, Delhi, and Gujarat.",
+  description: "Drone light show services in India: weddings, corporate events, product launches, festivals, government and sports events. Custom designs by FLYBIT.",
   keywords: [
     "drone show india",
     "Best drone show company in India",
@@ -18,10 +19,8 @@ export const metadata: Metadata = {
     "wedding drone show india",
     "corporate drone show india"
   ],
-  alternates: {
-    canonical: '/services',
-  }
-};
+  path: '/services',
+});
 
 export default function ServicesLayout({
   children,

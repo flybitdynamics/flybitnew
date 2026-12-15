@@ -82,7 +82,7 @@ const SERVICE_ITEMS: ServiceItem[] = [
     categories: ['weddings'],
     imageKey: 'weddings',
     modalTitle: 'Wedding Shows',
-    modalDesc: 'From intimate 200-drone finales to 2000-drone grand celebrations — FLYBIT creates bespoke wedding drone shows with your initials, love story animations, and unforgettable sky finales above your guests.',
+    modalDesc: 'From intimate 100-drone finales to grand 200-drone celebrations — FLYBIT creates bespoke wedding drone shows with your initials, love story animations, and unforgettable sky finales above your guests.',
     eyebrow: 'Wedding Shows',
     title: 'Weddings',
     description: '"Your love story, written in light." As a premium drone show company in india, we specialize in delivering a wedding drone show india. From sangeet nights to grand finales — we choreograph initials, hearts, portraits, and cinematic sequences that make your wedding night unforgettable.',

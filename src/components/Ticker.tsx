@@ -6,7 +6,7 @@ const ITEMS = [
   'Drone Light Shows',
   'DGCA Certified',
   'Pan-India Operations',
-  '1000+ Drones',
+  '200-Drone Fleet',
   'Bespoke Formations',
   'Wedding Specialists',
   'Corporate Events',

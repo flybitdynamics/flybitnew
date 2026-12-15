@@ -6,6 +6,7 @@ import CategoryLandingPage from '@/components/CategoryLandingPage';
 export default function GovernmentDroneShowPage() {
   return (
     <CategoryLandingPage
+      slug="drone-show-for-government"
       title="Government &amp; National Drone Shows"
       keyword="drone show for government"
       eyebrow="Government &amp; National Events"

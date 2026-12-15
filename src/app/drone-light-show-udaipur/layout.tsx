@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
+import { withCityExtras } from '@/lib/seo/city-server';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCityExtras(pageMetadata({
   title: "Best Drone Light Show in Udaipur | Cost & Booking | FLYBIT",
-  description: "Illuminating Udaipur's lake skies. Custom drone light shows for destination weddings, luxury resorts, and celebrations in Udaipur, Rajasthan. Get a free estimate.",
+  description: "Drone light shows over Udaipur's lakes and palaces for destination weddings and royal celebrations. Designed and flown by FLYBIT Dynamics.",
   keywords: [
     "drone light show udaipur",
     "drone show udaipur",
@@ -11,10 +13,8 @@ export const metadata: Metadata = {
     "wedding drone show udaipur",
     "destination wedding drone show"
   ],
-  alternates: {
-    canonical: '/drone-light-show-udaipur',
-  }
-};
+  path: '/drone-light-show-udaipur',
+}), 'drone-light-show-udaipur', 'Udaipur', 'IN-RJ', 24.5854, 73.7125);
 
 export default function UdaipurLayout({
   children,

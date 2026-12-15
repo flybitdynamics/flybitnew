@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Frequently Asked Questions (FAQ) | FLYBIT Dynamics",
   description: "Have questions about drone light shows? Find answers regarding pricing packages, swarm sizes, wind/weather policies, and DGCA flight approvals.",
   keywords: [
@@ -8,10 +9,8 @@ export const metadata: Metadata = {
     "frequently asked questions",
     "flybit dynamics faq"
   ],
-  alternates: {
-    canonical: '/faqs',
-  }
-};
+  path: '/faqs',
+});
 
 export default function FAQsLayout({
   children,

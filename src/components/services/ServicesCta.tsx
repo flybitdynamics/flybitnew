@@ -35,7 +35,7 @@ export default function ServicesCta({ onOpenModal }: ServicesCtaProps) {
         
         <div className="flex gap-4 justify-center items-center flex-wrap">
           <button
-            onClick={() => onOpenModal('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — from 200 to 3,000 drones, anywhere in India.")}
+            onClick={() => onOpenModal('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — with up to 200 drones, anywhere in India.")}
             className="bg-gold hover:bg-gold-light text-black font-semibold px-10 py-4 text-[0.75rem] tracking-[0.18em] uppercase rounded-[2px] transition-all duration-300 hover:-translate-y-1 block cursor-none border-none"
           >
             Book a Show

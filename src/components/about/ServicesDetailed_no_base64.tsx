@@ -55,7 +55,7 @@ export default function ServicesDetailed({ onOpenModal }: ServicesDetailedProps)
   {activeTab === "corporate" && <div className="srv-panel" id="srv-corporate">
 
     <div className="srv-grid">
-      <div className="srv-img" onClick={() => openModal(`Brand Logo in the Sky`, `Flocare, Shreshtha Capital and more — we've animated brand logos across Indian skies, creating press-worthy moments worth 10x the investment.`)}><img src="BASE64_PLACEHOLDER" alt="Flocare logo drone show" /><div className="srv-img-overlay"><span className="srv-img-label">Flocare Brand Launch</span></div></div>
+      <div className="srv-img" onClick={() => openModal(`Brand Logo in the Sky`, `Flocare, Shreshtha Capital and more — we've animated brand logos across Indian skies, creating press-worthy moments guests film and share.`)}><img src="BASE64_PLACEHOLDER" alt="Flocare logo drone show" /><div className="srv-img-overlay"><span className="srv-img-label">Flocare Brand Launch</span></div></div>
       <div className="srv-img" onClick={() => openModal(`Shreshtha Capital`, `A stunning financial brand reveal — growth chart, bar graph, and the full brand identity written in drones above the city skyline.`)}><img src="BASE64_PLACEHOLDER" alt="Shreshtha Capital" /><div className="srv-img-overlay"><span className="srv-img-label">Shreshtha Capital</span></div></div>
       <div className="srv-img" onClick={() => openModal(`Corporate Spectacle`, `Dynamic multi-formation sequences for brand events, award ceremonies, and company milestones — designed to go viral.`)}><img src="BASE64_PLACEHOLDER" alt="Corporate drone show" /><div className="srv-img-overlay"><span className="srv-img-label">Corporate Formation</span></div></div>
     </div>
@@ -71,7 +71,7 @@ export default function ServicesDetailed({ onOpenModal }: ServicesDetailedProps)
   {activeTab === "spiritual" && <div className="srv-panel" id="srv-spiritual">
 
     <div className="srv-grid">
-      <div className="srv-img" onClick={() => openModal(`Sri Krishna at Ayodhya`, `Our most celebrated work — a full-colour Sri Krishna formation over a temple, combining 200+ drones for an image that became iconic.`)}><img src="BASE64_PLACEHOLDER" alt="Krishna drone show" /><div className="srv-img-overlay"><span className="srv-img-label">Sri Krishna · Ayodhya</span></div></div>
+      <div className="srv-img" onClick={() => openModal(`Sri Krishna at Ayodhya`, `Our most celebrated work — a full-colour Sri Krishna formation over a temple, combining 200 drones for an image that became iconic.`)}><img src="BASE64_PLACEHOLDER" alt="Krishna drone show" /><div className="srv-img-overlay"><span className="srv-img-label">Sri Krishna · Ayodhya</span></div></div>
       <div className="srv-img" onClick={() => openModal(`Spiritual Formations`, `Ram, Shiva, Ganesha, Krishna — FLYBIT has created majestic deity formations for temples, religious gatherings, and spiritual festivals across India.`)}><img src="BASE64_PLACEHOLDER" alt="Ram formation" /><div className="srv-img-overlay"><span className="srv-img-label">Divine Formation</span></div></div>
       <div className="srv-img" onClick={() => openModal(`Sacred Geometry`, `Om symbols, sacred geometry, and Diwali formations — our spiritual category is one of our most requested for festivals and religious celebrations.`)}><img src="BASE64_PLACEHOLDER" alt="Spiritual show" /><div className="srv-img-overlay"><span className="srv-img-label">Spiritual Show</span></div></div>
     </div>

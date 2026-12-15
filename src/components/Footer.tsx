@@ -118,6 +118,21 @@ export default function Footer({ onOpenModal }: FooterProps) {
                 Mumbai
               </Link>
             </li>
+            <li>
+              <Link href="/drone-show-hyderabad" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 block text-left">
+                Hyderabad
+              </Link>
+            </li>
+            <li>
+              <Link href="/drone-show-bengaluru" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 block text-left">
+                Bengaluru
+              </Link>
+            </li>
+            <li>
+              <Link href="/drone-light-show-in-india#cities" className="text-gold hover:text-gold-light text-[0.82rem] transition-colors duration-200 block text-left">
+                All cities →
+              </Link>
+            </li>
           </ul>
         </div>
 

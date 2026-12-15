@@ -6,6 +6,7 @@ import CategoryLandingPage from '@/components/CategoryLandingPage';
 export default function SportsEntertainmentDroneShowPage() {
   return (
     <CategoryLandingPage
+      slug="drone-show-for-sports-entertainment"
       title="Sports &amp; Entertainment Shows"
       keyword="drone show for sports-entertainment"
       eyebrow="Sports &amp; Entertainment Events"

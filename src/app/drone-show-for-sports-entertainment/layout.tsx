@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: "Sports & Concert Drone Shows | FLYBIT Dynamics",
-  description: "Thrill stadium audiences and concert crowds. FLYBIT Dynamics coordinates stadium halftime shows, massive countdown clocks, and custom concert visualizers.",
+export const metadata: Metadata = pageMetadata({
+  title: "Drone Show for Sports & Entertainment Events | FLYBIT",
+  description: "Drone shows for stadium openings, tournaments, concerts and fan events: team logos, trophies and messages in the sky, designed and flown by FLYBIT.",
   keywords: [
     "drone show for sports and entertainment",
     "concert drone show",
     "stadium drone show",
     "music festival drone show"
   ],
-  alternates: {
-    canonical: '/drone-show-for-sports-entertainment',
-  }
-};
+  path: '/drone-show-for-sports-entertainment',
+});
 
 export default function SportsEntertainmentLayout({
   children,

@@ -50,7 +50,7 @@ export default function StoryPageView({ story, relatedStories }: StoryPageViewPr
             <StoryVideoPlayer story={story} autoPlay className="w-full h-auto lg:max-h-[78vh] sticky top-28" />
           </div>
           <div className="w-full lg:w-[55%]">
-            <StoryContent story={story} showCta={false} />
+            <StoryContent story={story} showCta={false} titleAs="h1" />
           </div>
         </div>
 

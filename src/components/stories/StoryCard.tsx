@@ -1,5 +1,6 @@
 'use client';
 
+import type React from 'react';
 import type { ContentStory } from '@/lib/stories/types';
 import StoryThumbnail from './StoryThumbnail';
 
@@ -9,20 +10,20 @@ interface StoryCardProps {
 }
 
 export default function StoryCard({ story, onClick }: StoryCardProps) {
-  const handleClick = () => onClick?.(story);
+  // A real link to the story page, so search engines can follow it. When a click handler is
+  // given (the stories grid), a normal click opens the quick-view modal instead; Ctrl/Cmd-click
+  // and middle-click still open the page itself.
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!onClick || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    onClick(story);
+  };
 
   return (
-    <article
-      className="story-card group relative flex flex-col bg-dark border border-border rounded-[3px] overflow-hidden cursor-pointer transition-all duration-300 hover:border-gold/25 hover:-translate-y-1 w-full max-w-[380px] h-[450px]"
+    <a
+      href={`/stories/${story.slug}`}
+      className="story-card group relative flex flex-col bg-dark border border-border rounded-[3px] overflow-hidden cursor-pointer transition-all duration-300 hover:border-gold/25 hover:-translate-y-1 w-full max-w-[380px] h-[450px] no-underline"
       onClick={handleClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          handleClick();
-        }
-      }}
     >
       <StoryThumbnail story={story} className="h-[200px] shrink-0" />
 
@@ -45,6 +46,6 @@ export default function StoryCard({ story, onClick }: StoryCardProps) {
       </div>
 
       <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-gold to-transparent scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-    </article>
+    </a>
   );
 }

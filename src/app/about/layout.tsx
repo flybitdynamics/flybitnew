@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About FLYBIT Dynamics | Premium Drone Show Company in India",
-  description: "Learn about FLYBIT Dynamics, the premier drone light show company in India. We design spectacular, precision drone light shows across Jaipur, Udaipur, Delhi, Gujarat, and Ahmedabad.",
+  description: "Meet FLYBIT Dynamics, the Ahmedabad drone show company flying custom drone light shows across India, with in-house show design and DGCA compliance.",
   keywords: [
     "premium drone show company in india",
     "Best drone show company in India",
@@ -16,10 +17,8 @@ export const metadata: Metadata = {
     "drone shows in ahmedabad",
     "drone shows in gujarat"
   ],
-  alternates: {
-    canonical: '/about',
-  }
-};
+  path: '/about',
+});
 
 export default function AboutLayout({
   children,

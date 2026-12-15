@@ -9,7 +9,7 @@ interface PricingProps {
   onOpenModal: (title: string, description: string) => void;
 }
 
-const DRONE_STEPS = [100, 200, 300];
+const DRONE_STEPS = [100, 200]; // fleet size is 200 drones
 const STEP_PCTS = [0, 50, 100];
 
 type PicType = 'logo' | 'design';
@@ -19,20 +19,18 @@ interface PriceMap {
 }
 
 const PRICES: Record<PicType, PriceMap> = {
-  logo: { 100: 250000, 200: 400000, 300: 520000 },
-  design: { 100: 350000, 200: 550000, 300: 700000 },
+  logo: { 100: 250000, 200: 400000 },
+  design: { 100: 350000, 200: 550000 },
 };
 
 const NOTES: Record<PicType, string[]> = {
   logo: [
     '100 drones · Logo formation · Up to 4 min',
     '200 drones · Logo formation · Up to 5 min',
-    '300 drones · Logo formation · Up to 6 min',
   ],
   design: [
     '100 drones · Design formation · Up to 4 min',
     '200 drones · Design formation · Up to 5 min',
-    '300 drones · Design formation · Up to 6 min',
   ],
 };
 

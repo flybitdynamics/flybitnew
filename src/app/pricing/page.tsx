@@ -3,6 +3,9 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { RelatedLinks } from '@/components/seo/RichSections';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo/site';
 import BookingModal from '@/components/BookingModal';
 import Link from 'next/link';
 
@@ -73,6 +76,7 @@ export default function PricingPage() {
       />
 
       {/* Navigation Header */}
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Drone Show Cost in India', path: '/pricing' }])} />
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
@@ -253,6 +257,8 @@ export default function PricingPage() {
       </section>
 
       {/* Shared Footer */}
+      <RelatedLinks />
+
       <Footer onOpenModal={openModal} />
 
       {/* Booking Form Modal */}

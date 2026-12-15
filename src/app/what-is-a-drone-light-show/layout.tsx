@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "What is a Drone Light Show? Swarm Tech & Guide | FLYBIT",
-  description: "What is a drone light show and how does swarm drone technology work? Learn about 3D animation, RTK GPS precision, safety controls, and why drone shows are replacing fireworks.",
+  description: "What is a drone light show, how does it work, how long does it last and what does it cost in India? A clear guide from FLYBIT Dynamics.",
   keywords: [
     "what is a drone light show",
     "drone light show",
@@ -12,10 +13,8 @@ export const metadata: Metadata = {
     "drone show technology",
     "how do drone shows work"
   ],
-  alternates: {
-    canonical: '/what-is-a-drone-light-show',
-  }
-};
+  path: '/what-is-a-drone-light-show',
+});
 
 export default function WhatIsDroneShowLayout({
   children,

@@ -6,6 +6,7 @@ import CategoryLandingPage from '@/components/CategoryLandingPage';
 export default function ProductLaunchDroneShowPage() {
   return (
     <CategoryLandingPage
+      slug="drone-show-for-product-launch"
       title="Product Launch Drone Shows"
       keyword="drone show for product launch"
       eyebrow="Product Launches &amp; Activations"

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | FLYBIT Dynamics",
   description: "Read the Privacy Policy for FLYBIT Dynamics. Review our practices regarding data privacy, contact forms, cookies, and protection measures.",
   keywords: [
@@ -8,10 +9,8 @@ export const metadata: Metadata = {
     "flybit dynamics privacy",
     "data protection"
   ],
-  alternates: {
-    canonical: '/privacy',
-  }
-};
+  path: '/privacy',
+});
 
 export default function PrivacyLayout({
   children,

@@ -92,7 +92,7 @@ export default function HeroAbout({ onOpenModal }: HeroAboutProps) {
               See Our Work
             </Link>
             <button
-              onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — from 200 to 3,000 drones, anywhere in India.")}
+              onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — with up to 200 drones, anywhere in India.")}
               className="bg-transparent border border-white/10 hover:border-gold hover:text-gold text-text font-light px-9 py-3.5 text-[0.73rem] tracking-[0.18em] uppercase rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 inline-block font-sans cursor-pointer"
             >
               Book a Show

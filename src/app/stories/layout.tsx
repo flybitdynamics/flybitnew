@@ -1,29 +1,20 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: 'Our Drone Show Portfolio | Drone Show Rajasthan, Delhi, Gujarat — FLYBIT Dynamics',
+export const metadata: Metadata = pageMetadata({
+  title: 'Drone Show Stories & Case Studies | FLYBIT Dynamics',
   description:
-    'Experience the best drone show company in India. View case studies and reels of our spectacular drone light shows in Jaipur, Udaipur, Ahmedabad, Gujarat, Rajasthan, and Delhi.',
+    'Real drone shows flown by FLYBIT Dynamics: weddings, temple festivals, government events and launches in Ahmedabad, Gujarat and across India, with reels.',
   keywords: [
-    "Drone show india",
-    "drone show rajasthan",
-    "drone show jaipur",
-    "drone show udaipur",
-    "drone show delhi",
-    "drone show gujarat",
-    "Best drone show company in India",
-    "premium drone show company in india",
-    "drone shows in jaipur",
-    "drone shows in ahmedabad",
-    "drone shows in gujarat"
+    'drone show case study',
+    'drone show video india',
+    'drone show ahmedabad',
+    'drone show gujarat',
+    'wedding drone show video',
+    'best drone show company in india',
   ],
-  openGraph: {
-    title: 'Our Drone Show Portfolio | FLYBIT Dynamics',
-    description:
-      'Drone light show gallery, reels, and case studies across Jaipur, Udaipur, Delhi, and Ahmedabad from the best drone show company in India.',
-    type: 'website',
-  },
-};
+  path: '/stories',
+});
 
 export default function StoriesLayout({ children }: { children: React.ReactNode }) {
   return children;

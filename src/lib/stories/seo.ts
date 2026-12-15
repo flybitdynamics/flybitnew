@@ -1,10 +1,11 @@
+import { shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { ContentStory } from './types';
 import { getCanonicalUrl, getStoryMetaDescription, getStoryMetaTitle } from './utils';
 import { DEFAULT_LOGO } from '@/lib/public-assets';
 
 export function buildArticleJsonLd(story: ContentStory) {
   const url = getCanonicalUrl(story.slug);
-  const image = story.coverImageUrl || story.thumbnailUrl || `${url}/og-default`;
+  const image = shareImage(story.coverImageUrl || story.thumbnailUrl);
 
   return {
     '@context': 'https://schema.org',
@@ -66,7 +67,7 @@ export function buildBreadcrumbJsonLd(story: ContentStory) {
 export function buildStoryMetadata(story: ContentStory) {
   const title = getStoryMetaTitle(story);
   const description = getStoryMetaDescription(story);
-  const image = story.coverImageUrl || story.thumbnailUrl;
+  const image = shareImage(story.coverImageUrl || story.thumbnailUrl);
   const url = getCanonicalUrl(story.slug);
 
   return {
@@ -82,13 +83,15 @@ export function buildStoryMetadata(story: ContentStory) {
       modifiedTime: story.updatedAt,
       authors: [story.author],
       tags: story.tags,
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: story.title }] } : {}),
+      siteName: SITE_NAME,
+      locale: 'en_IN',
+      images: [{ url: image, alt: story.title }],
     },
     twitter: {
       card: 'summary_large_image' as const,
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
     keywords: story.seoKeywords,
   };

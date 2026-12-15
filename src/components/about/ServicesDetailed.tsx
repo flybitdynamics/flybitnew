@@ -21,7 +21,7 @@ const socialImages = withZataAssets([
 ]);
 
 const corporateImages = withZataAssets([
-  { src: `${IMAGE_BASE}/corporate/magnific_DBNPSGYpcl.png`, title: 'Brand Logo in the Sky', desc: 'Flocare, Shreshtha Capital and more — we\'ve animated brand logos across Indian skies, creating press-worthy moments worth 10x the investment.', label: 'Flocare Brand Launch' },
+  { src: `${IMAGE_BASE}/corporate/magnific_DBNPSGYpcl.png`, title: 'Brand Logo in the Sky', desc: 'Flocare, Shreshtha Capital and more — we\'ve animated brand logos across Indian skies, creating press-worthy moments guests film and share.', label: 'Flocare Brand Launch' },
   { src: `${IMAGE_BASE}/corporate/magnific_aQcn6pJfSh.png`, title: 'Shreshtha Capital', desc: 'A stunning financial brand reveal — growth chart, bar graph, and the full brand identity written in drones above the city skyline.', label: 'Shreshtha Capital' },
   { src: `${IMAGE_BASE}/corporate/magnific_gJCvhwYSXO.png`, title: 'Corporate Spectacle', desc: 'Dynamic multi-formation sequences for brand events, award ceremonies, and company milestones — designed to go viral.', label: 'Corporate Formation' },
   { src: `${IMAGE_BASE}/corporate/magnific_l7fhMEbgv9.png`, title: 'Product Launch', desc: 'Launch your new product with an unforgettable drone show that captivates your audience and generates buzz.', label: 'Product Launch' },
@@ -37,7 +37,7 @@ const governmentImages = withZataAssets([
 ]);
 
 const spiritualImages = withZataAssets([
-  { src: `${IMAGE_BASE}/spiritual/magnific_8vAReWVIrU.png`, title: 'Sri Krishna at Ayodhya', desc: 'Our most celebrated work — a full-colour Sri Krishna formation over a temple, combining 200+ drones for an image that became iconic.', label: 'Sri Krishna · Ayodhya' },
+  { src: `${IMAGE_BASE}/spiritual/magnific_8vAReWVIrU.png`, title: 'Sri Krishna at Ayodhya', desc: 'Our most celebrated work — a full-colour Sri Krishna formation over a temple, combining 200 drones for an image that became iconic.', label: 'Sri Krishna · Ayodhya' },
   { src: `${IMAGE_BASE}/spiritual/magnific_NZ15Ju96D9.png`, title: 'Spiritual Formations', desc: 'Ram, Shiva, Ganesha, Krishna — FLYBIT has created majestic deity formations for temples, religious gatherings, and spiritual festivals across India.', label: 'Divine Formation' },
   { src: `${IMAGE_BASE}/spiritual/magnific_aQcnoPYfSh.png`, title: 'Sacred Geometry', desc: 'Om symbols, sacred geometry, and Diwali formations — our spiritual category is one of our most requested for festivals and religious celebrations.', label: 'Spiritual Show' },
   { src: `${IMAGE_BASE}/spiritual/magnific_brXpQCA5Y2.png`, title: 'Kumbh Mela', desc: 'A breathtaking drone show for Kumbh Mela, creating awe-inspiring formations that reflect the spiritual essence of the gathering.', label: 'Kumbh Mela' },

@@ -3,6 +3,9 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { RelatedLinks } from '@/components/seo/RichSections';
+import JsonLd from '@/components/seo/JsonLd';
+import { breadcrumbJsonLd } from '@/lib/seo/site';
 import BookingModal from '@/components/BookingModal';
 import Link from 'next/link';
 
@@ -71,6 +74,7 @@ export default function DroneShowNearMePage() {
 
   return (
     <main className="min-h-screen bg-black text-text selection:bg-gold selection:text-black">
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Drone Light Show Near Me', path: '/drone-light-show-near-me' }])} />
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
@@ -217,6 +221,8 @@ export default function DroneShowNearMePage() {
           </div>
         </div>
       </section>
+
+      <RelatedLinks />
 
       <Footer onOpenModal={openModal} />
 

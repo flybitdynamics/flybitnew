@@ -28,7 +28,7 @@ export default function Mission({ onOpenModal }: MissionProps) {
         <h2 className="mission-title">PRECISION.<br />CREATIVITY.<br />TECHNOLOGY.</h2>
         <p className="mission-body">To revolutionize event entertainment through innovative drone technology — creating emotionally impactful performances that bring people together, celebrate human achievements, and inspire wonder in audiences across India and beyond.</p>
         <button 
-          onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — from 200 to 3,000 drones, anywhere in India.")}
+          onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — with up to 200 drones, anywhere in India.")}
           className="mission-btn cursor-pointer bg-transparent border-none"
         >
           Book a Show

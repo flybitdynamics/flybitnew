@@ -6,6 +6,7 @@ import CategoryLandingPage from '@/components/CategoryLandingPage';
 export default function ProposingDroneShowPage() {
   return (
     <CategoryLandingPage
+      slug="drone-show-for-proposing"
       title="Proposal Drone Shows"
       keyword="drone show for proposing"
       eyebrow="Surprise Proposals &amp; Engagements"

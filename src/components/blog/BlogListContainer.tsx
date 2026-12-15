@@ -138,6 +138,26 @@ export default function BlogListContainer({ initialBlogs }: BlogListContainerPro
             )}
           </>
         )}
+
+        {/* Full article index: every post linked from this page, not only the current page of
+            cards, so readers can scan all titles and search engines can reach every article. */}
+        {initialBlogs.length > ITEMS_PER_PAGE && (
+          <nav aria-label="All articles" className="mt-16 pt-10 border-t border-border/40">
+            <h2 className="font-cormorant text-2xl md:text-3xl text-text mb-6">All Articles</h2>
+            <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3 font-sans">
+              {initialBlogs.map((blog) => (
+                <li key={blog.slug}>
+                  <a
+                    href={`/blog/${blog.slug}`}
+                    className="text-[0.9rem] text-text-muted hover:text-gold transition-colors leading-snug"
+                  >
+                    {blog.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </div>
     </div>
   );

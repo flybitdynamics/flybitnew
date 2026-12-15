@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: "Contact FLYBIT Dynamics | Best Drone Show Company in India",
-  description: "Get in touch with FLYBIT Dynamics to book premium drone light shows. Call +91 82382 20357 / +91 82382 20347 for weddings, corporate events, and festivals in Delhi, Jaipur, Udaipur, Ahmedabad, Gujarat, Rajasthan, and nationwide.",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact FLYBIT Dynamics | Book a Drone Show in India",
+  description: "Call +91 82382 20357 or send your date, city and venue to get a drone show quote. FLYBIT Dynamics, Science City Road, Ahmedabad, Gujarat.",
   keywords: [
     "drone show india",
     "Best drone show company in India",
@@ -17,10 +18,8 @@ export const metadata: Metadata = {
     "drone shows in gujarat",
     "book drone show india"
   ],
-  alternates: {
-    canonical: '/contact',
-  }
-};
+  path: '/contact',
+});
 
 export default function ContactLayout({
   children,

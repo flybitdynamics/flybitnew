@@ -101,7 +101,7 @@ export const SEED_BLOGS: BlogPost[] = [
 <h2>Experience the Future of Event Entertainment with FLYBIT Dynamics</h2>
 <p>At <strong>FLYBIT Dynamics</strong>, we combine drone technology, creative choreography, and event planning to transform ideas into synchronized aerial experiences.</p>
 <p>Our drone light show services are designed for weddings, corporate events, product launches, cultural celebrations, government events, and more.</p>
-<p>With a fleet of up to 150 available drones, customized formations, and end-to-end show planning, we help event organizers bring their ideas to life in the sky. Whether you are planning a wedding, launching a product, or organizing a large celebration, our team can help you explore the possibilities.</p>
+<p>With a fleet of up to 200 available drones, customized formations, and end-to-end show planning, we help event organizers bring their ideas to life in the sky. Whether you are planning a wedding, launching a product, or organizing a large celebration, our team can help you explore the possibilities.</p>
 <p>Ready to create an unforgettable experience? Visit <a href="https://www.flybitdynamics.com">www.flybitdynamics.com</a> and connect with FLYBIT Dynamics to plan your next drone light show.</p>`,
     date: '2026-11-20T00:00:00.000Z',
     author: 'FLYBIT Dynamics',
@@ -456,7 +456,7 @@ export const SEED_BLOGS: BlogPost[] = [
   <li>Customized aerial storytelling</li>
   <li>Event-specific choreography</li>
 </ul>
-<p>With an available fleet of up to 150 drones and in-house show planning, we work with businesses and event organizers to develop visual concepts suited to their objectives. Whether you are introducing a new product, celebrating a company milestone, or organizing a major corporate event, our team can help you explore how drone technology can become part of the experience.</p>
+<p>With an available fleet of up to 200 drones and in-house show planning, we work with businesses and event organizers to develop visual concepts suited to their objectives. Whether you are introducing a new product, celebrating a company milestone, or organizing a major corporate event, our team can help you explore how drone technology can become part of the experience.</p>
 <p>Take your brand beyond traditional advertising. Visit <a href="https://www.flybitdynamics.com">www.flybitdynamics.com</a> and connect with FLYBIT Dynamics to discuss your next corporate drone light show.</p>`,
     date: '2026-11-23T00:00:00.000Z',
     author: 'FLYBIT Dynamics',
@@ -559,7 +559,7 @@ export const SEED_BLOGS: BlogPost[] = [
 <p>It may be appropriate for larger celebrations and corporate productions where the creative brief demands additional visual detail.</p>
 <h3>300 or More Drones – Large-Scale Productions</h3>
 <p>For larger public events and highly detailed visual concepts, organizers may consider fleets of 300 drones or more. Larger configurations can support more ambitious creative productions, including multiple visual elements and elaborate animated sequences.</p>
-<p>However, larger fleets also require additional consideration for launch space, logistics, technical infrastructure, operational planning, and applicable permissions. The available fleet and production requirements must be confirmed with the show provider.</p>
+<p>However, larger fleets also require additional consideration for launch space, logistics, technical infrastructure, operational planning, and applicable permissions. The available fleet and production requirements must be confirmed with the show provider. FLYBIT Dynamics currently flies shows of up to 200 drones from its own fleet.</p>
 
 <h2>3. What Factors Determine the Right Number of Drones?</h2>
 <p>Choosing a drone count should never be based only on the size of the event. Several other factors matter.</p>

@@ -6,6 +6,10 @@ import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import ServiceImageSlider from '@/components/services/ServiceImageSlider';
 import { SERVICE_IMAGES, type ServiceImageCategory } from '@/lib/services/serviceImages';
+import JsonLd from '@/components/seo/JsonLd';
+import { TextSections, IdeasGrid, DroneTiers, BookingSteps, FaqList, RelatedLinks } from '@/components/seo/RichSections';
+import { OCCASIONS } from '@/lib/seo/occasions';
+import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo/site';
 
 interface CategoryLandingPageProps {
   title: string;
@@ -16,6 +20,8 @@ interface CategoryLandingPageProps {
   imageKey: ServiceImageCategory;
   pills: string[];
   ctaText: string;
+  /** The page's address without the slash, e.g. 'drone-show-for-wedding'. Adds the rich content and schema. */
+  slug?: string;
 }
 
 export default function CategoryLandingPage({
@@ -27,7 +33,9 @@ export default function CategoryLandingPage({
   imageKey,
   pills,
   ctaText,
+  slug,
 }: CategoryLandingPageProps) {
+  const content = slug ? OCCASIONS[slug] : undefined;
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
   const [modalDesc, setModalDesc] = useState('');
@@ -42,6 +50,27 @@ export default function CategoryLandingPage({
 
   return (
     <main className="min-h-screen bg-black text-text selection:bg-gold selection:text-black">
+      {content && (
+        <>
+          <JsonLd
+            data={serviceJsonLd({
+              name: content.name,
+              serviceType: content.serviceType,
+              description: introText,
+              path: `/${content.slug}`,
+              audience: content.audience,
+            })}
+          />
+          <JsonLd data={faqJsonLd(content.faqs)} />
+          <JsonLd
+            data={breadcrumbJsonLd([
+              { name: 'Home', path: '/' },
+              { name: 'Services', path: '/services' },
+              { name: content.name, path: `/${content.slug}` },
+            ])}
+          />
+        </>
+      )}
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
@@ -123,6 +152,16 @@ export default function CategoryLandingPage({
         </div>
       </section>
 
+      {content && (
+        <>
+          <TextSections sections={content.sections} />
+          <IdeasGrid heading={content.ideasHeading} ideas={content.ideas} />
+          <DroneTiers tiers={content.tiers} name={content.name} />
+          <BookingSteps />
+          <FaqList faqs={content.faqs} heading={`${content.name}: common questions`} />
+        </>
+      )}
+
       {/* Booking CTA section */}
       <section className="py-20 border-t border-gold/10 bg-dark-3/10 font-sans">
         <div className="max-w-[800px] mx-auto px-6 text-center">
@@ -140,6 +179,8 @@ export default function CategoryLandingPage({
           </button>
         </div>
       </section>
+
+      {content && <RelatedLinks occasions={content.related} currentSlug={content.slug} />}
 
       <Footer onOpenModal={openModal} />
 

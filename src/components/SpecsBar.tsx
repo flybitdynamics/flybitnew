@@ -10,18 +10,18 @@ interface SpecsBarProps {
 export default function SpecsBar({ onOpenModal }: SpecsBarProps) {
   const specs = [
     {
-      num: '1000+',
+      num: '200',
       label: 'Drones in Fleet',
-      sub: 'Up to 3,000 on request',
+      sub: 'Shows of 100 to 200 drones',
       modalTitle: 'Our Fleet',
-      modalDesc: 'FLYBIT operates 1000+ precision drones with RGB LEDs, GPS syncing and real-time collision avoidance — all DGCA certified.',
+      modalDesc: 'FLYBIT operates its own fleet of 200 precision drones with RGB LEDs, RTK GPS positioning and pre-checked flight paths, flown by DGCA-certified pilots.',
     },
     {
-      num: '20',
+      num: '10',
       label: 'Min. Flight Time',
       sub: 'Synced to your music',
       modalTitle: 'Flight Duration',
-      modalDesc: 'Our shows run up to 20 minutes of continuous aerial choreography — synced to music, perfectly timed.',
+      modalDesc: 'Our shows run 5 to 10 minutes of continuous aerial choreography — synced to music, perfectly timed.',
     },
     {
       num: 'DGCA',

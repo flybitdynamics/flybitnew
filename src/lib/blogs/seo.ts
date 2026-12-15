@@ -1,3 +1,4 @@
+import { shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { BlogPost } from './types';
 import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
 
@@ -70,38 +71,11 @@ export function buildFAQPageJsonLd(blog: BlogPost) {
   };
 }
 
-export function buildOrganizationJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: 'FLYBIT Dynamics',
-    url: BASE,
-    logo: DEFAULT_LOGO,
-    sameAs: [
-      'https://twitter.com/flybitdynamics',
-      'https://www.linkedin.com/company/flybitdynamics',
-    ],
-  };
-}
-
-export function buildWebSiteJsonLd() {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'FLYBIT Dynamics',
-    url: BASE,
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: `${BASE}/blog?search={search_term_string}`,
-      'query-input': 'required name=search_term_string',
-    },
-  };
-}
-
 export function buildBlogMetadata(blog: BlogPost) {
   const title = `${blog.title} | FLYBIT Dynamics Blog`;
   const description = blog.description;
-  const image = blog.image;
+  // Social apps do not show AVIF previews; shareImage() falls back to the default JPEG.
+  const image = shareImage(blog.image);
   const url = getBlogCanonicalUrl(blog.slug);
 
   return {
@@ -117,13 +91,15 @@ export function buildBlogMetadata(blog: BlogPost) {
       modifiedTime: blog.updatedAt || blog.createdAt,
       authors: [blog.author],
       tags: blog.tags,
-      ...(image ? { images: [{ url: image, width: 1200, height: 630, alt: blog.title }] } : {}),
+      siteName: SITE_NAME,
+      locale: 'en_IN',
+      images: [{ url: image, alt: blog.title }],
     },
     twitter: {
       card: 'summary_large_image' as const,
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image],
     },
     keywords: blog.tags,
   };

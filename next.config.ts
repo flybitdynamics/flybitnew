@@ -42,13 +42,34 @@ const nextConfig: NextConfig = {
     ],
   },
   async redirects() {
-    return [
-      {
-        source: '/drone-light-show-india',
-        destination: '/drone-light-show-in-india',
-        permanent: true,
-      },
-    ];
+    // Old keyword-variant pages were near copies of each other (a doorway-page risk).
+    // Each now points permanently to the one strong page for that search topic,
+    // so any links or rankings they had carry over.
+    const merged: Record<string, string> = {
+      // India hub
+      '/drone-show': '/drone-light-show-in-india',
+      '/drone-light-show': '/drone-light-show-in-india',
+      '/drone-show-india': '/drone-light-show-in-india',
+      '/drone-light-show-india': '/drone-light-show-in-india',
+      // Company searches: the home page is the company page
+      '/drone-show-company': '/',
+      '/drone-light-show-company': '/',
+      '/drone-show-company-in-india': '/',
+      // Cost and price searches
+      '/drone-show-cost': '/pricing',
+      '/drone-show-price': '/pricing',
+      '/price-of-drone-show': '/pricing',
+      '/drone-light-show-price': '/pricing',
+      '/drone-light-show-cost': '/pricing',
+      // Same city / same occasion twice
+      '/drone-light-show-jaipur': '/drone-show-jaipur',
+      '/drone-show-for-corporate-events': '/drone-show-for-corporate',
+    };
+    return Object.entries(merged).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
   },
 };
 

@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: "Drone Light Show Near Me | Best Swarm Shows in India | FLYBIT",
-  description: "Find premium drone light shows near you. FLYBIT Dynamics designs safe, legal drone shows in Delhi NCR, Mumbai, Ahmedabad, Jaipur, Udaipur, and all major cities in India. Book a show today.",
+export const metadata: Metadata = pageMetadata({
+  title: "Drone Light Show Near Me | FLYBIT Dynamics India",
+  description: "Looking for a drone light show near you? FLYBIT Dynamics flies drone shows in every Indian state, with permissions, crew and fleet handled end to end.",
   keywords: [
     "drone light show near me",
     "drone show near me",
@@ -11,10 +12,8 @@ export const metadata: Metadata = {
     "drone show india",
     "book drone show near me"
   ],
-  alternates: {
-    canonical: '/drone-light-show-near-me',
-  }
-};
+  path: '/drone-light-show-near-me',
+});
 
 export default function DroneShowNearMeLayout({
   children,

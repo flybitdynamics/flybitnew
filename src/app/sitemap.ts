@@ -1,72 +1,75 @@
 import type { MetadataRoute } from 'next';
-import { getAllPublishedSlugsServer } from '@/lib/stories/queries-server';
-import { getAllPublishedSlugsServer as getBlogSlugs } from '@/lib/blogs/queries-server';
+import { getPublishedStoriesServer } from '@/lib/stories/queries-server';
+import { getPublishedBlogsServer } from '@/lib/blogs/queries-server';
+import { SITE_URL as BASE } from '@/lib/seo/site';
+import { CITY_INDEX } from '@/lib/seo/city-index';
 
-const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.flybitdynamics.com';
+export const revalidate = 3600;
+
+/** Only real, indexable pages. Old keyword-variant addresses redirect (see next.config.ts) and are not listed. */
+const STATIC_PATHS: { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] }[] = [
+  { path: '', priority: 1, changeFrequency: 'weekly' },
+  { path: '/drone-light-show-in-india', priority: 0.95, changeFrequency: 'weekly' },
+  { path: '/pricing', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/services', priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/stories', priority: 0.85, changeFrequency: 'weekly' },
+  { path: '/blog', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/portfolio', priority: 0.8, changeFrequency: 'weekly' },
+  { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/technology', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/contact', priority: 0.7, changeFrequency: 'yearly' },
+  { path: '/faqs', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/what-is-a-drone-light-show', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/drone-light-show-near-me', priority: 0.75, changeFrequency: 'monthly' },
+  // Occasions
+  { path: '/drone-show-for-wedding', priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-corporate', priority: 0.85, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-product-launch', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-government', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-spiritual', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-birthday', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-proposing', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-social-events', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/drone-show-for-sports-entertainment', priority: 0.75, changeFrequency: 'monthly' },
+  // Legal
+  { path: '/privacy', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/terms', priority: 0.3, changeFrequency: 'yearly' },
+];
+
+function validDate(value?: string | null): Date | undefined {
+  if (!value) return undefined;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const slugs = await getAllPublishedSlugsServer();
-  const blogSlugs = await getBlogSlugs();
+  const [stories, blogs] = await Promise.all([getPublishedStoriesServer(), getPublishedBlogsServer()]);
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    { url: BASE, lastModified: new Date(), changeFrequency: 'weekly', priority: 1 },
-    { url: `${BASE}/about`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/services`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/portfolio`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/pricing`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/technology`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/contact`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7 },
-    { url: `${BASE}/stories`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${BASE}/blog`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.9 },
-    { url: `${BASE}/drone-show-jaipur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/drone-light-show-udaipur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/drone-show-ahmedabad`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/drone-show-delhi`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/drone-show-mumbai`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/what-is-a-drone-light-show`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/drone-light-show-near-me`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 },
-    { url: `${BASE}/drone-show`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.95 },
-    { url: `${BASE}/drone-show-company`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-show-india`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-show-company-in-india`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-light-show`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-light-show-in-india`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.98 },
-    { url: `${BASE}/drone-light-show-india`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-light-show-company`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
-    { url: `${BASE}/drone-show-cost`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/price-of-drone-show`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-light-show-price`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-light-show-cost`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-price`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-light-show-jaipur`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${BASE}/terms`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/privacy`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.5 },
-    { url: `${BASE}/faqs`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-wedding`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-corporate`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-corporate-events`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-birthday`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-proposing`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-spiritual`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-social-events`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-government`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-product-launch`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-    { url: `${BASE}/drone-show-for-sports-entertainment`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.85 },
-  ];
-
-  const storyRoutes: MetadataRoute.Sitemap = slugs.map((slug) => ({
-    url: `${BASE}/stories/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
+  const staticRoutes: MetadataRoute.Sitemap = STATIC_PATHS.map((p) => ({
+    url: `${BASE}${p.path}`,
+    changeFrequency: p.changeFrequency,
+    priority: p.priority,
   }));
 
-  const blogRoutes: MetadataRoute.Sitemap = blogSlugs.map((slug) => ({
-    url: `${BASE}/blog/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
+  const cityRoutes: MetadataRoute.Sitemap = CITY_INDEX.map((c) => ({
+    url: `${BASE}/${c.slug}`,
+    changeFrequency: 'monthly' as const,
+    priority: c.state === 'Gujarat' ? 0.85 : 0.8,
   }));
 
-  return [...staticRoutes, ...storyRoutes, ...blogRoutes];
+  const storyRoutes: MetadataRoute.Sitemap = stories.map((s) => ({
+    url: `${BASE}/stories/${s.slug}`,
+    lastModified: validDate(s.updatedAt) || validDate(s.createdAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.7,
+  }));
+
+  const blogRoutes: MetadataRoute.Sitemap = blogs.map((b) => ({
+    url: `${BASE}/blog/${b.slug}`,
+    lastModified: validDate(b.updatedAt) || validDate(b.date) || validDate(b.createdAt),
+    changeFrequency: 'monthly' as const,
+    priority: 0.65,
+  }));
+
+  return [...staticRoutes, ...cityRoutes, ...storyRoutes, ...blogRoutes];
 }

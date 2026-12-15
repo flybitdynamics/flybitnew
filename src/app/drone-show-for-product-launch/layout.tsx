@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: "Premium Drone Show for Product Launch | FLYBIT Dynamics",
-  description: "Create unmatched brand virality with a product launch drone show. FLYBIT Dynamics designs 3D product representations, logos, and glowing brand slogans.",
+export const metadata: Metadata = pageMetadata({
+  title: "Product Launch Drone Show | Brand Reveal | FLYBIT",
+  description: "Reveal your product, logo or QR code in the sky with drones. Product launch drone shows that audiences film and share, across India.",
   keywords: [
     "drone show for product launch",
     "product launch drone show cost",
     "brand activation drone show",
     "marketing campaign drone show"
   ],
-  alternates: {
-    canonical: '/drone-show-for-product-launch',
-  }
-};
+  path: '/drone-show-for-product-launch',
+});
 
 export default function ProductLaunchLayout({
   children,

@@ -6,6 +6,7 @@ import CategoryLandingPage from '@/components/CategoryLandingPage';
 export default function SpiritualDroneShowPage() {
   return (
     <CategoryLandingPage
+      slug="drone-show-for-spiritual"
       title="Spiritual Drone Shows"
       keyword="drone show for spiritual"
       eyebrow="Spiritual &amp; Heritage Festivals"

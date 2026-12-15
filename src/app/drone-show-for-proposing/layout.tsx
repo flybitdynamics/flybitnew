@@ -1,18 +1,17 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
 
-export const metadata: Metadata = {
-  title: "Surprise Drone Show for Proposing | FLYBIT Dynamics",
-  description: "Plan the ultimate marriage proposal with a custom drone show. FLYBIT Dynamics designs diamond rings, double hearts, and Will You Marry Me text in the sky.",
+export const metadata: Metadata = pageMetadata({
+  title: "Marriage Proposal Drone Show in India | FLYBIT",
+  description: "Ask the question in the sky: a ring, a heart and “Will you marry me?” flown by drones and planned in secret with you. Proposal drone shows across India.",
   keywords: [
     "drone show for proposing",
     "proposal drone show cost",
     "will you marry me drone show",
     "surprise proposal drone show"
   ],
-  alternates: {
-    canonical: '/drone-show-for-proposing',
-  }
-};
+  path: '/drone-show-for-proposing',
+});
 
 export default function ProposingLayout({
   children,

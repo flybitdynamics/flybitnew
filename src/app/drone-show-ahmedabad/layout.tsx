@@ -1,8 +1,10 @@
 import type { Metadata } from 'next';
+import { pageMetadata } from '@/lib/seo/site';
+import { withCityExtras } from '@/lib/seo/city-server';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = withCityExtras(pageMetadata({
   title: "Best Drone Show Company in Ahmedabad, Gujarat | FLYBIT",
-  description: "Illuminating the sky of Ahmedabad. Precision drone light shows for corporate launches, Navratri festivals, and weddings across Gujarat. Book FLYBIT Dynamics today.",
+  description: "Drone shows in Ahmedabad from a local team: Navratri, weddings, corporate launches and public events across Gujarat. Book FLYBIT Dynamics.",
   keywords: [
     "drone show ahmedabad",
     "drone show in ahmedabad",
@@ -11,10 +13,8 @@ export const metadata: Metadata = {
     "ahmedabad drone show cost",
     "corporate drone show gujarat"
   ],
-  alternates: {
-    canonical: '/drone-show-ahmedabad',
-  }
-};
+  path: '/drone-show-ahmedabad',
+}), 'drone-show-ahmedabad', 'Ahmedabad', 'IN-GJ', 23.0225, 72.5714);
 
 export default function AhmedabadLayout({
   children,

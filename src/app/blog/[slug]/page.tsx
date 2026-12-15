@@ -7,8 +7,6 @@ import {
   buildBlogPostingJsonLd,
   buildBreadcrumbJsonLd,
   buildFAQPageJsonLd,
-  buildOrganizationJsonLd,
-  buildWebSiteJsonLd,
 } from '@/lib/blogs/seo';
 
 export const revalidate = 60;
@@ -40,8 +38,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
   const postingLd = buildBlogPostingJsonLd(blog);
   const faqLd = buildFAQPageJsonLd(blog);
   const breadcrumbLd = buildBreadcrumbJsonLd(blog);
-  const orgLd = buildOrganizationJsonLd();
-  const websiteLd = buildWebSiteJsonLd();
 
   return (
     <>
@@ -58,14 +54,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }}
       />
       <BlogPageView blog={blog} relatedBlogs={relatedBlogs} />
     </>

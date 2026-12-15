@@ -26,19 +26,22 @@ interface StoryContentProps {
   story: ContentStory;
   showCta?: boolean;
   compact?: boolean;
+  /** Use 'h1' on the story's own page (one H1 per page); the modal keeps 'h2'. */
+  titleAs?: 'h1' | 'h2';
   onOpenModal?: (title: string, description: string) => void;
 }
 
-export default function StoryContent({ story, showCta = true, compact = false, onOpenModal }: StoryContentProps) {
+export default function StoryContent({ story, showCta = true, compact = false, titleAs = 'h2', onOpenModal }: StoryContentProps) {
+  const Title = titleAs;
   return (
     <div className={`font-sans ${compact ? '' : 'h-full flex flex-col'}`}>
       <span className="inline-block self-start text-[0.58rem] tracking-[0.25em] uppercase text-gold bg-gold/10 border border-gold/20 px-2.5 py-1 rounded-full mb-4">
         {story.showType}
       </span>
 
-      <h2 className={`font-cormorant text-text leading-tight mb-3 ${compact ? 'text-2xl' : 'text-3xl md:text-4xl font-light'}`}>
+      <Title className={`font-cormorant text-text leading-tight mb-3 ${compact ? 'text-2xl' : 'text-3xl md:text-4xl font-light'}`}>
         {story.title}
-      </h2>
+      </Title>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.72rem] text-text-dim tracking-[0.06em] mb-5">
         <span>{formatStoryDate(story.createdAt)}</span>
@@ -154,7 +157,7 @@ export default function StoryContent({ story, showCta = true, compact = false, o
               Full Story Page →
             </Link> */}
             <button
-              onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — from 200 to 3,000 drones, anywhere in India.")}
+              onClick={() => onOpenModal?.('Book Your Show', "Tell us about your event and we'll design the perfect aerial spectacle — with up to 200 drones, anywhere in India.")}
               className="bg-gold hover:bg-gold-light text-black font-medium px-6 py-3 text-[0.7rem] tracking-[0.16em] uppercase rounded-[2px] transition-all hover:-translate-y-0.5 cursor-pointer border-none"
             >
               Book a Show →

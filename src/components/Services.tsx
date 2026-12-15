@@ -14,7 +14,7 @@ export default function Services({ onOpenModal }: ServicesProps) {
       name: 'Wedding & Celebration Shows',
       desc: 'Make your wedding night unforgettable. Personalized formations, initials in the sky, rose shapes — designed entirely around your love story.',
       modalTitle: 'Wedding Drone Shows',
-      modalDesc: 'Create an unforgettable grand finale for your wedding night. Personalized formations — your names, rings, hearts — written in the sky above your guests. Packages from 200–1000+ drones.',
+      modalDesc: 'Create an unforgettable grand finale for your wedding night. Personalized formations — your names, rings, hearts — written in the sky above your guests. Shows of 100 to 200 drones.',
       icon: (
         <svg className="srv-icon w-11 h-11 mb-8 text-gold" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.2">
           <path d="M22 12c-3-6-12-6-12 3 0 6 12 14 12 14s12-8 12-14c0-9-9-9-12-3z" />
@@ -40,7 +40,7 @@ export default function Services({ onOpenModal }: ServicesProps) {
       name: 'Festivals & Concerts',
       desc: 'Music-synchronized drone choreography for Diwali, New Year, music festivals, and sport events, designed for massive crowd experiences.',
       modalTitle: 'Festival & Concert Shows',
-      modalDesc: 'Add a mind-blowing aerial dimension to any festival. Synced to live music with massive 1000+ drone deployments for crowd-scale spectacles.',
+      modalDesc: 'Add a mind-blowing aerial dimension to any festival. Synced to live music, with up to 200 drones drawing your festival’s story above the crowd.',
       icon: (
         <svg className="srv-icon w-11 h-11 mb-8 text-gold" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.2">
           <circle cx="22" cy="22" r="12" />
@@ -67,7 +67,7 @@ export default function Services({ onOpenModal }: ServicesProps) {
       name: 'Product Launch Spectacles',
       desc: 'Reveal your product under 100s of drones lights in the sky. A show that generates press coverage, social media virality, and audience awe — all in one night.',
       modalTitle: 'Product Launch Spectacles',
-      modalDesc: "Your product launch is your brand's first impression. An aerial reveal with 500+ drones creates press-worthy moments that generate media coverage worth 10x your investment.",
+      modalDesc: "Your product launch is your brand's first impression. An aerial reveal with up to 200 drones creates a press-worthy moment that guests film and share.",
       icon: (
         <svg className="srv-icon w-11 h-11 mb-8 text-gold" viewBox="0 0 44 44" fill="none" stroke="currentColor" strokeWidth="1.2">
           <path d="M22 8l3 9h9l-7.5 5.5 3 9L22 27l-7.5 4.5 3-9L10 17h9z" />

@@ -1,67 +1,30 @@
-'use client';
+import StoriesPageView from '@/components/stories/StoriesPageView';
+import JsonLd from '@/components/seo/JsonLd';
+import { getPublishedStoriesServer } from '@/lib/stories/queries-server';
+import { absoluteUrl, breadcrumbJsonLd } from '@/lib/seo/site';
 
-import { useEffect, useState, useCallback } from 'react';
-import Navbar from '@/components/Navbar';
-import Footer from '@/components/Footer';
-import BookingModal from '@/components/BookingModal';
-import StoryHero from '@/components/stories/StoryHero';
-import StoryCard from '@/components/stories/StoryCard';
-import StoryModal from '@/components/stories/StoryModal';
-import StoryFilters from '@/components/stories/StoryFilters';
-import { getPublishedStories, getRelatedStories } from '@/lib/stories/queries';
-import type { ContentStory } from '@/lib/stories/types';
+export const revalidate = 60;
 
-export default function StoriesPage() {
-  const [stories, setStories] = useState<ContentStory[]>([]);
-  const [category, setCategory] = useState<string>('All Stories');
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTitle, setModalTitle] = useState('');
-  const [modalDesc, setModalDesc] = useState('');
-  const [activeStory, setActiveStory] = useState<ContentStory | null>(null);
-  const [related, setRelated] = useState<ContentStory[]>([]);
+export default async function StoriesPage() {
+  const stories = await getPublishedStoriesServer();
 
-  useEffect(() => {
-    getPublishedStories().then(setStories);
-  }, []);
-
-  const openModal = (title: string, desc: string) => {
-    setModalTitle(title);
-    setModalDesc(desc);
-    setModalOpen(true);
+  const listLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'FLYBIT Dynamics drone show stories',
+    itemListElement: stories.map((s, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: absoluteUrl(`/stories/${s.slug}`),
+      name: s.title,
+    })),
   };
 
-  const openStory = useCallback(async (story: ContentStory) => {
-    setActiveStory(story);
-    const rel = await getRelatedStories(story.slug, story.showType, 3);
-    setRelated(rel);
-  }, []);
-
-  const filtered = category === 'All Stories' ? stories : stories.filter((s) => s.showType === category);
-
   return (
-    <div className="min-h-screen bg-black text-text">
-      <Navbar onOpenModal={openModal} />
-      <StoryHero />
-      <section className="px-6 md:px-20 pb-28 max-w-[1440px] mx-auto">
-        <StoryFilters activeCategory={category} onCategoryChange={setCategory} />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
-          {filtered.map((story) => (
-            <StoryCard key={story.id} story={story} onClick={openStory} />
-          ))}
-        </div>
-        {filtered.length === 0 && (
-          <p className="text-center text-text-muted py-16">No stories in this category yet.</p>
-        )}
-      </section>
-      <Footer onOpenModal={openModal} />
-      <BookingModal isOpen={modalOpen} onClose={() => setModalOpen(false)} title={modalTitle} description={modalDesc} />
-      <StoryModal
-        story={activeStory}
-        relatedStories={related}
-        onClose={() => setActiveStory(null)}
-        onRelatedClick={openStory}
-        onOpenModal={openModal}
-      />
-    </div>
+    <>
+      <JsonLd data={listLd} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Stories', path: '/stories' }])} />
+      <StoriesPageView initialStories={stories} />
+    </>
   );
 }

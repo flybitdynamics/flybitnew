@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { RelatedLinks, CityDirectory } from '@/components/seo/RichSections';
 import BookingModal from '@/components/BookingModal';
 import Link from 'next/link';
 
@@ -117,6 +118,10 @@ export default function DroneShowIndiaLanding({
           </div>
         </div>
       </section>
+
+      <CityDirectory />
+
+      <RelatedLinks />
 
       <Footer onOpenModal={openModal} />
 

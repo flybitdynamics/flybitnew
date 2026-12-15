@@ -55,10 +55,10 @@ export default function WhyChooseUs({ onOpenModal }: WhyChooseUsProps) {
       ),
     },
     {
-      title: '100 to 150 Drones',
-      desc: '100 to 150 drones per show, 10–12 min duration.',
-      modalTitle: '100 to 500+ Drones Scale',
-      modalDesc: 'From intimate premium private events to grand regional celebrations, we deploy fleets ranging from 100 up to 500+ highly precise storytelling drones, operating a spectacular 10 to 12 minutes of active animation.',
+      title: '100 to 200 Drones',
+      desc: '100 to 200 drones per show, 5–10 min in the air.',
+      modalTitle: 'A 200-Drone Fleet',
+      modalDesc: 'From intimate premium private events to grand regional celebrations, we fly shows of 100 to 200 precise storytelling drones from our own 200-drone fleet, with 5 to 10 minutes of active animation.',
       icon: (
         <svg className="w-8 h-8 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
           <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />

@@ -2,6 +2,8 @@
 
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
+import JsonLd from '@/components/seo/JsonLd';
+import { faqJsonLd, breadcrumbJsonLd } from '@/lib/seo/site';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import Link from 'next/link';
@@ -48,6 +50,8 @@ export default function WhatIsDroneShowPage() {
 
   return (
     <main className="min-h-screen bg-black text-text selection:bg-gold selection:text-black">
+      <JsonLd data={faqJsonLd(FAQ_ITEMS)} />
+      <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'What Is a Drone Light Show?', path: '/what-is-a-drone-light-show' }])} />
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}

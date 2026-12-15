@@ -43,7 +43,7 @@ export default function CTA({ onOpenModal }: CTAProps) {
             onClick={() =>
               onOpenModal(
                 'Book Your Show',
-                "Tell us about your event and we'll design the perfect aerial spectacle — from 200 to 3,000 drones, anywhere in India."
+                "Tell us about your event and we'll design the perfect aerial spectacle — with up to 200 drones, anywhere in India."
               )
             }
             className="bg-gold hover:bg-gold-light text-black font-medium px-11 py-4 text-[0.75rem] tracking-[0.18em] uppercase rounded-[2px] transition-all duration-200 cursor-pointer md:cursor-none hover:-translate-y-1 font-sans"
