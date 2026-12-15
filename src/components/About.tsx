@@ -53,7 +53,7 @@ export default function About({ onOpenModal }: AboutProps) {
           India&apos;s Sky Is Our <em className="text-gold italic">Canvas</em>
         </h2>
         <p className="text-[0.9rem] text-text-muted leading-relaxed max-w-[500px]">
-          Founded in 2024, FLYBIT Dynamics is the leading drone show company in India. We combine military-grade drone technology with cinematic storytelling to deliver premium drone show india events that leave audiences speechless.
+          Founded in 2024, FLYBIT Dynamics is the leading drone show company in Gujarat and West India. We combine military-grade drone technology with cinematic storytelling to deliver premium drone show india events that leave audiences speechless.
         </p>
         <p className="text-[0.9rem] text-text-muted leading-relaxed max-w-[500px] mt-5">
           As a specialized drone light show company, every FLYBIT drone light show is designed, choreographed, and executed in-house. We deliver the most spectacular drone light show india displays for weddings, brand events, and VVIP celebrations.
