@@ -86,7 +86,7 @@ export default function BlogListContainer({ initialBlogs }: BlogListContainerPro
             </svg>
             <h3 className="font-cormorant text-xl text-text mb-2">No Articles Found</h3>
             <p className="font-sans text-xs text-text-muted max-w-sm mx-auto">
-              We couldn't find any articles matching your search query. Try broadening your keywords.
+              We couldn&apos;t find any articles matching your search query. Try broadening your keywords.
             </p>
           </div>
         ) : (

@@ -26,7 +26,7 @@ export default function CTA({ onOpenModal }: CTAProps) {
           Ready to Book?
         </div>
         <h2 className="font-bebas text-5xl md:text-7xl lg:text-[7rem] leading-[0.88] tracking-[0.04em] mb-6">
-          LET'S LIGHT UP
+          LET&apos;S LIGHT UP
           <br />
           YOUR <span className="text-gold">SKY</span>
         </h2>
@@ -35,7 +35,7 @@ export default function CTA({ onOpenModal }: CTAProps) {
         <div className="w-[70px] h-[1px] bg-gold-dim mx-auto my-8" />
 
         <p className="text-[0.9rem] text-text-muted leading-relaxed max-w-[400px] mx-auto mb-12">
-          Every great show begins with a conversation. Tell us about your event and we'll craft something extraordinary.
+          Every great show begins with a conversation. Tell us about your event and we&apos;ll craft something extraordinary.
         </p>
 
         <div className="flex gap-4 justify-center flex-wrap">

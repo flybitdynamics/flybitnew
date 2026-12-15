@@ -52,7 +52,7 @@ export default function Faq() {
       <div className="fl">
         <div className="eyebrow">Common Questions</div>
         <h2 className="sec-title">Typical Client <em>Questions</em></h2>
-        <p className="sec-body">These are the questions most clients ask before moving ahead. If yours isn't here, reach out — we answer within 24 hours.</p>
+        <p className="sec-body">These are the questions most clients ask before moving ahead. If yours isn&apos;t here, reach out — we answer within 24 hours.</p>
         <div style={{ marginTop: '2.5rem' }}>
           <Link href="/contact" className="btn-g">Ask Us Directly →</Link>
         </div>

@@ -103,7 +103,7 @@ export default function Testimonials({ onOpenModal }: TestimonialsProps) {
               </div>
 
               <p className="testi-text font-cormorant text-[1.05rem] italic text-text leading-relaxed mb-6 line-clamp-4">
-                "{testi.text}"
+                &quot;{testi.text}&quot;
               </p>
 
               <div className="testi-name text-[0.72rem] font-medium tracking-[0.12em] uppercase text-gold">

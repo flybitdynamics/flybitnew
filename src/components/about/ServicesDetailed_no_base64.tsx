@@ -35,7 +35,7 @@ export default function ServicesDetailed({ onOpenModal }: ServicesDetailedProps)
   <div className="srv-head fu">
     <div className="eyebrow">What We Do</div>
     <h2 className="sec-title">Five Categories, <em>Infinite</em> Possibilities</h2>
-    <p className="sec-body">Every show is a bespoke creation — designed around your event's purpose, scale, and audience.</p>
+    <p className="sec-body">Every show is a bespoke creation — designed around your event&apos;s purpose, scale, and audience.</p>
   </div>
   <div className="srv-tabs fu">
     <button className={`stab ${activeTab === 'social' ? 'active' : ''}`} onClick={() => setActiveTab('social')}>Social Events</button>

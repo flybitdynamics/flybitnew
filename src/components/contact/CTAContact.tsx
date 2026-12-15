@@ -21,7 +21,7 @@ export default function CTAContact() {
         </div>
         
         <h2 className="font-bebas text-[clamp(3rem,8vw,6.5rem)] leading-[0.88] tracking-[0.04em] mb-6 text-text uppercase">
-          LET'S MAKE YOUR<br />EVENT <span className="text-gold">UNFORGETTABLE</span>
+          LET&apos;S MAKE YOUR<br />EVENT <span className="text-gold">UNFORGETTABLE</span>
         </h2>
         
         <div className="w-[70px] h-[1px] bg-gold-dim/40 mx-auto my-8" />

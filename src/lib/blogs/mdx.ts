@@ -84,7 +84,7 @@ export function markdownToHtml(markdown: string): string {
     const line = lines[i];
     const match = line.match(/^\s*[-\*]\s+(.*)$/);
     if (match) {
-      let content = match[1];
+      const content = match[1];
       if (!insideList) {
         lines[i] = `<ul>\n<li>${content}</li>`;
         insideList = true;

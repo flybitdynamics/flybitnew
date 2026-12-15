@@ -340,7 +340,7 @@ export default function BlogForm({ initial, onSaved }: BlogFormProps) {
         </div>
 
         {(!form.faqs || form.faqs.length === 0) ? (
-          <p className="text-xs text-text-dim italic">No FAQs added yet. Click "+ Add FAQ" to add accordion questions.</p>
+          <p className="text-xs text-text-dim italic">No FAQs added yet. Click &quot;+ Add FAQ&quot; to add accordion questions.</p>
         ) : (
           <div className="space-y-4 max-h-[300px] overflow-y-auto pr-1">
             {form.faqs.map((faq, index) => (

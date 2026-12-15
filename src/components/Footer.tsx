@@ -24,7 +24,7 @@ export default function Footer({ onOpenModal }: FooterProps) {
             />
           </a>
           <p className="foot-tagline text-[0.82rem] text-white/90 leading-relaxed mt-5 max-w-[260px]">
-            India's premier drone light show company — illuminating celebrations with technology and artistry.
+            India&apos;s premier drone light show company — illuminating celebrations with technology and artistry.
           </p>
           <div className="mt-6">
             <img
@@ -56,14 +56,14 @@ export default function Footer({ onOpenModal }: FooterProps) {
               </a>
             </li>
             <li>
-              <a href="/stories" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none">
+              <Link href="/stories" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none">
                 Stories & Insights
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/blog" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none">
+              <Link href="/blog" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none">
                 Blog
-              </a>
+              </Link>
             </li>
             <li>
               <a href="/technology" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none">

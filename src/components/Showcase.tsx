@@ -154,7 +154,7 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
             Portfolio Showcase
           </div>
           <h2 className="font-cormorant text-4xl md:text-5xl font-light text-text leading-tight mb-2 md:mb-0">
-            Moments We've <em className="text-gold italic">Painted</em>
+            Moments We&apos;ve <em className="text-gold italic">Painted</em>
           </h2>
         </div>
       </div>

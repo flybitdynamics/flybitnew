@@ -37,8 +37,8 @@ export default function Contact() {
     <section id="contact">
       <div className="fl">
         <div className="eyebrow">Get in Touch</div>
-        <h2 className="sec-title">Let's Light Up <em>Your Sky</em></h2>
-        <p className="sec-body" style={{ marginBottom: '2rem' }}>Ready to create something extraordinary? Tell us about your event and we'll respond within 24 hours with a concept proposal.</p>
+        <h2 className="sec-title">Let&apos;s Light Up <em>Your Sky</em></h2>
+        <p className="sec-body" style={{ marginBottom: '2rem' }}>Ready to create something extraordinary? Tell us about your event and we&apos;ll respond within 24 hours with a concept proposal.</p>
         <div className="contact-offices">
           <div className="office-card">
             <div className="office-tag">Address</div>

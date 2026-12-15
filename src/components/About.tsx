@@ -50,7 +50,7 @@ export default function About({ onOpenModal }: AboutProps) {
           Who We Are
         </div>
         <h2 className="font-cormorant text-4xl md:text-5xl font-light text-text leading-tight mb-6">
-          India's Sky Is Our <em className="text-gold italic">Canvas</em>
+          India&apos;s Sky Is Our <em className="text-gold italic">Canvas</em>
         </h2>
         <p className="text-[0.9rem] text-text-muted leading-relaxed max-w-[500px]">
           Founded in 2024, FLYBIT Dynamics is the leading drone show company in India. We combine military-grade drone technology with cinematic storytelling to deliver premium drone show india events that leave audiences speechless.

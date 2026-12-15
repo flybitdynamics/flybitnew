@@ -77,11 +77,11 @@ export default function HeroAbout({ onOpenModal }: HeroAboutProps) {
           </h1>
 
           <p className="font-cormorant text-[1.2rem] italic font-light text-text-muted leading-[1.75] max-w-[440px] mb-4">
-            Lighting up the sky isn't just a show — it's an experience your audience will <em className="text-gold">never forget.</em>
+            Lighting up the sky isn&apos;t just a show — it&apos;s an experience your audience will <em className="text-gold">never forget.</em>
           </p>
 
           <p className="font-cormorant text-[1.3rem] md:text-[1.5rem] italic text-gold mb-10">
-            "Precision. Creativity. Technology."
+            &quot;Precision. Creativity. Technology.&quot;
           </p>
 
           <div className="flex gap-4 flex-wrap mb-14">

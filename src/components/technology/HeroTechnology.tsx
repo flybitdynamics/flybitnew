@@ -38,7 +38,7 @@ export default function HeroTechnology() {
           </h1>
           
           <p className="text-[0.95rem] text-text-muted leading-[1.9] max-w-[480px] font-sans mb-10">
-            At the heart of every FLYBIT show lies military-grade hardware, proprietary software, and synchronized choreography that pushes the boundaries of what's possible in the sky.
+            At the heart of every FLYBIT show lies military-grade hardware, proprietary software, and synchronized choreography that pushes the boundaries of what&apos;s possible in the sky.
           </p>
 
           <div className="flex gap-4 flex-wrap">

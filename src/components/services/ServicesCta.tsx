@@ -23,14 +23,14 @@ export default function ServicesCta({ onOpenModal }: ServicesCtaProps) {
         </div>
         
         <h2 className="cta-title font-bebas text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] tracking-[0.04em] text-text mb-8">
-          LET'S LIGHT UP<br />
+          LET&apos;S LIGHT UP<br />
           YOUR <span className="text-gold">SKY</span>
         </h2>
         
         <div className="w-[70px] h-[1px] bg-gold-dim mx-auto mb-8" />
         
         <p className="cta-sub text-[0.9rem] text-text-muted leading-[1.9] max-w-[420px] mx-auto mb-12 font-sans">
-          Every extraordinary show begins with a conversation. Tell us about your event and we'll craft something the world has never seen.
+          Every extraordinary show begins with a conversation. Tell us about your event and we&apos;ll craft something the world has never seen.
         </p>
         
         <div className="flex gap-4 justify-center items-center flex-wrap">

@@ -231,7 +231,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
       <div className="relative z-10 text-left px-6 md:px-20 max-w-[1440px] w-full mx-auto select-none pt-6">
         <h1 className="text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-10 flex items-center justify-start gap-4 font-sans font-medium">
           <span className="w-10 h-[1px] bg-gold-dim" />
-          India's Premier Drone Light Show Company
+          India&apos;s Premier Drone Light Show Company
         </h1>
         <div className="font-bebas text-[clamp(4.5rem,13vw,12rem)] leading-[0.86] tracking-[0.03em] mb-8">
           <span className="text-gold block">FLYBIT</span>
