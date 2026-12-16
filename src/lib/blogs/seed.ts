@@ -3,7 +3,7 @@ import type { BlogPost } from './types';
 export const SEED_BLOGS: BlogPost[] = [
   {
     id: 'blog-why-drone-light-shows-are-the-future-of-event-entertainment',
-    title: 'Why Drone Light Shows Are Becoming the Future of Event Entertainment',
+    title: 'Why Drone Light Shows Are the Future of Events',
     slug: 'why-drone-light-shows-are-the-future-of-event-entertainment',
     description: 'Discover why drone light shows are transforming modern event entertainment, from weddings and festivals to corporate events and national celebrations.',
     content: `<p>The way people experience live events is changing. Audiences no longer want entertainment that simply fills a stage or creates a moment of excitement. They want experiences that surprise them, connect with them emotionally, and give them something worth remembering.</p>

@@ -1,5 +1,5 @@
 ---
-title: "Why Drone Light Shows Are Becoming the Future of Event Entertainment"
+title: "Why Drone Light Shows Are the Future of Events"
 slug: "why-drone-light-shows-are-the-future-of-event-entertainment"
 description: "Discover why drone light shows are transforming modern event entertainment, from weddings and festivals to corporate events and national celebrations."
 date: "2026-11-20"

@@ -3,6 +3,8 @@ import path from 'path';
 import type { BlogPost } from './types';
 import { calculateReadingTime } from '../stories/utils';
 import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
+import { mapFirestoreDoc } from './firestore-mapper';
+import archivedBlogs from './archive.json';
 
 // Helper to parse YAML-like frontmatter
 export function parseFrontmatter(fileContent: string) {
@@ -247,6 +249,14 @@ export function getStaticBlogs(): BlogPost[] {
         createdAt: dateStr,
         updatedAt: dateStr,
       });
+    }
+
+    // Posts first written in the admin panel (Firestore), kept here so they stay online
+    // even when the database cannot be reached. A live Firestore copy still wins.
+    const staticSlugs = new Set(posts.map((p) => p.slug));
+    for (const raw of archivedBlogs as Array<Record<string, unknown> & { id: string; slug: string }>) {
+      if (staticSlugs.has(raw.slug)) continue;
+      posts.push({ ...mapFirestoreDoc(raw.id, { ...raw, published: true, status: 'published' }) });
     }
 
     return posts;
