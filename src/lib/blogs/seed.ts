@@ -619,7 +619,7 @@ export const SEED_BLOGS: BlogPost[] = [
   <li><strong>Budget:</strong> What production scale are you considering?</li>
   <li><strong>Operational feasibility:</strong> What permissions, safety arrangements, and technical requirements apply?</li>
 </ul>
-<p>Based on these factors, we help develop a suitable show concept. Our website highlights 100-drone, 150-drone, and 200-drone configurations, with larger fleets available on request, subject to project requirements.</p>
+<p>Based on these factors, we help develop a suitable show concept. Our website highlights 100-drone, 150-drone, and 200-drone configurations. FLYBIT Dynamics flies shows of up to 200 drones from its own fleet.</p>
 
 <h2>7. Checklist: What Information Should You Share Before Booking?</h2>
 <p>If you are planning a drone light show, having the following information ready can make the planning process easier:</p>

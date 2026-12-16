@@ -21,6 +21,8 @@ export interface ContentStory {
   thumbnailUrl: string;
   coverImageUrl: string;
   videoUrl: string;
+  /** Video length as ISO 8601, e.g. PT1M4S (used in VideoObject structured data). */
+  videoDuration?: string;
   instagramUrl: string;
   xUrl?: string;
   facebookUrl?: string;

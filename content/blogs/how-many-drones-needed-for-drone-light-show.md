@@ -84,7 +84,7 @@ It may be appropriate for larger celebrations and corporate productions where th
 
 For larger public events and highly detailed visual concepts, organizers may consider fleets of 300 drones or more. Larger configurations can support more ambitious creative productions, including multiple visual elements and elaborate animated sequences.
 
-However, larger fleets also require additional consideration for launch space, logistics, technical infrastructure, operational planning, and applicable permissions. The available fleet and production requirements must be confirmed with the show provider.
+However, larger fleets also require additional consideration for launch space, logistics, technical infrastructure, operational planning, and applicable permissions. The available fleet and production requirements must be confirmed with the show provider. FLYBIT Dynamics currently flies shows of up to 200 drones from its own fleet.
 
 ## 3. What Factors Determine the Right Number of Drones?
 
@@ -157,7 +157,7 @@ At **FLYBIT Dynamics**, we understand that every event has different requirement
 - **Budget:** What production scale are you considering?
 - **Operational feasibility:** What permissions, safety arrangements, and technical requirements apply?
 
-Based on these factors, we help develop a suitable show concept. Our website highlights 100-drone, 150-drone, and 200-drone configurations, with larger fleets available on request, subject to project requirements.
+Based on these factors, we help develop a suitable show concept. Our website highlights 100-drone, 150-drone, and 200-drone configurations. FLYBIT Dynamics flies shows of up to 200 drones from its own fleet.
 
 ## 7. Checklist: What Information Should You Share Before Booking?
 

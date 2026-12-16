@@ -1,7 +1,7 @@
-import { shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { ContentStory } from './types';
 import { getCanonicalUrl, getStoryMetaDescription, getStoryMetaTitle } from './utils';
-import { DEFAULT_LOGO } from '@/lib/public-assets';
+import { DEFAULT_LOGO, publicAsset } from '@/lib/public-assets';
 
 export function buildArticleJsonLd(story: ContentStory) {
   const url = getCanonicalUrl(story.slug);
@@ -35,14 +35,24 @@ export function buildArticleJsonLd(story: ContentStory) {
 export function buildVideoJsonLd(story: ContentStory) {
   if (!story.videoUrl) return null;
 
+  // Google needs absolute URLs for the video file and its thumbnail.
+  const contentUrl = absoluteUrl(publicAsset(story.videoUrl));
+  const thumbnail = absoluteUrl(publicAsset(story.thumbnailUrl || story.coverImageUrl));
+
   return {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
     name: story.title,
-    description: story.shortDescription,
-    thumbnailUrl: story.thumbnailUrl || story.coverImageUrl,
+    description: getStoryMetaDescription(story),
+    thumbnailUrl: [thumbnail],
     uploadDate: story.createdAt,
-    contentUrl: story.videoUrl,
+    ...(story.videoDuration ? { duration: story.videoDuration } : {}),
+    contentUrl,
+    publisher: {
+      '@type': 'Organization',
+      name: 'FLYBIT Dynamics',
+      logo: { '@type': 'ImageObject', url: DEFAULT_LOGO },
+    },
   };
 }
 

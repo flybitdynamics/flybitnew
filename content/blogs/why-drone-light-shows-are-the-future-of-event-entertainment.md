@@ -141,6 +141,6 @@ At **FLYBIT Dynamics**, we combine drone technology, creative choreography, and 
 
 Our drone light show services are designed for weddings, corporate events, product launches, cultural celebrations, government events, and more.
 
-With a fleet of up to 150 available drones, customized formations, and end-to-end show planning, we help event organizers bring their ideas to life in the sky. Whether you are planning a wedding, launching a product, or organizing a large celebration, our team can help you explore the possibilities.
+With a fleet of up to 200 available drones, customized formations, and end-to-end show planning, we help event organizers bring their ideas to life in the sky. Whether you are planning a wedding, launching a product, or organizing a large celebration, our team can help you explore the possibilities.
 
 Ready to create an unforgettable experience? Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) and connect with FLYBIT Dynamics to plan your next drone light show.

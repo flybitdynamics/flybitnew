@@ -3,7 +3,7 @@ import { pageMetadata } from '@/lib/seo/site';
 import { withCityExtras } from '@/lib/seo/city-server';
 
 export const metadata: Metadata = withCityExtras(pageMetadata({
-  title: "Best Drone Light Show in Udaipur | Cost & Booking | FLYBIT",
+  title: "Drone Light Show in Udaipur | Cost & Booking | FLYBIT",
   description: "Drone light shows over Udaipur's lakes and palaces for destination weddings and royal celebrations. Designed and flown by FLYBIT Dynamics.",
   keywords: [
     "drone light show udaipur",

@@ -9,11 +9,11 @@ export default function UdaipurPage() {
       content={CITIES['drone-light-show-udaipur']}
       image={cityImage('drone-light-show-udaipur', 'Udaipur')}
       city="Udaipur"
-      tagline="Breathtaking Aerial Displays in Udaipur"
+      tagline="Destination Wedding Drone Shows in Udaipur"
       h1="Drone Light Show in Udaipur"
-      introText="Transform the 'City of Lakes' into a canvas of light. FLYBIT Dynamics designs custom drone light show Udaipur experiences, creating reflections of magic over Lake Pichola and Fateh Sagar. As a leading choice for a wedding drone show Udaipur, we bring world-class destination wedding drone show expertise to premium celebrations."
-      landmarkDetails="With its stunning lake palaces, luxury resorts, and floating heritage hotels, Udaipur is a dream destination. When planning a drone show Udaipur event, our technical team handles all safety margins specifically optimized for lakeside operations. If you are curious about the udaipur drone show cost, we provide transparent pricing for synchronized 3D patterns that reflect beautifully off the water's surface."
-      popularEvents="Whether it is a romantic sky proposal, a grand wedding sangeet night at Jagmandir Island Palace, or a luxury corporate retreat, our drone show in udaipur designs provide a stunning, modern, and eco-friendly alternative to traditional fireworks."
+      introText="FLYBIT Dynamics designs custom drone light shows for destination weddings and events in Udaipur. Our crew travels from Ahmedabad with the fleet, and every show is designed for you: couple names, monograms and messages for your guests, timed to your music."
+      landmarkDetails="Udaipur's lakes, palace hotels and resorts make a beautiful backdrop for a drone show. Shows near water and heritage buildings need careful planning of the launch area and the flight area, and the hotel and the airspace both have to allow it. We check this with your venue before booking is final. Prices for drone shows in Udaipur start from ₹4 lakh."
+      popularEvents="Destination weddings, receptions and sangeet nights, sky proposals, and corporate retreats."
     />
   );
 }

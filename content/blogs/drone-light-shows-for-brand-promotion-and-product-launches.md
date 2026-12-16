@@ -168,6 +168,6 @@ Our services include:
 - Customized aerial storytelling
 - Event-specific choreography
 
-With an available fleet of up to 150 drones and in-house show planning, we work with businesses and event organizers to develop visual concepts suited to their objectives. Whether you are introducing a new product, celebrating a company milestone, or organizing a major corporate event, our team can help you explore how drone technology can become part of the experience.
+With an available fleet of up to 200 drones and in-house show planning, we work with businesses and event organizers to develop visual concepts suited to their objectives. Whether you are introducing a new product, celebrating a company milestone, or organizing a major corporate event, our team can help you explore how drone technology can become part of the experience.
 
 Take your brand beyond traditional advertising. Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) and connect with FLYBIT Dynamics to discuss your next corporate drone light show.

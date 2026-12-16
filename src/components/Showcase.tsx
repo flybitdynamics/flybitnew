@@ -19,18 +19,19 @@ export interface ShowItem {
 }
 
 const SHOWS_RAW: ShowItem[] = [
-  // Video Show Reels
-  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Amrut Vandana Drone Show', src: '/reelsthumbnail/amrut vandana.png', videoUrl: '/stories/YyETexLFNGtBRZkqv6Qu/video.mp4' },
-  { tag: 'Sports Video', cat: 'videos', isVideo: true, name: 'GDP Cup 2026 Drone Spectacle', src: '/reelsthumbnail/GDP cup 2026.png', videoUrl: '/stories/Zd7nGPrFQYPGLtU3njiS/video.mp4' },
-  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Hanuman Jayanti Drone Show', src: '/reelsthumbnail/hanuman jayanti.png', videoUrl: '/stories/mwSAWYi49Z8wt2YBK7SB/video.mp4' },
-  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Het & Rucha Wedding Drone Show', src: '/reelsthumbnail/Het & Rucha Wedding.png', videoUrl: '/stories/AO1Z8RQ9AM6JHQp6EySN/video.mp4' },
-  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Khodiyar Ma Temple Drone Show', src: '/reelsthumbnail/khodiyar ma temple ( kkv ).png', videoUrl: '/stories/V1SakUWqB5qHXhklphTw/video.mp4' },
-  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Namotsav Drone Light Performance', src: '/reelsthumbnail/namotsav.png', videoUrl: '/stories/Cb1YHJMLLjm6XMmoOZpx/video.mp4' },
-  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Prateek & Jenny Wedding Drones', src: '/reelsthumbnail/prateek & jenny wedding drones show.png', videoUrl: '/stories/peiPa6iVL3irXCVrKDNQ/video.mp4' },
-  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Ram Navami Sky Performance', src: '/reelsthumbnail/ram navmi.png', videoUrl: '/stories/n0HrUCdju1Q2chJh1S42/video.mp4' },
-  { tag: 'Tech & Ent Video', cat: 'videos', isVideo: true, name: 'Science City Drone Show', src: '/reelsthumbnail/science city drones show.png', videoUrl: '/stories/3fXIKCCdkWQLC4ZtpBCZ/video.mp4' },
-  { tag: 'Drone Show Video', cat: 'videos', isVideo: true, name: 'IPL Opening Drone Show', src: '/reelsthumbnail/magnific_enhance-this-real-drone-l_jSazQqBLD0.png', videoUrl: '/stories/QEy7ZR7rK1gQDS7g105G/video.mp4' },
-
+  // Show reels: website versions of our real shows (1080p, stored under stories-web/)
+  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Amrut Vandana at SGVP', src: '/reelsthumbnail/amrut vandana.png', videoUrl: '/stories-web/amrut-vandana.mp4' },
+  { tag: 'Sports Video', cat: 'videos', isVideo: true, name: 'DGP Cup 2026, Gujarat Police', src: '/reelsthumbnail/GDP cup 2026.png', videoUrl: '/stories-web/dgp-cup-2026.mp4' },
+  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Hanuman Jayanti, Royal Rivaz Farm', src: '/reelsthumbnail/hanuman jayanti.png', videoUrl: '/stories-web/hanuman-jayanti.mp4' },
+  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Het & Rucha Wedding', src: '/reelsthumbnail/Het & Rucha Wedding.png', videoUrl: '/stories-web/wedding.mp4' },
+  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Khodiyar Maa Temple, KKV Dham', src: '/reelsthumbnail/khodiyar ma temple ( kkv ).png', videoUrl: '/stories-web/khodiyar-ma-temple-kkv.mp4' },
+  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Namotsav', src: '/reelsthumbnail/namotsav.png', videoUrl: '/stories-web/namotsav.mp4' },
+  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Prateek & Jeny Wedding', src: '/reelsthumbnail/prateek & jenny wedding drones show.png', videoUrl: '/stories-web/prateek-jenny-wedding.mp4' },
+  { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Ram Navmi, Science City', src: '/reelsthumbnail/ram navmi.png', videoUrl: '/stories-web/ram-navmi.mp4' },
+  { tag: 'Education Video', cat: 'videos', isVideo: true, name: 'Science City Drone Show', src: '/reelsthumbnail/science city drones show.png', videoUrl: '/stories-web/science-city-drones-show.mp4' },
+  { tag: 'Education Video', cat: 'videos', isVideo: true, name: 'SciKnow Fest', src: '/stories/sciknow-fest/thumbnail.png', videoUrl: '/stories-web/sciknow-fest.mp4' },
+  { tag: 'School Video', cat: 'videos', isVideo: true, name: 'Satdham Vidyamandir Inauguration', src: '/stories/satdham-vidyamandir-inauguration-ahmedabad/thumbnail.png', videoUrl: '/stories-web/satdham-vidyamandir-inauguration-ahmedabad.mp4' },
+  { tag: 'Community Video', cat: 'videos', isVideo: true, name: 'Govindpur, Ahmedabad\'s 25th Ward', src: '/stories/govindpurs-recognition-as-ahmedabads-25th-ward/thumbnail.png', videoUrl: '/stories-web/govindpurs-recognition-as-ahmedabads-25th-ward.mp4' },
   // Photo Showcase Items
   { tag: 'Wedding', cat: 'wedding', name: 'Grand Sky Finale', src: '/past_shows/wedding images/ChatGPT Image May 29, 2026, 10_21_15 AM.png' },
   { tag: 'National Event', cat: 'government', name: 'Republic Day', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },

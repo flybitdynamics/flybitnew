@@ -50,7 +50,7 @@ export default function StoryVideoPlayer({
           muted
           loop
           playsInline
-          preload="auto"
+          preload={autoPlay ? 'auto' : 'metadata'}
           poster={posterSrc || undefined}
           className="w-full h-auto max-h-full object-contain mx-auto"
         >

@@ -9,11 +9,11 @@ export default function DelhiPage() {
       content={CITIES['drone-show-delhi']}
       image={cityImage('drone-show-delhi', 'Delhi')}
       city="Delhi"
-      tagline="Premium Drone Shows in Delhi NCR"
+      tagline="Private & Corporate Drone Shows in Delhi NCR"
       h1="Drone Show in Delhi"
-      introText="Illuminate the capital's skies. FLYBIT Dynamics is the top provider of drone light show delhi displays, delivering safe, fully approved aerial entertainment. We tailor every drone show in delhi for national celebrations, massive brand launches, and custom drone show delhi events."
-      landmarkDetails="Operating drone shows in the national capital region requires precise coordination. As a certified drone show company in delhi, FLYBIT Dynamics handles all regulatory clearances end-to-end. If you are planning a campaign and need details on drone show ncr cost, we provide flexible planning options to operate legally and safely."
-      popularEvents="From corporate product launches in Gurugram and Noida to a grand wedding drone show delhi in Chattarpur and Faridabad, our certified pilots deploy drone swarms to project custom storyboards, 3D products, and brand animations in the sky."
+      introText="FLYBIT Dynamics designs custom drone light shows for weddings, brand launches and corporate events in Delhi NCR. Our crew travels from Ahmedabad with the fleet, and every show is designed for you: your names, your logo or your message, timed to your music."
+      landmarkDetails="Much of central Delhi and the area around the airport is restricted airspace, so the venue decides what is possible. Farmhouses on the city's edges and many venues in Gurugram, Noida and Faridabad can work. We check your venue on the Digital Sky airspace map first and then apply for the permissions. Prices start from ₹4 lakh."
+      popularEvents="Farmhouse weddings and receptions, product and brand launches, corporate annual days and award nights, and private celebrations."
     />
   );
 }

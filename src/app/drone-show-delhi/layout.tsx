@@ -3,8 +3,8 @@ import { pageMetadata } from '@/lib/seo/site';
 import { withCityExtras } from '@/lib/seo/city-server';
 
 export const metadata: Metadata = withCityExtras(pageMetadata({
-  title: "Best Drone Show Company in Delhi NCR | FLYBIT Dynamics",
-  description: "Spectacular drone light shows in Delhi, Noida, and Gurugram. Safe, DGCA-approved drone shows for national events, corporate launches, and premium weddings.",
+  title: "Drone Show in Delhi NCR | Price & Booking | FLYBIT",
+  description: "Custom drone light shows in Delhi NCR for weddings, brand launches and corporate events. Venue airspace checked, permissions handled, from ₹4 lakh.",
   keywords: [
     "drone show delhi",
     "drone show in delhi",

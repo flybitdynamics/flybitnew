@@ -9,11 +9,11 @@ export default function JaipurPage() {
       content={CITIES['drone-show-jaipur']}
       image={cityImage('drone-show-jaipur', 'Jaipur')}
       city="Jaipur"
-      tagline="Premium Drone Shows in Rajasthan"
+      tagline="Wedding & Event Drone Shows in Jaipur"
       h1="Drone Show in Jaipur"
-      introText="Breathe life into the Pink City's historical sky. FLYBIT Dynamics brings world-class drone light show jaipur displays to Rajasthan, painting the royal horizon. Our team designs custom drone show jaipur spectacles and performs the finest drone show in jaipur with up to 200 synchronized drones for weddings and events."
-      landmarkDetails="From the grand backdrops of heritage palaces like Fairmont and Rambagh Palace to modern convention centers, Jaipur represents royal hospitality. As the leading drone show company in rajasthan, our drone swarms perform complex choreographies. We work closely with planners to detail the drone light show jaipur cost according to design scale."
-      popularEvents="We collaborate with top-tier organizers to deliver a spectacular wedding drone show jaipur sky finale, corporate brand launches, and desert festival openings that leave guests completely spellbound."
+      introText="FLYBIT Dynamics designs custom drone light shows for weddings and events in Jaipur. Our crew travels from Ahmedabad with the fleet, and we fly shows of up to 200 drones. Couple names, monograms, palace outlines and messages for your guests can all be drawn in light."
+      landmarkDetails="Jaipur's palace hotels, heritage properties and wedding lawns make beautiful settings for a drone show. Each venue needs a safe launch area and approval for the flight, so we check the location with your planner and the hotel before booking is final. Prices for drone shows in Jaipur start from ₹4 lakh."
+      popularEvents="Destination weddings and receptions, sangeet nights, corporate offsites and award nights, and festival celebrations."
     />
   );
 }

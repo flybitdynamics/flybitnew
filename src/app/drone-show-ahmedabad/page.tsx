@@ -9,11 +9,11 @@ export default function AhmedabadPage() {
       content={CITIES['drone-show-ahmedabad']}
       image={cityImage('drone-show-ahmedabad', 'Ahmedabad')}
       city="Ahmedabad"
-      tagline="Gujarat's Leading Drone Swarm Experts"
+      tagline="Drone Shows from Our Home Base in Gujarat"
       h1="Drone Show in Ahmedabad"
-      introText="Bring cutting-edge innovation to Gujarat's cultural heart. FLYBIT Dynamics delivers spectacular drone light show ahmedabad experiences. Whether you are looking for a public drone show in ahmedabad or a private display, we design a custom drone show ahmedabad event that provides premium entertainment for Navratri festivals, corporate milestones, and grand private functions."
-      landmarkDetails="From the technology hubs and Sabarmati Riverfront to major sports stadiums, Ahmedabad is a center of rapid growth. As the premier drone show company in gujarat, we comply perfectly with local flight permissions. For details on the ahmedabad drone show cost, our packages are scaled to deliver high-density drone animations for thousands of spectators."
-      popularEvents="We specialize in national holiday celebrations (Independence Day, Republic Day), major corporate inaugurations, and massive cultural gatherings. From a corporate drone show gujarat launch to grand weddings, we light up the sky with custom choreographies."
+      introText="FLYBIT Dynamics is an Ahmedabad drone show company. Our office, fleet and crew are on Science City Road, so we design and fly shows across the city and Gujarat without long travel. We have flown shows in and around Ahmedabad for temples, schools, civic celebrations, science festivals, police sports events and weddings."
+      landmarkDetails="Shows in Ahmedabad fly from school grounds, temple campuses, farmhouses, party plots and open lawns on the city's edges. Because we are local, we can visit your venue before the show, check the airspace near the airport and plan a safe launch area with you. Prices for drone shows in Ahmedabad start from ₹4 lakh."
+      popularEvents="Navratri and Garba nights, temple festivals and anniversaries, school and campus inaugurations, weddings and receptions, corporate annual days, real-estate launches and Uttarayan celebrations."
     />
   );
 }

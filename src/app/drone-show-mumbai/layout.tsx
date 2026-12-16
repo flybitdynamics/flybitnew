@@ -3,8 +3,8 @@ import { pageMetadata } from '@/lib/seo/site';
 import { withCityExtras } from '@/lib/seo/city-server';
 
 export const metadata: Metadata = withCityExtras(pageMetadata({
-  title: "Best Drone Show Company in Mumbai | FLYBIT Dynamics",
-  description: "Illuminating Mumbai skies. High-density drone shows in Mumbai for corporate milestones, weddings, sports openings, and entertainment events. DGCA certified.",
+  title: "Drone Show in Mumbai | Price & Booking | FLYBIT",
+  description: "Custom drone light shows in and around Mumbai for weddings, brand launches and corporate events. Venue airspace checked, permissions handled, from ₹4 lakh.",
   keywords: [
     "drone show mumbai",
     "drone show in mumbai",
