@@ -16,6 +16,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "media.flybitdynamics.com",
+        pathname: "/**",
+      },
+      {
+        protocol: "https",
         hostname: "*.r2.dev",
         pathname: "/**",
       },
