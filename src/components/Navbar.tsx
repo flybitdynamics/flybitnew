@@ -92,7 +92,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         </Link>
         
         {/* Desktop Links */}
-        <ul className="nav-links hidden md:flex gap-6 md:gap-10 list-none items-center">
+        <ul className="nav-links hidden md:flex gap-6 md:gap-4 xl:gap-8 2xl:gap-10 list-none items-center">
           <li>
             <Link href="/about" className={getLinkClass('/about')}>
               About
@@ -135,10 +135,11 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
               rel="noopener"
               title="Download the Flybit Dynamics drone light show company profile (PDF)"
               aria-label="Company Profile: download the Flybit Dynamics drone light show company profile (PDF)"
-              className="inline-flex items-center gap-2 border border-gold/70 text-gold hover:bg-gold hover:text-black font-medium px-4 lg:px-5 py-2.5 text-[0.72rem] tracking-[0.14em] uppercase rounded-[2px] transition-colors duration-200 no-underline md:cursor-none"
+              className="inline-flex items-center gap-2 whitespace-nowrap border border-gold/70 text-gold hover:bg-gold hover:text-black font-medium px-3 xl:px-4 py-2.5 text-[0.72rem] tracking-[0.14em] uppercase rounded-[2px] transition-colors duration-200 no-underline md:cursor-none"
             >
               <DownloadIcon />
-              <span className="hidden lg:inline">Company Profile</span>
+              <span className="hidden xl:inline 2xl:hidden">Profile</span>
+              <span className="hidden 2xl:inline">Company Profile</span>
             </a>
           </li>
           <li>
@@ -149,7 +150,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
                   "Tell us your event details and we'll craft the perfect aerial spectacle."
                 )
               }
-              className="nav-book bg-gold hover:bg-gold-light text-black font-medium px-6 py-2.5 text-[0.72rem] tracking-[0.14em] uppercase rounded-[2px] transition-colors duration-200 cursor-pointer md:cursor-none border-none"
+              className="nav-book whitespace-nowrap bg-gold hover:bg-gold-light text-black font-medium px-6 py-2.5 text-[0.72rem] tracking-[0.14em] uppercase rounded-[2px] transition-colors duration-200 cursor-pointer md:cursor-none border-none"
             >
               Book a Show
               
