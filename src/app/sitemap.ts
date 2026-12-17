@@ -21,6 +21,7 @@ const STATIC_PATHS: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/faqs', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/what-is-a-drone-light-show', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/drone-light-show-near-me', priority: 0.75, changeFrequency: 'monthly' },
+  { path: '/company-profile', priority: 0.7, changeFrequency: 'yearly' },
   // Company profile brochure (PDF in /public); Google indexes PDFs as documents
   { path: '/flybit-dynamics-drone-show-company-profile.pdf', priority: 0.6, changeFrequency: 'yearly' },
   // Occasions
