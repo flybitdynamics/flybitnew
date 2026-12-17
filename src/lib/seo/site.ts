@@ -17,7 +17,7 @@ export const BUSINESS = {
   name: SITE_NAME,
   legalName: 'FLYBIT Dynamics',
   foundingDate: '2024',
-  email: 'info@flybitdynamics.com',
+  email: 'flybitdynamics@gmail.com',
   phones: ['+918238220357', '+918238220347'],
   address: {
     streetAddress: '511, Satyamev Eminence, Science City Road, Sola',

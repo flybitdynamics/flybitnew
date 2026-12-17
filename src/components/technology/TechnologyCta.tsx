@@ -51,7 +51,7 @@ export default function TechnologyCta({ onOpenModal }: TechnologyCtaProps) {
         </div>
 
         <p className="mt-10 text-[0.68rem] text-text-muted tracking-[0.12em] font-sans">
-          Available Pan-India · info@flybitdynamics.com 
+          Available Pan-India · flybitdynamics@gmail.com 
         </p>
       </div>
     </section>

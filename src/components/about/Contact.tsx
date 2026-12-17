@@ -52,7 +52,7 @@ export default function Contact() {
           </div>
           <div className="cdet">
             <div className="cdet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></svg></div>
-            <div className="cdet-val"><a href="mailto:info@flybitdynamics.com">info@flybitdynamics.com</a></div>
+            <div className="cdet-val"><a href="mailto:flybitdynamics@gmail.com">flybitdynamics@gmail.com</a></div>
           </div>
           <div className="cdet">
             <div className="cdet-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg></div>

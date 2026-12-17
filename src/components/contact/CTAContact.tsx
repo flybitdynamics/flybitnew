@@ -56,7 +56,7 @@ export default function CTAContact() {
         </div>
 
         <p className="cta-note mt-10 text-[0.68rem] text-text-muted tracking-[0.12em] font-sans">
-          Available Pan-India · info@flybitdynamics.com · Response within 24 hours
+          Available Pan-India · flybitdynamics@gmail.com · Response within 24 hours
         </p>
       </div>
     </section>

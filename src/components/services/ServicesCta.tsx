@@ -50,7 +50,7 @@ export default function ServicesCta({ onOpenModal }: ServicesCtaProps) {
         </div>
         
         <p className="cta-note mt-10 text-[0.68rem] text-text-muted tracking-[0.12em] font-sans">
-          Available Pan-India · info@flybitdynamics.com 
+          Available Pan-India · flybitdynamics@gmail.com 
         </p>
       </div>
 

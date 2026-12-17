@@ -232,8 +232,8 @@ export default function Footer({ onOpenModal }: FooterProps) {
               </a>
             </li>
             <li>
-              <a href="mailto:info@flybitdynamics.com" className="text-white/90 hover:text-gold text-[0.82rem] font-sans transition-colors duration-200 md:cursor-none">
-                info@flybitdynamics.com
+              <a href="mailto:flybitdynamics@gmail.com" className="text-white/90 hover:text-gold text-[0.82rem] font-sans transition-colors duration-200 md:cursor-none">
+                flybitdynamics@gmail.com
               </a>
             </li>
             <li>
