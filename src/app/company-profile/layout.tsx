@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Company Profile 2026 | Drone Light Show Company in India | FLYBIT Dynamics',
+  title: 'Drone Show Company Profile 2026 | FLYBIT Dynamics',
   description:
-    'Download the FLYBIT Dynamics company profile (PDF, 31 pages): drone light shows for weddings, corporate launches, government events, festivals, sports and tourism. 200-drone fleet, DGCA-certified pilots, Ahmedabad.',
+    'Download the FLYBIT Dynamics company profile (PDF, 31 pages): drone light shows for weddings, corporate, government and festivals. 200-drone fleet, Ahmedabad.',
   keywords: [
     'drone show company profile',
     'drone light show company India',

@@ -264,6 +264,8 @@ export default function Footer({ onOpenModal }: FooterProps) {
             <Link href="/terms" className="hover:text-gold transition-colors">Terms of Service</Link>
             <span className="text-white/50">•</span>
             <Link href="/faqs" className="hover:text-gold transition-colors">FAQs</Link>
+            <span className="text-white/50">•</span>
+            <Link href="/company-profile" className="hover:text-gold transition-colors">Company Profile</Link>
           </div>
         </div>
         <div className="foot-socials flex gap-3">
