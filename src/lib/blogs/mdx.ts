@@ -80,28 +80,35 @@ export function markdownToHtml(markdown: string): string {
 
   // Process unordered lists (- item or * item)
   // Simple regex for lists
-  let insideList = false;
+  // Also numbered lists (1. item)
+  let insideList: 'ul' | 'ol' | null = null;
   const lines = html.split('\n');
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
-    const match = line.match(/^\s*[-\*]\s+(.*)$/);
-    if (match) {
-      const content = match[1];
+    const bullet = line.match(/^\s*[-\*]\s+(.*)$/);
+    const numbered = bullet ? null : line.match(/^\s*\d+[.)]\s+(.*)$/);
+    const kind = bullet ? 'ul' : numbered ? 'ol' : null;
+    if (kind) {
+      const content = (bullet || numbered)![1];
+      if (insideList && insideList !== kind) {
+        lines[i - 1] += `\n</${insideList}>\n`;
+        insideList = null;
+      }
       if (!insideList) {
-        lines[i] = `<ul>\n<li>${content}</li>`;
-        insideList = true;
+        lines[i] = `<${kind}>\n<li>${content}</li>`;
+        insideList = kind;
       } else {
         lines[i] = `<li>${content}</li>`;
       }
     } else {
       if (insideList) {
-        lines[i - 1] += '\n</ul>';
-        insideList = false;
+        lines[i - 1] += `\n</${insideList}>`;
+        insideList = null;
       }
     }
   }
   if (insideList) {
-    lines[lines.length - 1] += '\n</ul>';
+    lines[lines.length - 1] += `\n</${insideList}>`;
   }
   html = lines.join('\n');
 

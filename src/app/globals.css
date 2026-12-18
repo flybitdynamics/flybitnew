@@ -1082,6 +1082,21 @@ input, textarea {
   line-height: 1.7;
 }
 
+/* Numbered lists count 1, 2, 3 instead of showing bullets */
+ol > .blog-list {
+  counter-reset: blog-step;
+}
+ol > .blog-list li {
+  counter-increment: blog-step;
+  padding-left: 1.8rem;
+}
+ol > .blog-list li::before {
+  content: counter(blog-step) '.';
+  font-size: 0.9rem;
+  line-height: 1.7;
+  font-weight: 600;
+}
+
 .prose-story ul,
 .prose-story ol {
   margin: 0.8rem 0 1.2rem 1.2rem;
