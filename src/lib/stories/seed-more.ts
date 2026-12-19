@@ -112,9 +112,9 @@ ${tags(['EngagementDroneShow', 'WeddingDroneShow', 'ITCKarai', 'Gandhinagar', 'D
     showType: 'Social Events',
     instagramUrl: 'https://www.instagram.com/reel/De03nLSowtc/',
     shortDescription:
-      'An evening of service, resolve and dedication. For the Seva, Sankalp ane Samarpan Abhiyan in Ahmedabad, FLYBIT Dynamics lit the sky with a salute to women\'s empowerment, after a self-defence training programme for young women.',
+      'An evening of service, resolve and dedication. For the Seva, Sankalp ane Samarpan Abhiyan in Ahmedabad, FLYBIT Dynamics lit the sky with a salute to women\'s empowerment, after self-defence training for young women and ration-kit distribution for women in need.',
     content: `<h2>Lighting up the sky for a cause that matters</h2>
-<p>The Seva, Sankalp ane Samarpan Abhiyan brought hundreds of young women together for self-defence training, followed by an evening celebrating service, women's empowerment and community welfare. The organisers wanted the evening to end with a message the whole crowd would carry home.</p>
+<p>The Seva, Sankalp ane Samarpan Abhiyan brought young women together for self-defence training, along with ration-kit distribution for women in need, and an evening celebrating service, women's empowerment and community welfare. The organisers wanted the evening to end with a message the whole crowd would carry home.</p>
 <p>When the training ended and the lights dimmed, the drones rose above the ground and turned that message into pictures in the sky.</p>
 <h2>What the sky said</h2>
 <ul>
@@ -123,6 +123,7 @@ ${tags(['EngagementDroneShow', 'WeddingDroneShow', 'ITCKarai', 'Gandhinagar', 'D
 <li>A <strong>lotus</strong> and the <strong>map of India</strong>, a nation that rises with its daughters.</li>
 <li>The closing line: <em>when her dreams soar, the nation shines</em>.</li>
 </ul>
+<p>Our sincere thanks to <strong>Kamleshbhai Patel</strong> for being associated with this meaningful initiative, which put service and social responsibility at the front.</p>
 <h2>Drone shows for public campaigns</h2>
 <p>For awareness drives, government programmes and community campaigns, a drone show gathers a crowd and makes the message unforgettable, with no fire risk and no smoke. We design each formation around the campaign's theme and handle the permissions.</p>
 <p>See our <a href="/drone-show-for-government">drone shows for government and public events</a>.</p>
@@ -226,32 +227,34 @@ ${tags(['KesariyaNavratri', 'Navratri', 'Mandvi', 'Garba', 'MaaDurga', 'DroneSho
     createdAt: '2026-10-19T20:00:00.000Z',
   }),
   story({
-    title: 'Navratri Drone Show at Raas Garba',
+    title: 'Raas Navratri Drone Show, Ahmedabad',
     slug: 'raas-garba-navratri',
     showType: 'Sports & Entertainment',
     instagramUrl: 'https://www.instagram.com/reel/Del-sakRYrR/',
     shortDescription:
-      'Navratri, but make it sky-high. The beats of garba, the energy of raas, and a sky full of wonder: FLYBIT Dynamics brought a drone light show to Raas, turning a night of Gujarati culture into a spectacle above the city.',
+      'Navratri, but make it sky-high. For Raas in Ahmedabad, FLYBIT Dynamics drew the Raas logo itself across the night sky, with garba below and a sky full of wonder above, turning Gujarati culture into a spectacle over the city.',
     content: `<h2>When tradition meets the future</h2>
 <p>Raas is where Navratri gets loud: dhol, chaniya choli, friends dancing until late. For this night, the organisers wanted a moment that would stop the dancing for just a minute, and then make it louder.</p>
-<p>From the venue's lawns, the crowd watched the drones climb over the city lights and fill the sky with Navratri.</p>
+<p>The whole show was themed on Raas. From the venue's lawns in Ahmedabad, the crowd watched the drones climb over the city lights and draw the event's own logo in the sky, then fill it with Navratri.</p>
 <h2>The show above the garba</h2>
 <ul>
+<li>The <strong>Raas logo</strong>, drawn in light above the city, the theme of the night.</li>
 <li>A Navratri greeting in Gujarati across the sky.</li>
 <li>A glowing <strong>diya</strong> and festive symbols over the skyline.</li>
 <li>Crowds of dancers lifting their phones, a moment shared thousands of times that night.</li>
 </ul>
 <h2>Drone shows for garba and live events</h2>
-<p>For ticketed garba nights, concerts and festivals, a drone show is the moment people film and post, which brings more people next year. We fit the show into your event schedule and can include your brand or sponsor logos.</p>
+<p>For ticketed garba nights, concerts and festivals, a drone show is the moment people film and post, which brings more people next year. Like Raas, you can have your own event logo, brand or sponsors drawn in the sky. We fit the show into your event schedule.</p>
+<p>See more <a href="/drone-show-ahmedabad">drone shows in Ahmedabad</a>.</p>
 <p>See our <a href="/drone-show-for-sports-entertainment">drone shows for entertainment events</a> and our guide to a <a href="/blog/navratri-drone-show">Navratri drone show</a>.</p>
 ${contact('garba or event drone show')}
-${tags(['Raas', 'RaasGarba', 'Navratri', 'Garba', 'DroneShow', 'GujaratiCulture', 'FlybitDynamics', 'NavratriDroneShow', 'DroneLightShow', 'Dandiya'])}`,
+${tags(['Raas', 'RaasGarba', 'Navratri', 'GarbaAhmedabad', 'DroneShow', 'Ahmedabad', 'FlybitDynamics', 'NavratriDroneShow', 'DroneLightShow', 'Dandiya'])}`,
     videoDuration: 'PT37S',
-    metaTitle: 'Navratri Drone Show at Raas Garba | FLYBIT Dynamics',
+    metaTitle: 'Raas Navratri Drone Show, Ahmedabad | FLYBIT Dynamics',
     metaDescription:
-      'Garba below, drones above: watch the Navratri drone light show at Raas by FLYBIT Dynamics. Drone shows for garba nights, concerts and live events.',
-    seoKeywords: ['garba drone show', 'navratri drone show', 'raas garba', 'event drone show gujarat', 'dandiya night drone show'],
-    tags: ['Sports & Entertainment', 'Navratri', 'Garba'],
+      'The Raas logo drawn in the sky above the garba: watch the Raas Navratri drone light show in Ahmedabad by FLYBIT Dynamics. Shows for garba nights and events.',
+    seoKeywords: ['raas navratri drone show', 'garba drone show ahmedabad', 'navratri drone show', 'raas garba', 'logo drone show', 'event drone show gujarat'],
+    tags: ['Sports & Entertainment', 'Navratri', 'Ahmedabad'],
     createdAt: '2026-10-17T20:00:00.000Z',
   }),
   story({
