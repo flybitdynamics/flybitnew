@@ -70,6 +70,7 @@ export const metadata: Metadata = {
 };
 
 import WhatsAppButton from "@/components/WhatsAppButton";
+import Analytics from "@/components/Analytics";
 import BackToTopButton from "@/components/BackToTopButton";
 
 export default function RootLayout({
@@ -165,6 +166,7 @@ export default function RootLayout({
       >
         {children}
         <WhatsAppButton />
+        <Analytics />
         <BackToTopButton />
       </body>
     </html>

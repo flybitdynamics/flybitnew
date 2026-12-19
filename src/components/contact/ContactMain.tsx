@@ -1,6 +1,7 @@
 'use client';
 import React, { useState, useRef, useEffect } from 'react';
 import DatePicker from './DatePicker';
+import { trackEvent } from '../Analytics';
 
 export default function ContactMain() {
   const [formData, setFormData] = useState({
@@ -91,8 +92,9 @@ export default function ContactMain() {
       const data = await response.json();
 
       if (response.ok && data.success) {
+        trackEvent('generate_lead', { form: 'contact_page', event_type: formData.eventType || 'not_given' });
         setToastType('success');
-        setToastText('Our team will respond within 24 hours. Thank you for reaching out.');
+        setToastText('Thank you. Our team will call or WhatsApp you on the number you gave.');
         setShowToast(true);
         setTimeout(() => {
           setShowToast(false);
@@ -137,7 +139,7 @@ export default function ContactMain() {
           {toastType === 'error' ? 'Submission Error ✦' : 'Message Sent ✦'}
         </div>
         <p className="text-text-muted text-[0.78rem] leading-[1.6]">
-          {toastText || 'Our team will respond within 24 hours. Thank you for reaching out.'}
+          {toastText || 'Thank you. Our team will call or WhatsApp you on the number you gave.'}
         </p>
       </div>
 

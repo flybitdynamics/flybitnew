@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { trackEvent } from './Analytics';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -141,6 +142,7 @@ export default function BookingModal({
       const data = await response.json();
 
       if (response.ok && data.success) {
+        trackEvent('generate_lead', { form: 'booking_popup', event_type: formData.eventType || 'not_given', budget: formData.budget || 'not_given' });
         setSubmitted(true);
       } else {
         throw new Error(data.error || 'Failed to submit enquiry.');
