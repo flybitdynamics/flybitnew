@@ -42,12 +42,12 @@ function startLevel(): Level {
 
 type Props = Omit<React.VideoHTMLAttributes<HTMLVideoElement>, 'src'> & {
   src: string;
-  /** Show the small quality label in the corner. */
+  /** Show a small quality label in the corner (off: quality is chosen automatically, nothing for the visitor to pick). */
   showQuality?: boolean;
 };
 
 const AdaptiveVideo = forwardRef<HTMLVideoElement, Props>(function AdaptiveVideo(
-  { src, showQuality = true, className, ...rest },
+  { src, showQuality = false, className, ...rest },
   ref,
 ) {
   const variants = useMemo(() => variantsFor(src), [src]);
