@@ -52,7 +52,7 @@ export function publicAsset(localPath: string): string {
   const key = relPath.startsWith('/') ? relPath : `/${relPath}`;
 
   // Serve local static story thumbnails directly from local public/ directory
-  if (key.startsWith('/stories/') && key.endsWith('.png')) {
+  if (key.startsWith('/stories/') && /\.(png|jpe?g|webp)$/i.test(key)) {
     return key;
   }
 
