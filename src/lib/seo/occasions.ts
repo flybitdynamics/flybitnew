@@ -66,7 +66,7 @@ export const OCCASIONS: Record<string, OccasionContent> = {
       {
         heading: 'A wedding moment every guest films',
         body: [
-          'A drone show turns the sky above your venue into part of the wedding. Hundreds of lit drones rise together and draw the couple’s names, a heart, the wedding date or a family monogram, timed to the song you choose. It is the moment guests remember and share long after the night.',
+          'A drone show turns the sky above your venue into part of the wedding. Up to 200 lit drones rise together and draw the couple’s names, a heart, the wedding date or a family monogram, timed to the song you choose. It is the moment guests remember and share long after the night.',
           'Couples book us most often for the sangeet finale, the baraat arrival, the varmala and the reception send-off. Palace lawns, beach resorts, farmhouses and hotel gardens all work, as long as there is open sky above and a safe launch area away from guests.',
         ],
       },

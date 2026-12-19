@@ -61,16 +61,16 @@ export default function ContactMain() {
     if (isSubmittingRef.current) return;
 
     const newErrors = {
-      name: !formData.name,
-      email: !formData.email,
-      phone: !formData.phone
+      name: !formData.name.trim(),
+      email: false,
+      phone: formData.phone.replace(/\D/g, '').length < 10
     };
 
     setErrors(newErrors);
 
-    if (newErrors.name || newErrors.email || newErrors.phone || !formData.city || !formData.vision) {
+    if (newErrors.name || newErrors.phone || !formData.city.trim()) {
       setToastType('error');
-      setToastText('Please fill in all required fields marked with *.');
+      setToastText('Please fill in your name, a 10-digit phone number and your city.');
       setShowToast(true);
       setTimeout(() => setShowToast(false), 4500);
       return;
@@ -181,7 +181,7 @@ export default function ContactMain() {
 
                 <div className="flex flex-col gap-2">
                   <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                    Email Address <span className="text-gold ml-0.5">*</span>
+                    Email <span className="text-text-dim/70 normal-case tracking-normal">(optional)</span>
                   </label>
 
                   <input
@@ -200,12 +200,12 @@ export default function ContactMain() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
                   <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                    Phone Number <span className="text-gold ml-0.5">*</span>
+                    WhatsApp / Phone <span className="text-gold ml-0.5">*</span>
                   </label>
 
                   <input
                     type="tel"
-                    placeholder="+91 82382 20357"
+                    placeholder="Your 10-digit number"
                     value={formData.phone}
                     onChange={(e) => handleInputChange('phone', e.target.value)}
                     className="form-input bg-dark-3 border text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full"
@@ -217,7 +217,7 @@ export default function ContactMain() {
 
                 <div className="flex flex-col gap-2">
                   <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                    Event Type <span className="text-gold ml-0.5">*</span>
+                    Event Type
                   </label>
 
                   <div className="relative" ref={dropdownRef}>
@@ -303,11 +303,11 @@ export default function ContactMain() {
 
               <div className="flex flex-col gap-2">
                 <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                  Tell Us About Your Vision <span className="text-gold ml-0.5">*</span>
+                  Anything Else? <span className="text-text-dim/70 normal-case tracking-normal">(optional)</span>
                 </label>
 
                 <textarea
-                  placeholder="Describe your event, audience size, special requirements, budget range, and any specific ideas you have in mind…"
+                  placeholder="Venue, guest count, names or logo for the sky, budget range, ideas…"
                   value={formData.vision}
                   onChange={(e) => handleInputChange('vision', e.target.value)}
                   className="form-textarea bg-dark-3 border border-gold/10 text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full resize-y min-h-[130px] leading-relaxed"
@@ -378,7 +378,7 @@ export default function ContactMain() {
                       Call Now →
                     </a>
                     <span className="text-gold-dim/40 text-[0.66rem]">·</span>
-                    <a href="https://wa.me/918238220357?text=Hi%2C%20I%20want%20the%20enquiry%20for%20the%20drone%20show." target="_blank" rel="noopener noreferrer" className="info-link inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.16em] uppercase text-gold-dim hover:text-gold transition-all duration-300 font-sans">
+                    <a href="https://wa.me/918238220357?text=Hi%20Flybit%2C%20I%27d%20like%20a%20quote%20for%20a%20drone%20show.%0ACity%3A%20%0ADate%3A%20" target="_blank" rel="noopener noreferrer" className="info-link inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.16em] uppercase text-gold-dim hover:text-gold transition-all duration-300 font-sans">
                       WhatsApp →
                     </a>
                   </div>

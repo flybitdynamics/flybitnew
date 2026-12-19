@@ -238,7 +238,7 @@ export default function Hero({ onOpenModal }: HeroProps) {
           <span className="text-text block">DYNAMICS</span>
         </div>
         <p className="text-[0.95rem] text-white max-w-[480px] mb-14 leading-[1.9] tracking-[0.02em] font-sans">
-          As a premier drone light show company in India, FLYBIT Dynamics delivers unforgettable drone show india spectacles. We combine technology and art with up to 200 synchronized drones for weddings, corporate launches, and festivals nationwide.
+          FLYBIT Dynamics is a drone light show company in India, based in Ahmedabad. Up to 200 drones draw your names, logo or story in the night sky, for weddings, corporate launches and festivals. Shows from ₹4 lakh.
         </p>
         <div className="flex gap-5 justify-start flex-wrap">
           <button

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { adminSignIn } from '@/lib/firebase/auth-admin';
 
-const DEFAULT_EMAIL = 'admin@flybit.in';
+const DEFAULT_EMAIL = '';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -70,10 +70,6 @@ export default function AdminLoginPage() {
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
         </div>
-
-        <p className="text-[0.68rem] text-text-dim mt-6 text-center">
-          Default: <span className="text-text-muted">admin@flybit.in</span>
-        </p>
       </form>
     </div>
   );

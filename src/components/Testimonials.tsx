@@ -15,15 +15,15 @@ export default function Testimonials({ onOpenModal }: TestimonialsProps) {
       name: 'Het & Rucha',
       role: 'Wedding — Ahmedabad, 2026',
       modalTitle: 'Het & Rucha',
-      modalDesc: 'Seeing our initials written across the Ahmedabad skyline on our wedding night was indescribable. Every guest was moved to tears. FLYBIT delivered what no other company could.',
+      modalDesc: '',
     },
     {
       stars: '★★★★★',
       text: 'The drone light show was absolutely breathtaking! Everyone at SciknowFest — from the little ones to our esteemed guests — had a truly unforgettable experience. The moment our Sciknowtech logo lit up the night sky, it moved many of us to tears. A mesmerizing spectacle that left the entire audience in awe.',
-      name: 'Megha Bhatt-Founder, Sciknowtech ',
+      name: 'Megha Bhatt, Founder, Sciknowtech',
       role: 'SciknowFest, Science Event',
-      modalTitle: 'Megha Bhatt-Founder, Sciknowtech',
-      modalDesc: 'Our product launch had never been done this way. The logo animation was crisp, the crowd was silent in awe — and the next morning we were on the front page of every tech publication.',
+      modalTitle: 'Megha Bhatt, Founder, Sciknowtech',
+      modalDesc: '',
     },
     {
       stars: '★★★★★',
@@ -86,7 +86,7 @@ export default function Testimonials({ onOpenModal }: TestimonialsProps) {
           {doubledTestimonials.map((testi, idx) => (
             <div
               key={idx}
-              onClick={() => onOpenModal(testi.modalTitle, testi.modalDesc)}
+              onClick={() => onOpenModal(testi.modalTitle, testi.text)}
               className="testi-card w-[320px] md:w-[400px] flex-shrink-0 bg-dark-2 p-8 md:p-10 relative overflow-hidden transition-all duration-300 cursor-pointer md:cursor-none hover:bg-dark-3 border border-gold/10 hover:border-gold/30 group"
             >
               {/* Giant quote background symbol */}

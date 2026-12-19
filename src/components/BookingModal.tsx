@@ -30,8 +30,10 @@ export default function BookingModal({
     eventType: '',
     date: '',
     city: '',
-    vision: ''
+    vision: '',
+    budget: ''
   });
+  const [showMore, setShowMore] = useState(false);
 
   const [errors, setErrors] = useState({
     name: false,
@@ -66,8 +68,10 @@ export default function BookingModal({
           eventType: '',
           date: '',
           city: '',
-          vision: ''
+          vision: '',
+          budget: ''
         });
+        setShowMore(false);
         setErrors({
           name: false,
           email: false,
@@ -106,17 +110,19 @@ export default function BookingModal({
     setSubmitError('');
 
     const newErrors = {
-      name: !formData.name,
-      email: !formData.email,
-      phone: !formData.phone,
-      city: !formData.city,
-      vision: !formData.vision
+      name: !formData.name.trim(),
+      email: false,
+      phone: formData.phone.replace(/\D/g, '').length < 10,
+      city: !formData.city.trim(),
+      vision: false
     };
 
     setErrors(newErrors);
 
-    if (newErrors.name || newErrors.email || newErrors.phone || newErrors.city || newErrors.vision) {
-      setSubmitError('Please fill in all required fields.');
+    if (newErrors.name || newErrors.phone || newErrors.city) {
+      setSubmitError(newErrors.phone && !newErrors.name && !newErrors.city
+        ? 'Please enter a 10-digit phone number so we can reach you.'
+        : 'Please fill in your name, phone number and city.');
       return;
     }
 
@@ -181,7 +187,7 @@ export default function BookingModal({
         </h3>
         <p className="text-[0.92rem] text-text-muted mb-8 leading-relaxed">
           {submitted
-            ? "Thank you for reaching out. Our team will contact you within 24 hours to discuss your event."
+            ? "Thank you. Our team will call or WhatsApp you on the number you gave to discuss your show."
             : description}
         </p>
 
@@ -207,7 +213,7 @@ export default function BookingModal({
               />
               <input
                 type="tel"
-                placeholder="Phone Number *"
+                placeholder="WhatsApp / Phone Number *"
                 value={formData.phone}
                 onChange={(e) => handleInputChange('phone', e.target.value)}
                 disabled={isSubmitting}
@@ -217,17 +223,6 @@ export default function BookingModal({
                 }}
               />
             </div>
-            <input
-              type="email"
-              placeholder="Email Address *"
-              value={formData.email}
-              onChange={(e) => handleInputChange('email', e.target.value)}
-              disabled={isSubmitting}
-              className="bg-dark-3 border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none w-full"
-              style={{
-                borderColor: errors.email ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.12)'
-              }}
-            />
             
             {/* Custom Theme Dropdown Select */}
             <div className="relative" ref={dropdownRef}>
@@ -236,7 +231,7 @@ export default function BookingModal({
                 className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] hover:border-gold/30 transition-colors duration-200 cursor-pointer flex justify-between items-center select-none"
               >
                 <span className={selectedEvent ? 'text-text' : 'text-text-muted/60'}>
-                  {selectedEvent || 'Event Type *'}
+                  {selectedEvent || 'Event Type'}
                 </span>
                 <svg 
                   className={`fill-current h-4 w-4 text-text-muted transition-transform duration-300 ${dropdownOpen ? 'rotate-180 text-gold' : ''}`}
@@ -268,13 +263,12 @@ export default function BookingModal({
 
               {/* Hidden Select input for standard HTML5 validation support */}
               <select
-                required
                 value={selectedEvent}
                 onChange={(e) => setSelectedEvent(e.target.value)}
                 disabled={isSubmitting}
                 className="absolute inset-0 opacity-0 pointer-events-none w-full h-full"
               >
-                <option value="" disabled>Event Type *</option>
+                <option value="" disabled>Event Type</option>
                 {eventTypes.map((type) => (
                   <option key={type} value={type}>{type}</option>
                 ))}
@@ -302,16 +296,48 @@ export default function BookingModal({
                 className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none w-full"
               />
             </div>
-            <textarea
-              placeholder="Tell us more — drone count, duration, special formations… *"
-              value={formData.vision}
-              onChange={(e) => handleInputChange('vision', e.target.value)}
+            <select
+              value={formData.budget}
+              onChange={(e) => handleInputChange('budget', e.target.value)}
               disabled={isSubmitting}
-              className="bg-dark-3 border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none resize-y min-h-[90px] w-full"
-              style={{
-                borderColor: errors.vision ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.12)'
-              }}
-            />
+              aria-label="Budget (optional)"
+              style={{ colorScheme: 'dark' }}
+              className={`bg-dark-3 border border-border p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-pointer md:cursor-none w-full ${formData.budget ? 'text-text' : 'text-text-muted/60'}`}
+            >
+              <option value="">Budget (optional)</option>
+              <option value="Under ₹5 lakh">Under ₹5 lakh</option>
+              <option value="₹5–7 lakh">₹5–7 lakh</option>
+              <option value="₹7–10 lakh">₹7–10 lakh</option>
+              <option value="₹10 lakh or more">₹10 lakh or more</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+            {showMore ? (
+              <>
+                <input
+                  type="email"
+                  placeholder="Email (optional)"
+                  value={formData.email}
+                  onChange={(e) => handleInputChange('email', e.target.value)}
+                  disabled={isSubmitting}
+                  className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none w-full"
+                />
+                <textarea
+                  placeholder="Anything else? Venue, names or logo, ideas (optional)"
+                  value={formData.vision}
+                  onChange={(e) => handleInputChange('vision', e.target.value)}
+                  disabled={isSubmitting}
+                  className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none resize-y min-h-[80px] w-full"
+                />
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowMore(true)}
+                className="self-start bg-transparent border-none p-0 text-[0.78rem] text-gold/80 hover:text-gold underline underline-offset-4 cursor-pointer md:cursor-none"
+              >
+                + Add email or details (optional)
+              </button>
+            )}
             <button
               type="submit"
               disabled={isSubmitting}
@@ -331,6 +357,14 @@ export default function BookingModal({
                 <>Send Enquiry →</>
               )}
             </button>
+            <a
+              href={`https://wa.me/918238220357?text=${encodeURIComponent("Hi Flybit, I'd like a quote for a drone show.\nCity: \nDate: ")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-center text-[0.8rem] text-text-muted hover:text-[#25D366] transition-colors duration-200 md:cursor-none"
+            >
+              Prefer WhatsApp? <span className="text-[#25D366] font-medium">Message us directly →</span>
+            </a>
           </form>
         ) : (
           (submitted || !(title.toLowerCase().includes('book') || title.toLowerCase().includes('quote') || title.toLowerCase().includes('enquiry') || title.toLowerCase().includes('show'))) && (

@@ -2,18 +2,44 @@ import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 import path from 'path';
 
+/** Visitor text goes into an HTML email: escape it so it shows as typed and cannot add markup or links. */
+function esc(value: unknown): string {
+  return String(value ?? '')
+    .slice(0, 2000)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
-    const { name, email, phone, eventType, date, city, vision } = body;
+    const raw = {
+      name: String(body.name ?? '').trim(),
+      email: String(body.email ?? '').trim(),
+      phone: String(body.phone ?? '').trim(),
+      city: String(body.city ?? '').trim(),
+    };
 
-    // Validate required fields
-    if (!name || !email || !phone || !city || !vision) {
+    // Only what is needed to reach the visitor is required; everything else is optional.
+    if (!raw.name || !raw.phone || !raw.city) {
       return NextResponse.json(
-        { error: 'Missing required fields: name, email, phone, city, and vision are required.' },
+        { error: 'Please fill in your name, phone number and city.' },
         { status: 400 }
       );
     }
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.email) ? raw.email : '';
+    const telHref = raw.phone.replace(/[^\d+]/g, '');
+    const name = esc(raw.name);
+    const email = esc(validEmail);
+    const phone = esc(raw.phone);
+    const city = esc(raw.city);
+    const eventType = esc(body.eventType);
+    const date = esc(body.date);
+    const budget = esc(body.budget);
+    const vision = esc(body.vision);
 
     // Build standard email HTML template matching Flybit's branding (Black & Gold luxury theme)
     const emailHtml = `
@@ -143,11 +169,11 @@ export async function POST(req: NextRequest) {
           </tr>
           <tr>
             <td class="label">Email</td>
-            <td class="value"><a href="mailto:${email}" style="color: #c9a84c; text-decoration: none; border-bottom: 1px dashed rgba(201,168,76,0.4);">${email}</a></td>
+            <td class="value">${email ? `<a href="mailto:${email}" style="color: #c9a84c; text-decoration: none; border-bottom: 1px dashed rgba(201,168,76,0.4);">${email}</a>` : 'Not given'}</td>
           </tr>
           <tr>
             <td class="label">Phone</td>
-            <td class="value"><a href="tel:${phone}" style="color: #c9a84c; text-decoration: none;">${phone}</a></td>
+            <td class="value"><a href="tel:${telHref}" style="color: #c9a84c; text-decoration: none;">${phone}</a></td>
           </tr>
           <tr>
             <td class="label">Event Type</td>
@@ -161,12 +187,16 @@ export async function POST(req: NextRequest) {
             <td class="label">City</td>
             <td class="value">${city}</td>
           </tr>
+          <tr>
+            <td class="label">Budget</td>
+            <td class="value">${budget || 'Not Specified'}</td>
+          </tr>
         </table>
         
         <div class="vision-container">
           <div class="vision-title">Event Vision & Details</div>
           <div class="vision-box">
-            <p class="vision-text">${vision}</p>
+            <p class="vision-text">${vision || 'Nothing added.'}</p>
           </div>
         </div>
       </div>
@@ -215,10 +245,10 @@ export async function POST(req: NextRequest) {
     const logoPath = path.join(process.cwd(), 'public', 'logo.png');
 
     const mailOptions = {
-      from: `"${name} (Flybit Contact Form)" <${smtpUser}>`,
+      from: `"${raw.name.replace(/["<>\r\n]/g, '')} (Flybit Contact Form)" <${smtpUser}>`,
       to: targetEmail,
-      replyTo: email,
-      subject: `✦ New Event Inquiry from ${name} - ${eventType || 'General'}`,
+      ...(validEmail ? { replyTo: validEmail } : {}),
+      subject: `✦ New Event Inquiry from ${raw.name.replace(/[\r\n]/g, ' ')} - ${String(body.eventType || 'General').replace(/[\r\n]/g, ' ')} - ${raw.city.replace(/[\r\n]/g, ' ')}`,
       html: emailHtml,
       attachments: [
         {

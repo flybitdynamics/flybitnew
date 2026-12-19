@@ -169,7 +169,7 @@ export default function CategoryLandingPage({
             Plan a Custom Swarm Performance
           </h3>
           <p className="text-[0.92rem] text-text-muted leading-relaxed mb-10">
-            Submit your target venue coordinates today to receive tailored proposals, sitemaps, and custom safety audits.
+            Send us your venue name or a Google Maps link and your date. We will check the site, the permissions and the drone count, and send a custom quote.
           </p>
           <button
             onClick={() => openModal('Request Custom Quote', `Book a premium ${keyword} design.`)}
