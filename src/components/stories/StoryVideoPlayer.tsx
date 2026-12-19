@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import type { ContentStory } from '@/lib/stories/types';
 import { publicAsset } from '@/lib/public-assets';
 import { getInstagramEmbedUrl } from '@/lib/stories/utils';
+import AdaptiveVideo from '@/components/AdaptiveVideo';
 
 interface StoryVideoPlayerProps {
   story: ContentStory;
@@ -41,7 +42,7 @@ export default function StoryVideoPlayer({
   if (videoSrc) {
     return (
       <div className={`relative bg-black rounded-[4px] overflow-hidden flex items-center justify-center group ${className}`}>
-        <video
+        <AdaptiveVideo
           ref={videoRef}
           key={story.id}
           src={videoSrc}
@@ -55,7 +56,7 @@ export default function StoryVideoPlayer({
           className="w-full h-auto max-h-full object-contain mx-auto"
         >
           <track kind="captions" />
-        </video>
+        </AdaptiveVideo>
       </div>
     );
   }

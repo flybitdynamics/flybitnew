@@ -24,6 +24,7 @@ export default function StoryThumbnail({ story, className = '', showPlay = true 
           alt={story.title}
           fill
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          quality={90}
           unoptimized={!src.startsWith('/')}
           className="object-contain object-center bg-black/90 p-2 transition-transform duration-300 ease-out group-hover:scale-105"
         />

@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Image from 'next/image';
+import AdaptiveVideo from './AdaptiveVideo';
 import FadeUp from './FadeUp';
 import { publicAsset } from '@/lib/public-assets';
 
@@ -222,6 +223,7 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
                     alt={`${show.name} by FLYBIT Dynamics`}
                     fill
                     sizes="(min-width: 768px) 340px, 280px"
+                    quality={90}
                     unoptimized={!show.src.startsWith('/')}
                     className="object-contain object-center bg-black/90 p-2"
                   />
@@ -289,10 +291,11 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
 
             <div className="relative aspect-video w-full bg-black rounded-[4px] overflow-hidden flex items-center justify-center border border-border/20">
               {activeVideoItem.videoUrl ? (
-                <video
+                <AdaptiveVideo
                   src={publicAsset(activeVideoItem.videoUrl)}
                   controls
                   autoPlay
+                  playsInline
                   className="w-full h-full object-contain"
                 />
               ) : activeVideoItem.instagramUrl ? (

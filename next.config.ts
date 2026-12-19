@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     '/formation-studio/sample': ['./private/formation-studio/**/*'],
   },
   images: {
+    // 75 is the default; 90 keeps show thumbnails sharp while they still download at card size.
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: "https",

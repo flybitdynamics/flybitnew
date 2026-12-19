@@ -11,7 +11,7 @@ function enquiryTopic(path: string): string {
   if (path.startsWith('/drone-show-for-spiritual')) return 'a festival or religious drone show';
   if (path.startsWith('/drone-show-for-birthday') || path.startsWith('/drone-show-for-social-events')) return 'a drone show for a celebration';
   if (path.startsWith('/drone-show-for-sports-entertainment')) return 'a sports or entertainment drone show';
-  if (path.startsWith('/pricing')) return 'a drone show price quote';
+  if (path.startsWith('/pricing')) return 'a drone show (I saw your pricing page)';
   const city = path.match(/^\/(?:drone-show|drone-light-show)-([a-z-]+)$/);
   if (city && !['in-india', 'near-me', 'india'].includes(city[1])) {
     const name = city[1].split('-').map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
