@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import type { ContentStory } from '@/lib/stories/types';
 import { publicAsset } from '@/lib/public-assets';
 
@@ -17,12 +18,14 @@ export default function StoryThumbnail({ story, className = '', showPlay = true 
   return (
     <div className={`relative overflow-hidden bg-dark-3 ${className}`}>
       {hasImage ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
+        // Local thumbnails are large PNGs: next/image resizes them to the card. Media-server images pass through.
+        <Image
           src={src}
           alt={story.title}
-          loading="lazy"
-          className="w-full h-full object-contain object-center bg-black/90 p-2 transition-transform duration-300 ease-out group-hover:scale-105"
+          fill
+          sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+          unoptimized={!src.startsWith('/')}
+          className="object-contain object-center bg-black/90 p-2 transition-transform duration-300 ease-out group-hover:scale-105"
         />
       ) : (
         <div

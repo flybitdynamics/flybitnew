@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
+import Image from 'next/image';
 import FadeUp from './FadeUp';
 import { publicAsset } from '@/lib/public-assets';
 
@@ -215,12 +216,14 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
               >
                 <div className="show-card-bg absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
                   {/* A real img with lazy loading: the browser fetches each picture only when its card nears the screen. */}
-                  <img
+                  {/* next/image: local story thumbnails (multi-MB PNGs) are resized to the card size; media-server images pass through unchanged. */}
+                  <Image
                     src={show.src}
                     alt={`${show.name} by FLYBIT Dynamics`}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-contain object-center bg-black/90 p-2 block"
+                    fill
+                    sizes="(min-width: 768px) 340px, 280px"
+                    unoptimized={!show.src.startsWith('/')}
+                    className="object-contain object-center bg-black/90 p-2"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:via-black/20 transition-colors duration-500" />
                 </div>

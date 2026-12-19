@@ -1,8 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { DEFAULT_LOGO } from '@/lib/public-assets';
 
 /** Public company profile (PDF in /public). The file name carries the search words. */
 export const COMPANY_PROFILE_PDF = '/flybit-dynamics-drone-show-company-profile.pdf';
@@ -83,9 +83,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         }`}
       >
         <Link href="/" className="logo-img-link flex items-center no-underline">
-          <img
-            src={DEFAULT_LOGO}
+          <Image
+            src="/logo.png"
             alt="FLYBIT Dynamics"
+            width={666}
+            height={276}
+            sizes="200px"
+            priority
             className="nav-logo-img"
             style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
           />

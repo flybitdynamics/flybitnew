@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { DEFAULT_LOGO, publicAsset } from '@/lib/public-assets';
+import Image from 'next/image';
+import { publicAsset } from '@/lib/public-assets';
 
 const FOOTER_SHOWCASE_IMAGE = publicAsset('/ChatGPT Image Jul 3, 2026, 11_43_00 AM (1).png');
 
@@ -16,9 +17,12 @@ export default function Footer({ onOpenModal }: FooterProps) {
       <div className="footer-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-12 lg:gap-16 mb-10">
         <div className="foot-brand">
           <a href="#" className="inline-block md:cursor-none">
-            <img
-              src={DEFAULT_LOGO}
+            <Image
+              src="/logo.png"
               alt="FLYBIT Dynamics"
+              width={666}
+              height={276}
+              sizes="200px"
               className="footer-logo-img"
               style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
             />
@@ -30,6 +34,10 @@ export default function Footer({ onOpenModal }: FooterProps) {
             <img
               src={FOOTER_SHOWCASE_IMAGE}
               alt="FLYBIT drone light show at Global Economic Summit India 2024"
+              width={1915}
+              height={821}
+              loading="lazy"
+              decoding="async"
               className="rounded-[3px] border border-gold/10 max-w-[300px] w-full h-auto object-cover opacity-80 hover:opacity-100 hover:border-gold/30 transition-all duration-300 shadow-lg"
             />
           </div>
