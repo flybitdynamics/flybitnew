@@ -80,7 +80,7 @@ export default function PricingPage() {
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-black">
+      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
         {/* Grid and Radial Glow Background */}
         <div
           className="absolute inset-0 pointer-events-none"
@@ -100,13 +100,33 @@ export default function PricingPage() {
             Pricing &amp; Packages
             <span className="w-6 h-[1px] bg-gold-dim" />
           </div>
-          <h1 className="font-cormorant text-5xl md:text-7xl font-light text-text leading-tight mb-8">
+          <h1 className="font-cormorant text-4xl md:text-7xl font-light text-text leading-tight mb-6">
             How Much Does a Drone Show <br className="hidden md:inline" />
             <em className="text-gold italic">Cost in India?</em>
           </h1>
-          <p className="text-[0.95rem] text-text-muted max-w-[650px] mx-auto leading-[1.8] font-sans">
-            If you are wondering about the drone show cost or the price of drone show services in India, we offer transparent options. From calculating the drone light show price for a private sangeet to determining the total drone show cost in india for large-scale public campaigns, our customized aerial displays are designed to fit your budget.
+          <div className="font-bebas text-gold text-[clamp(2.6rem,9vw,4.5rem)] leading-none tracking-[0.03em] mb-3">
+            ₹4 Lakh Onwards
+          </div>
+          <p className="text-[0.95rem] text-text max-w-[620px] mx-auto leading-[1.8] font-sans mb-8">
+            Custom drone light shows with 100 to 200 drones, including design, permissions and crew.
+            The final price depends on your date, city and design. Call or WhatsApp us and we will confirm it with you.
           </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center items-center font-sans">
+            <a
+              href={`https://wa.me/918238220357?text=${encodeURIComponent("Hi Flybit, I'd like a price for a drone show.\nCity: \nDate: ")}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#25D366] text-black font-semibold px-8 py-3.5 text-[0.78rem] tracking-[0.12em] uppercase rounded-[2px] hover:brightness-110 transition md:cursor-none"
+            >
+              WhatsApp for your price
+            </a>
+            <a
+              href="tel:+918238220357"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold/40 text-gold font-semibold px-8 py-3.5 text-[0.78rem] tracking-[0.12em] uppercase rounded-[2px] hover:border-gold transition md:cursor-none"
+            >
+              Call 82382 20357
+            </a>
+          </div>
         </div>
       </section>
 
