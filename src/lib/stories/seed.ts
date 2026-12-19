@@ -1,6 +1,7 @@
 import type { ContentStory } from './types';
+import { MORE_STORIES } from './seed-more';
 
-export const SEED_STORIES: ContentStory[] = [
+const BASE_STORIES: ContentStory[] = [
   {
     id: '5moAVDvB29vLOm5g4I9d',
     title: 'Satdham Vidyamandir Inauguration | Ahmedabad',
@@ -446,3 +447,5 @@ export const SEED_STORIES: ContentStory[] = [
     updatedAt: '2026-12-16T10:00:00.000Z',
   },
 ];
+
+export const SEED_STORIES: ContentStory[] = [...BASE_STORIES, ...MORE_STORIES];

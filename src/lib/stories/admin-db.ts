@@ -13,6 +13,13 @@ function sortStories(stories: ContentStory[]): ContentStory[] {
   );
 }
 
+/** Stories written in code (seed) that the database does not have yet, matched by slug. */
+function withSeedExtras(db: ContentStory[], publishedOnly: boolean): ContentStory[] {
+  const have = new Set(db.map((s) => s.slug));
+  const extras = SEED_STORIES.filter((s) => !have.has(s.slug) && (!publishedOnly || s.status === 'published'));
+  return sortStories([...db, ...extras]);
+}
+
 function publishedSeed(): ContentStory[] {
   return sortStories(SEED_STORIES.filter((s) => s.status === 'published'));
 }
@@ -26,7 +33,7 @@ export async function listAllStoriesAdminDb(): Promise<ContentStory[]> {
       .orderBy('createdAt', 'desc')
       .get();
     if (snap.empty) return sortStories(SEED_STORIES);
-    return snap.docs.map((d) => mapFirestoreDoc(d.id, d.data() as Record<string, unknown>));
+    return withSeedExtras(snap.docs.map((d) => mapFirestoreDoc(d.id, d.data() as Record<string, unknown>)), false);
   } catch (error) {
     console.error('listAllStoriesAdminDb failed fetching from Firestore:', error);
     return sortStories(SEED_STORIES);
@@ -50,7 +57,8 @@ export async function getPublishedStoriesDb(limitCount?: number): Promise<Conten
       .filter((s) => s.status === 'published');
 
     if (published.length > 0) {
-      return limitCount ? published.slice(0, limitCount) : published;
+      const all = withSeedExtras(published, true);
+      return limitCount ? all.slice(0, limitCount) : all;
     }
   } catch (error) {
     console.error('getPublishedStoriesDb failed fetching from Firestore:', error);
