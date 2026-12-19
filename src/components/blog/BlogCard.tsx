@@ -20,16 +20,25 @@ export default function BlogCard({ blog }: BlogCardProps) {
       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-gold/0 via-gold/80 to-gold/0 scale-x-0 group-hover:scale-x-100 transition-transform duration-500 origin-center z-10" />
 
       {/* Card Image Container */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden bg-dark-2">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-dark-2">
+        {/* Blurred fill so the full picture can show without cropping */}
+        <Image
+          src={blog.image || DEFAULT_BLOG_IMAGE}
+          alt=""
+          aria-hidden
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className="object-cover scale-110 blur-2xl opacity-60"
+        />
         <Image
           src={blog.image || DEFAULT_BLOG_IMAGE}
           alt={blog.title}
           fill
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-contain transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        {/* Subtle dark overlay to match premium aesthetic */}
-        <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent opacity-80" />
+        {/* Subtle dark overlay at the bottom edge only */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-dark/50 to-transparent" />
         
         {/* Category tag */}
         <span className="absolute top-4 left-4 bg-dark/80 backdrop-blur-md border border-gold/30 text-gold font-sans font-medium uppercase tracking-[0.15em] text-[0.62rem] px-2.5 py-1 rounded-[1px]">

@@ -152,11 +152,19 @@ export default function BlogPageView({ blog, relatedBlogs }: BlogPageViewProps) 
         <div className="relative aspect-[18/10] w-full bg-dark-2 border border-border/60 rounded-[3px] overflow-hidden mb-12">
           <Image
             src={blog.image || DEFAULT_BLOG_IMAGE}
+            alt=""
+            aria-hidden
+            fill
+            sizes="100vw"
+            className="object-cover scale-110 blur-2xl opacity-60"
+          />
+          <Image
+            src={blog.image || DEFAULT_BLOG_IMAGE}
             alt={blog.title}
             fill
             sizes="100vw"
             priority
-            className="object-cover"
+            className="object-contain"
           />
         </div>
 
