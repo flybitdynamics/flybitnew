@@ -1,5 +1,6 @@
 'use client';
 import React from 'react';
+import LedLab from './LedLab';
 
 export default function HardwareSpecs() {
   return (
@@ -169,52 +170,9 @@ export default function HardwareSpecs() {
               </div>
             </div>
 
-            {/* Glowing SVG LED Visualizer Panel */}
+            {/* Interactive LED lab */}
             <div className="flex justify-center">
-              <div className="relative w-[280px] h-[260px] bg-[#1a1917]/50 border border-gold/10 rounded-[3px] flex items-center justify-center overflow-hidden w-full max-w-[340px]">
-                {/* Corner details */}
-                <div className="absolute top-[-1px] left-[-1px] w-3.5 h-3.5 border-t-[1.5px] border-l-[1.5px] border-gold/30" />
-                <div className="absolute top-[-1px] right-[-1px] w-3.5 h-3.5 border-t-[1.5px] border-r-[1.5px] border-gold/30" />
-                <div className="absolute bottom-[-1px] left-[-1px] w-3.5 h-3.5 border-b-[1.5px] border-l-[1.5px] border-gold/30" />
-                <div className="absolute bottom-[-1px] right-[-1px] w-3.5 h-3.5 border-b-[1.5px] border-r-[1.5px] border-gold/30" />
-                
-                <svg width="200" height="200" viewBox="0 0 200 200">
-                  <defs>
-                    <radialGradient id="ledGrad" cx="50%" cy="50%" r="50%">
-                      <stop offset="0%" stopColor="#F0D080" stopOpacity="0.9"/>
-                      <stop offset="40%" stopColor="#C9A84C" stopOpacity="0.5"/>
-                      <stop offset="100%" stopColor="#C9A84C" stopOpacity="0"/>
-                    </radialGradient>
-                  </defs>
-                  
-                  {/* Glowing halo */}
-                  <circle cx="100" cy="100" r="80" fill="url(#ledGrad)"/>
-                  
-                  <g fill="#C9A84C">
-                    <circle cx="100" cy="100" r="5" opacity="0.9"><animate attributeName="opacity" values="0.5;1;0.5" dur="1.5s" repeatCount="indefinite"/></circle>
-                    <circle cx="100" cy="50" r="3"><animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/></circle>
-                    <circle cx="140" cy="70" r="2.5"><animate attributeName="opacity" values="1;0.2;1" dur="1.8s" repeatCount="indefinite"/></circle>
-                    <circle cx="150" cy="100" r="3"><animate attributeName="opacity" values="0.4;1;0.4" dur="2.2s" repeatCount="indefinite"/></circle>
-                    <circle cx="140" cy="130" r="2.5"><animate attributeName="opacity" values="0.7;0.1;0.7" dur="1.6s" repeatCount="indefinite"/></circle>
-                    <circle cx="100" cy="150" r="3"><animate attributeName="opacity" values="0.2;0.9;0.2" dur="2.4s" repeatCount="indefinite"/></circle>
-                    <circle cx="60" cy="130" r="2.5"><animate attributeName="opacity" values="0.9;0.3;0.9" dur="1.9s" repeatCount="indefinite"/></circle>
-                    <circle cx="50" cy="100" r="3"><animate attributeName="opacity" values="0.5;1;0.5" dur="2.1s" repeatCount="indefinite"/></circle>
-                    <circle cx="60" cy="70" r="2.5"><animate attributeName="opacity" values="0.1;0.8;0.1" dur="1.7s" repeatCount="indefinite"/></circle>
-                  </g>
-                  
-                  <circle cx="100" cy="100" r="70" stroke="rgba(201,168,76,0.1)" strokeWidth="0.5" fill="none" strokeDasharray="3 5"/>
-                  
-                  <text 
-                    x="100" 
-                    y="185" 
-                    textAnchor="middle" 
-                    fill="rgba(201,168,76,0.25)" 
-                    className="font-bebas text-[7px] tracking-[3px]"
-                  >
-                    16M COLOR SYSTEM
-                  </text>
-                </svg>
-              </div>
+              <LedLab />
             </div>
 
           </div>
