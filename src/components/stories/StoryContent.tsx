@@ -19,7 +19,8 @@ function formatStoryContent(content: string): string {
     }
   );
   
-  return formatted;
+  // keep Cloudflare's Email Obfuscation from turning addresses into broken /cdn-cgi links
+  return `<!--email_off-->${formatted}<!--/email_off-->`;
 }
 
 interface StoryContentProps {

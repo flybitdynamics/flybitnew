@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 
+import { EmailText } from '@/components/EmailAddress';
 export default function CTAContact() {
   return (
     <section 
@@ -56,7 +57,7 @@ export default function CTAContact() {
         </div>
 
         <p className="cta-note mt-10 text-[0.68rem] text-text-muted tracking-[0.12em] font-sans">
-          Available Pan-India · flybitdynamics@gmail.com · Response within 24 hours
+          Available Pan-India · <EmailText /> · Response within 24 hours
         </p>
       </div>
     </section>

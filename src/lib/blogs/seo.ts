@@ -113,9 +113,15 @@ export function blogSearchDescription(raw: string): string {
   return cutAtWord(d, DESCRIPTION_MAX - 1) + '…';
 }
 
+/** Shorter search-result titles for posts whose own title is too long for Google to show whole. */
+const SEARCH_TITLES: Record<string, string> = {
+  'drone-light-shows-are-the-most-sustainable-alternative-to-fireworks': 'Drone Shows: A Sustainable Alternative to Fireworks',
+  'introducing-flybit-dynamics-redefining-aerial-entertainment-in-india': 'Introducing Flybit Dynamics, Drone Shows in India',
+};
+
 export function buildBlogMetadata(blog: BlogPost) {
   // `absolute` stops the site-wide title template from adding the brand a second time.
-  const title = { absolute: blogSearchTitle(blog.title) };
+  const title = { absolute: blogSearchTitle(SEARCH_TITLES[blog.slug] ?? blog.title) };
   const socialTitle = blog.title.trim().replace(/[.\s]+$/, '');
   const description = blogSearchDescription(blog.description);
   // Social apps do not show AVIF previews; shareImage() falls back to the default JPEG.

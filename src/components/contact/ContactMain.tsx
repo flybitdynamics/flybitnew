@@ -3,6 +3,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import DatePicker from './DatePicker';
 import { trackEvent } from '../Analytics';
 
+import { EmailLink, EmailText } from '@/components/EmailAddress';
 export default function ContactMain() {
   const [formData, setFormData] = useState({
     name: '',
@@ -341,7 +342,7 @@ export default function ContactMain() {
               </button>
 
               <p className="form-note text-[0.68rem] text-text-dim text-center mt-2 tracking-wide font-sans">
-                We respond within 24 hours · flybitdynamics@gmail.com
+                We respond within 24 hours · <EmailText />
               </p>
             </form>
           </div>
@@ -400,11 +401,9 @@ export default function ContactMain() {
                     Email
                   </div>
                   <div className="info-val font-sans text-[0.95rem] text-white/90 leading-normal mb-1">
-                    flybitdynamics@gmail.com
+                    <EmailText />
                   </div>
-                  <a href="mailto:flybitdynamics@gmail.com" className="info-link inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.16em] uppercase text-gold-dim hover:text-gold transition-all duration-300 font-sans mt-2">
-                    Send Email →
-                  </a>
+                  <EmailLink className="info-link inline-flex items-center gap-1.5 text-[0.66rem] tracking-[0.16em] uppercase text-gold-dim hover:text-gold transition-all duration-300 font-sans mt-2" label="Send Email →" />
                 </div>
               </div>
 

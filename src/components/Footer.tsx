@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { publicAsset } from '@/lib/public-assets';
 
+import { EmailLink } from '@/components/EmailAddress';
 const FOOTER_SHOWCASE_IMAGE = publicAsset('/ChatGPT Image Jul 3, 2026, 11_43_00 AM (1).png');
 
 interface FooterProps {
@@ -240,9 +241,7 @@ export default function Footer({ onOpenModal }: FooterProps) {
               </a>
             </li>
             <li>
-              <a href="mailto:flybitdynamics@gmail.com" className="text-white/90 hover:text-gold text-[0.82rem] font-sans transition-colors duration-200 md:cursor-none">
-                flybitdynamics@gmail.com
-              </a>
+              <EmailLink className="text-white/90 hover:text-gold text-[0.82rem] font-sans transition-colors duration-200 md:cursor-none" />
             </li>
             <li>
               <button

@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 
+import { EmailText } from '@/components/EmailAddress';
 interface ServicesCtaProps {
   onOpenModal: (title: string, description: string) => void;
 }
@@ -50,7 +51,7 @@ export default function ServicesCta({ onOpenModal }: ServicesCtaProps) {
         </div>
         
         <p className="cta-note mt-10 text-[0.68rem] text-text-muted tracking-[0.12em] font-sans">
-          Available Pan-India · flybitdynamics@gmail.com 
+          Available Pan-India · <EmailText />
         </p>
       </div>
 
