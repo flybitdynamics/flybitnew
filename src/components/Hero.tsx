@@ -5,8 +5,8 @@ import { preload } from 'react-dom';
 import { mapPublicAssets } from '@/lib/public-assets';
 
 const HERO_IMAGES = mapPublicAssets([
-  '/images/drone-show-race-car-formation-city-skyline.png',
-  '/images/drone-show-rings-formation-stadium.png',
+  '/hero_section_images/ChatGPT Image Jun 10, 2026, 04_40_14 PM (2).png',
+  '/hero_section_images/ChatGPT Image Jun 10, 2026, 04_44_35 PM.png',
   '/hero_section_images/magnific_cDNqawr0eP.png',
   '/hero_section_images/magnific_exactly-150-drones-formin_5xmRn3yKxe.png',
   '/hero_section_images/magnific_exactly-150-drones-formin_ohYrGVN829.png',
