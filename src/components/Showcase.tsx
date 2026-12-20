@@ -35,7 +35,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'School Video', cat: 'videos', isVideo: true, name: 'Satdham Vidyamandir Inauguration', src: '/stories/satdham-vidyamandir-inauguration-ahmedabad/thumbnail.png', videoUrl: '/stories-web/satdham-vidyamandir-inauguration-ahmedabad.mp4' },
   { tag: 'Community Video', cat: 'videos', isVideo: true, name: 'Govindpur, Ahmedabad\'s 25th Ward', src: '/stories/govindpurs-recognition-as-ahmedabads-25th-ward/thumbnail.png', videoUrl: '/stories-web/govindpurs-recognition-as-ahmedabads-25th-ward.mp4' },
   // Photo Showcase Items
-  { tag: 'Wedding', cat: 'wedding', name: 'Grand Sky Finale', src: '/past_shows/wedding images/ChatGPT Image May 29, 2026, 10_21_15 AM.png' },
+  { tag: 'Wedding', cat: 'wedding', name: 'Grand Sky Finale', src: '/images/wedding-drone-show-heart-couple.png' },
   { tag: 'National Event', cat: 'government', name: 'Republic Day', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Divine Celebration', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_0pimfkMTfW.png' },
   { tag: 'Corporate', cat: 'corporate', name: 'Product Launch', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_13.jpg' },

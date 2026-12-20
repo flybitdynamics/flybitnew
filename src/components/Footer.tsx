@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { publicAsset } from '@/lib/public-assets';
 
-const FOOTER_SHOWCASE_IMAGE = publicAsset('/ChatGPT Image Jul 3, 2026, 11_43_00 AM (1).png');
+const FOOTER_SHOWCASE_IMAGE = publicAsset('/images/drone-show-lion-formation-corporate-summit.png');
 
 interface FooterProps {
   onOpenModal: (title: string, description: string) => void;

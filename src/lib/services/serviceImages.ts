@@ -15,7 +15,7 @@ const weddings = [
   '/services/Weddings/magnific_a-coordinated-drone-light_2897863658.png',
   '/services/Weddings/freepik_edit_A-coordinated-drone-light-show-in-a-deep-dark-nigh.png',
   '/services/Weddings/magnific_a-coordinated-drone-light_2897361847.png',
-  '/services/Weddings/ChatGPT Image Apr 30, 2026, 05_57_30 PM.png',
+  '/images/shubh-vivah-wedding-drone-show.png',
   '/services/Weddings/Gemini_Generated_Image_aa8pphaa8pphaa8p.png',
   '/services/Weddings/magnific_a-coordinated-drone-light_2897461712.png',
   '/services/Weddings/freepik_edit_A-coordinated-drone-light-show-in-a-deep-dark-nigh (1).png',
