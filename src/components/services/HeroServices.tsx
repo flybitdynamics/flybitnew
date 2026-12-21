@@ -1,6 +1,6 @@
 'use client';
 import React from 'react';
-import Link from 'next/link';
+import SkyFormation from './SkyFormation';
 
 export default function HeroServices() {
   return (
@@ -43,92 +43,9 @@ export default function HeroServices() {
           </p>
         </div>
 
-        {/* Right Animated Drone SVG Column */}
+        {/* Right column: live drone formation */}
         <div className="flex justify-center md:justify-end">
-          <div className="w-[340px] h-[340px] md:w-[400px] md:h-[400px] pointer-events-none relative">
-            <svg viewBox="0 0 340 340" fill="none" className="w-full h-full">
-              {/* External orbits */}
-              <circle cx="170" cy="170" r="130" stroke="rgba(201,168,76,0.05)" strokeWidth="1" />
-              <circle cx="170" cy="170" r="90" stroke="rgba(201,168,76,0.08)" strokeWidth="0.5" strokeDasharray="3 5" />
-              
-              {/* Pulsing Nodes */}
-              <g fill="rgba(201,168,76,0.7)">
-                {/* Outer Ring Drones */}
-                <circle cx="170" cy="80" r="2.5">
-                  <animate attributeName="opacity" values="0.3;1;0.3" dur="3.2s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="220" cy="100" r="2">
-                  <animate attributeName="opacity" values="1;0.3;1" dur="2.7s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="250" cy="145" r="2.5">
-                  <animate attributeName="opacity" values="0.5;1;0.5" dur="3.5s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="248" cy="200" r="2">
-                  <animate attributeName="opacity" values="0.2;1;0.2" dur="2.9s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="215" cy="245" r="2.5">
-                  <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.1s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="170" cy="260" r="2">
-                  <animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="125" cy="245" r="2.5">
-                  <animate attributeName="opacity" values="1;0.4;1" dur="3.4s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="92" cy="200" r="2">
-                  <animate attributeName="opacity" values="0.3;0.9;0.3" dur="2.8s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="90" cy="145" r="2.5">
-                  <animate attributeName="opacity" values="0.6;1;0.6" dur="3.6s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="120" cy="100" r="2">
-                  <animate attributeName="opacity" values="1;0.3;1" dur="3s" repeatCount="indefinite" />
-                </circle>
-
-                {/* Inner Ring Drones */}
-                <circle cx="170" cy="115" r="2">
-                  <animate attributeName="opacity" values="0.5;1;0.5" dur="2.4s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="205" cy="135" r="1.5">
-                  <animate attributeName="opacity" values="1;0.4;1" dur="3.2s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="220" cy="170" r="2">
-                  <animate attributeName="opacity" values="0.3;1;0.3" dur="2.7s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="205" cy="205" r="1.5">
-                  <animate attributeName="opacity" values="0.7;0.2;0.7" dur="3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="170" cy="225" r="2">
-                  <animate attributeName="opacity" values="0.4;0.9;0.4" dur="2.5s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="135" cy="205" r="1.5">
-                  <animate attributeName="opacity" values="1;0.3;1" dur="3.3s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="120" cy="170" r="2">
-                  <animate attributeName="opacity" values="0.2;1;0.2" dur="2.9s" repeatCount="indefinite" />
-                </circle>
-                <circle cx="135" cy="135" r="1.5">
-                  <animate attributeName="opacity" values="0.8;0.2;0.8" dur="3.1s" repeatCount="indefinite" />
-                </circle>
-
-                {/* Center Core */}
-                <circle cx="170" cy="170" r="3">
-                  <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" />
-                </circle>
-              </g>
-
-              {/* Status details */}
-              <text 
-                x="170" 
-                y="305" 
-                textAnchor="middle" 
-                fill="rgba(201,168,76,0.75)" 
-                className="font-bebas text-[9px] tracking-[4px]"
-              >
-                GPS SYNCED · RTK PRECISION
-              </text>
-            </svg>
-          </div>
+          <SkyFormation />
         </div>
       </div>
     </section>
