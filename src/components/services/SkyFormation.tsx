@@ -41,82 +41,224 @@ const hex = (h: string): RGB => [
   parseInt(h.slice(5, 7), 16),
 ];
 
+/**
+ * FLYBIT in a bold dot-matrix font: every drone sits on a regular grid,
+ * strokes two dots thick, so each light reads on its own like the flag.
+ * Returns spots in the 200 grid.
+ */
+function flybitText(): { x: number; y: number; c: RGB }[] {
+  const glyphs = [
+    ['######', '######', '##....', '##....', '#####.', '#####.', '##....', '##....', '##....'], // F
+    ['##....', '##....', '##....', '##....', '##....', '##....', '##....', '######', '######'], // L
+    ['##..##', '##..##', '##..##', '.####.', '..##..', '..##..', '..##..', '..##..', '..##..'], // Y
+    ['#####.', '##..##', '##..##', '##..##', '#####.', '##..##', '##..##', '##..##', '#####.'], // B
+    ['######', '######', '..##..', '..##..', '..##..', '..##..', '..##..', '######', '######'], // I
+    ['######', '######', '..##..', '..##..', '..##..', '..##..', '..##..', '..##..', '..##..'], // T
+  ];
+  const cols = 6, rows = 9, gapCols = 2;
+  const totalCols = glyphs.length * cols + (glyphs.length - 1) * gapCols;
+  const step = 182 / (totalCols - 1); // dot spacing in the 200 grid
+  const x0 = 100 - ((totalCols - 1) * step) / 2;
+  const y0 = 100 - ((rows - 1) * step) / 2;
+  const out: { x: number; y: number; c: RGB }[] = [];
+  glyphs.forEach((g, i) => {
+    g.forEach((line, r) => {
+      [...line].forEach((ch, q) => {
+        if (ch !== '#') return;
+        out.push({
+          x: x0 + (i * (cols + gapCols) + q) * step,
+          y: y0 + r * step,
+          c: r < 4 ? hex('#f8df92') : GOLD,
+        });
+      });
+    });
+  });
+  // spare drones park on lit spots with their lights off, so nothing shows doubled
+  const lit = out.length;
+  for (let k = 0; out.length < DRONES; k++) out.push({ ...out[k % lit], c: [0, 0, 0] });
+  return out.slice(0, DRONES);
+}
+
+type P = [number, number];
+
+const circle = (cx: number, cy: number, r: number, a0 = 0, a1 = Math.PI * 2, n = 96): P[] => {
+  const out: P[] = [];
+  for (let k = 0; k <= n; k++) {
+    const a = a0 + ((a1 - a0) * k) / n;
+    out.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+  }
+  return out;
+};
+
+const quad = (p0: P, c: P, p1: P, n = 40): P[] => {
+  const out: P[] = [];
+  for (let k = 0; k <= n; k++) {
+    const t = k / n, u = 1 - t;
+    out.push([u * u * p0[0] + 2 * u * t * c[0] + t * t * p1[0], u * u * p0[1] + 2 * u * t * c[1] + t * t * p1[1]]);
+  }
+  return out;
+};
+
+const heart = (cx: number, cy: number, s: number): P[] => {
+  const out: P[] = [];
+  for (let k = 0; k <= 160; k++) {
+    const t = (k / 160) * Math.PI * 2;
+    out.push([
+      cx + s * 16 * Math.pow(Math.sin(t), 3),
+      cy - s * (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)),
+    ]);
+  }
+  return out;
+};
+
+const teardrop = (cx: number, cy: number, w: number, h: number): P[] => {
+  const out: P[] = [];
+  for (let k = 0; k <= 120; k++) {
+    const t = (k / 120) * Math.PI * 2;
+    out.push([cx + w * Math.sin(t) * Math.pow(Math.abs(Math.sin(t / 2)), 1.3), cy - h * Math.cos(t)]);
+  }
+  return out;
+};
+
+const star = (cx: number, cy: number, r: number): P[] => {
+  const out: P[] = [];
+  for (let k = 0; k <= 10; k++) {
+    const a = -Math.PI / 2 + (k * Math.PI) / 5;
+    const rr = k % 2 ? r * 0.45 : r;
+    out.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]);
+  }
+  return out;
+};
+
+interface ShapeSpec {
+  lines?: { p: P[]; c: RGB }[];
+  fills?: { test: (x: number, y: number) => boolean; box: [number, number, number, number]; c: (x: number, y: number) => RGB }[];
+}
+
+const GAP_MIN = 4.8; // smallest dot spacing on a line, in the 200 grid
+const FILL_STEP = 5.6; // dot spacing inside filled parts
+
+/**
+ * Turn a shape into drone spots: dots spaced evenly along every line, filled parts
+ * on a square grid, near-duplicates removed, the whole shape centred. Spare drones
+ * park on lit spots with their lights off.
+ */
+function buildShape(spec: ShapeSpec): { x: number; y: number; c: RGB }[] {
+  const fill: { x: number; y: number; c: RGB }[] = [];
+  for (const f of spec.fills ?? []) {
+    const [x0, y0, x1, y1] = f.box;
+    for (let y = y0; y <= y1 + 1e-6; y += FILL_STEP) {
+      for (let x = x0; x <= x1 + 1e-6; x += FILL_STEP) {
+        if (f.test(x, y)) fill.push({ x, y, c: f.c(x, y) });
+      }
+    }
+  }
+  const lines = spec.lines ?? [];
+  const lenOf = (p: P[]) => p.slice(1).reduce((s, q, i) => s + Math.hypot(q[0] - p[i][0], q[1] - p[i][1]), 0);
+  const total = lines.reduce((s, l) => s + lenOf(l.p), 0);
+
+  const place = (gap: number) => {
+    const out = [...fill];
+    const near = (x: number, y: number) => out.some((o) => Math.hypot(o.x - x, o.y - y) < gap * 0.55);
+    for (const { p, c } of lines) {
+      const len = lenOf(p);
+      const closed = Math.hypot(p[0][0] - p[p.length - 1][0], p[0][1] - p[p.length - 1][1]) < 0.01;
+      const n = Math.max(1, Math.round(len / gap));
+      const count = closed ? n : n + 1;
+      for (let j = 0; j < count; j++) {
+        const want = (j * len) / n;
+        let acc = 0;
+        for (let k = 1; k < p.length; k++) {
+          const l = Math.hypot(p[k][0] - p[k - 1][0], p[k][1] - p[k - 1][1]);
+          if (acc + l >= want - 1e-6 || k === p.length - 1) {
+            const t = l ? Math.min(1, Math.max(0, (want - acc) / l)) : 0;
+            const x = p[k - 1][0] + (p[k][0] - p[k - 1][0]) * t;
+            const y = p[k - 1][1] + (p[k][1] - p[k - 1][1]) * t;
+            if (!near(x, y)) out.push({ x, y, c });
+            break;
+          }
+          acc += l;
+        }
+      }
+    }
+    return out;
+  };
+
+  let gap = Math.max(GAP_MIN, total / Math.max(1, DRONES - fill.length));
+  let pts = place(gap);
+  while (pts.length > DRONES) {
+    gap *= 1.03;
+    pts = place(gap);
+  }
+  // centre the whole shape
+  const xs = pts.map((q) => q.x), ys = pts.map((q) => q.y);
+  const dx = 100 - (Math.min(...xs) + Math.max(...xs)) / 2;
+  const dy = 100 - (Math.min(...ys) + Math.max(...ys)) / 2;
+  const out = pts.map((q) => ({ x: q.x + dx, y: q.y + dy, c: q.c }));
+  const lit = out.length;
+  for (let k = 0; out.length < DRONES; k++) out.push({ ...out[k % lit], c: [0, 0, 0] });
+  return out;
+}
+
 const DEFS: FormationDef[] = [
   {
     id: 'intro',
     label: 'Flybit',
     line: '200 drones. One sky. Your story.',
-    draw: (c) => {
-      c.font = '900 50px Arial, Helvetica, sans-serif';
-      c.textAlign = 'center';
-      c.textBaseline = 'middle';
-      c.fillText('FLYBIT', 100, 100);
-    },
-    color: (x) => (x < 100 ? GOLD : hex('#f6dc8e')),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: flybitText(),
   },
   {
     id: 'weddings',
     label: 'Weddings',
     line: 'Two rings rise as you take your vows.',
-    draw: (c) => {
-      c.lineWidth = 6;
-      c.beginPath();
-      c.arc(78, 108, 38, 0, Math.PI * 2);
-      c.stroke();
-      c.beginPath();
-      c.arc(122, 108, 38, 0, Math.PI * 2);
-      c.stroke();
-      // diamond on the right ring
-      c.beginPath();
-      c.moveTo(122, 52);
-      c.lineTo(132, 62);
-      c.lineTo(122, 74);
-      c.lineTo(112, 62);
-      c.closePath();
-      c.fill();
-    },
-    color: (x, y) => (y < 76 ? hex('#bfe9ff') : x < 100 ? GOLD : WHITE),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      lines: [
+        { p: circle(80, 108, 38), c: GOLD },
+        { p: circle(80, 108, 31), c: GOLD },
+        { p: circle(120, 108, 38), c: WHITE },
+        { p: circle(120, 108, 31), c: WHITE },
+        { p: [[120, 48], [131, 59], [120, 70], [109, 59], [120, 48]], c: hex('#bfe9ff') },
+      ],
+    }),
   },
   {
     id: 'social',
     label: 'Social Events',
     line: 'A heart for birthdays, anniversaries and proposals.',
-    draw: (c) => {
-      c.lineWidth = 7;
-      c.beginPath();
-      c.moveTo(100, 162);
-      c.bezierCurveTo(22, 110, 38, 34, 100, 70);
-      c.bezierCurveTo(162, 34, 178, 110, 100, 162);
-      c.stroke();
-    },
-    color: (_x, y) => (y < 95 ? hex('#ff7aa2') : hex('#ff3d6e')),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      lines: [
+        { p: heart(100, 100, 4.5), c: hex('#ff3d6e') },
+        { p: heart(100, 99, 3.55), c: hex('#ff7aa2') },
+      ],
+    }),
   },
   {
     id: 'corporate',
     label: 'Corporate',
     line: 'Your logo, your growth story, written in light.',
-    draw: (c) => {
-      c.lineWidth = 4;
-      const bars: [number, number][] = [
-        [40, 128],
-        [72, 108],
-        [104, 88],
-        [136, 66],
-      ];
-      bars.forEach(([x, y]) => c.strokeRect(x, y, 22, 160 - y));
-      c.lineWidth = 6;
-      c.beginPath();
-      c.moveTo(32, 112);
-      c.lineTo(160, 36);
-      c.stroke();
-      c.beginPath();
-      c.moveTo(166, 32);
-      c.lineTo(142, 34);
-      c.lineTo(156, 54);
-      c.closePath();
-      c.fill();
-    },
-    color: (x, y) => (y < 0.6 * (160 - x) + 30 && y < 120 ? GOLD : hex('#6fd6ff')),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      fills: [
+        {
+          // four rising bars, three dots wide
+          test: (x, y) =>
+            [[40, 132], [72, 112], [104, 90], [136, 68]].some(([bx, top]) => x >= bx && x <= bx + 12 && y >= top),
+          box: [40, 68, 150, 160],
+          c: () => hex('#6fd6ff'),
+        },
+      ],
+      lines: [
+        { p: [[30, 116], [156, 42]], c: GOLD },
+        { p: [[140, 40], [160, 40], [154, 58]], c: GOLD },
+      ],
+    }),
   },
   {
     id: 'government',
@@ -155,7 +297,7 @@ const DEFS: FormationDef[] = [
       }
       out.push(...grid);
       // spare drones sit in the chakra hub, out of sight
-      while (out.length < DRONES) out.push({ ...out[0] });
+      while (out.length < DRONES) out.push({ ...out[0], c: [0, 0, 0] });
       return out.slice(0, DRONES);
     })(),
   },
@@ -163,78 +305,66 @@ const DEFS: FormationDef[] = [
     id: 'launch',
     label: 'Product Launch',
     line: 'A rocket lift-off for your launch night.',
-    draw: (c) => {
-      c.lineWidth = 4;
-      c.beginPath();
-      c.moveTo(100, 28);
-      c.quadraticCurveTo(128, 58, 124, 120);
-      c.lineTo(76, 120);
-      c.quadraticCurveTo(72, 58, 100, 28);
-      c.stroke();
-      c.beginPath();
-      c.arc(100, 72, 10, 0, Math.PI * 2);
-      c.stroke();
-      c.beginPath();
-      c.moveTo(76, 96);
-      c.lineTo(58, 128);
-      c.lineTo(78, 120);
-      c.moveTo(124, 96);
-      c.lineTo(142, 128);
-      c.lineTo(122, 120);
-      c.stroke();
-      c.beginPath();
-      c.moveTo(84, 126);
-      c.quadraticCurveTo(100, 178, 116, 126);
-      c.closePath();
-      c.fill();
-    },
-    color: (x, y) => {
-      if (y > 124) return y > 145 ? hex('#ffd24a') : hex('#ff7a1a');
-      if (Math.hypot(x - 100, y - 72) < 13) return hex('#7fe0ff');
-      return hex('#e9eef5');
-    },
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      lines: [
+        {
+          p: [...quad([100, 26], [130, 58], [125, 122]), [75, 122], ...quad([75, 122], [70, 58], [100, 26])],
+          c: hex('#e9eef5'),
+        },
+        { p: circle(100, 70, 11), c: hex('#7fe0ff') },
+        { p: [[76, 96], [56, 132], [76, 124]], c: hex('#e9eef5') },
+        { p: [[124, 96], [144, 132], [124, 124]], c: hex('#e9eef5') },
+      ],
+      fills: [
+        {
+          // flame
+          test: (x, y) => {
+            const t = (y - 128) / 40;
+            return t >= 0 && t <= 1 && Math.abs(x - 100) <= 15 * Math.pow(1 - t, 0.8);
+          },
+          box: [83.2, 128, 117, 168],
+          c: (_x, y) => (y > 145 ? hex('#ffd24a') : hex('#ff7a1a')),
+        },
+      ],
+    }),
   },
   {
     id: 'spiritual',
     label: 'Spiritual',
     line: 'A diya for temple festivals, Navratri and Diwali.',
-    draw: (c) => {
-      c.lineWidth = 5;
-      c.beginPath();
-      c.moveTo(42, 118);
-      c.quadraticCurveTo(100, 178, 158, 118);
-      c.closePath();
-      c.stroke();
-      c.beginPath();
-      c.moveTo(100, 40);
-      c.bezierCurveTo(122, 72, 120, 100, 100, 110);
-      c.bezierCurveTo(80, 100, 78, 72, 100, 40);
-      c.fill();
-    },
-    color: (_x, y) => (y < 80 ? hex('#ffd54a') : y < 112 ? hex('#ff8a1f') : GOLD),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      lines: [
+        // bowl: rim, deep curved body and a small foot
+        { p: [...quad([34, 118], [100, 196], [166, 118]), [34, 118]], c: GOLD },
+        { p: [[86, 160], [80, 170], [120, 170], [114, 160]], c: hex('#d9a840') },
+        // flame: outer teardrop and an inner core
+        { p: teardrop(100, 74, 21, 36), c: hex('#ff9a2e') },
+        { p: teardrop(100, 84, 10, 20), c: hex('#ffe066') },
+      ],
+    }),
   },
   {
     id: 'sports',
     label: 'Sports & Entertainment',
     line: 'A trophy for the final whistle.',
-    draw: (c) => {
-      c.lineWidth = 5;
-      c.beginPath();
-      c.moveTo(64, 42);
-      c.lineTo(136, 42);
-      c.quadraticCurveTo(136, 108, 100, 114);
-      c.quadraticCurveTo(64, 108, 64, 42);
-      c.stroke();
-      c.beginPath();
-      c.arc(60, 64, 15, Math.PI * 0.5, Math.PI * 1.5);
-      c.stroke();
-      c.beginPath();
-      c.arc(140, 64, 15, -Math.PI * 0.5, Math.PI * 0.5);
-      c.stroke();
-      c.strokeRect(95, 114, 10, 20);
-      c.strokeRect(72, 136, 56, 14);
-    },
-    color: (_x, y) => (y < 70 ? hex('#ffe08a') : GOLD),
+    draw: () => {},
+    color: () => GOLD,
+    fixed: buildShape({
+      lines: [
+        { p: [[62, 40], [138, 40], ...quad([138, 40], [138, 110], [100, 116]), ...quad([100, 116], [62, 110], [62, 40])], c: GOLD },
+        { p: circle(58, 64, 16, Math.PI * 0.5, Math.PI * 1.5, 40), c: GOLD },
+        { p: circle(142, 64, 16, -Math.PI * 0.5, Math.PI * 0.5, 40), c: GOLD },
+        { p: star(100, 72, 15), c: hex('#fff1b8') },
+      ],
+      fills: [
+        { test: () => true, box: [94.4, 120, 106, 131.2], c: () => GOLD }, // stem
+        { test: () => true, box: [72.4, 136.8, 128, 148], c: () => GOLD }, // base
+      ],
+    }),
   },
 ];
 
