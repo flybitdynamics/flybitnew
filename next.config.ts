@@ -48,6 +48,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async headers() {
+    // The company profile PDF is large: let Cloudflare keep it at the edge for a day
+    // instead of checking back with the origin on every download.
+    return [
+      {
+        source: '/flybit-dynamics-drone-show-company-profile.pdf',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800' },
+        ],
+      },
+    ];
+  },
   async redirects() {
     // Old keyword-variant pages were near copies of each other (a doorway-page risk).
     // Each now points permanently to the one strong page for that search topic,
