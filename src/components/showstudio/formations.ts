@@ -23,7 +23,7 @@ export type Formation = {
 /* ── sampling ───────────────────────────────────────────── */
 
 /** A rasterised picture: which pixels belong to the shape, and their colours. */
-type Raster = { w: number; h: number; mask: Uint8Array; rgba: Uint8ClampedArray };
+type Raster = { w: number; h: number; mask: Uint8Array; rgba: Uint8ClampedArray; bg?: number[] | null }; // bg = the paper colour that was keyed out
 
 export function rasterFromCanvas(cv: HTMLCanvasElement, keyOutMargin = -1): Raster {
   const w = cv.width, h = cv.height;
@@ -43,7 +43,7 @@ export function rasterFromCanvas(cv: HTMLCanvasElement, keyOutMargin = -1): Rast
     if (bg && Math.abs(rgba[o] - bg[0]) + Math.abs(rgba[o + 1] - bg[1]) + Math.abs(rgba[o + 2] - bg[2]) < 70) continue;
     mask[i] = 1;
   }
-  return { w, h, mask, rgba };
+  return { w, h, mask, rgba, bg };
 }
 
 function rasterize(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) => void): Raster {
@@ -61,7 +61,7 @@ export type Stroke = 'outline' | 'centre';
 type Dot = { x: number; y: number; rgb: [number, number, number]; tag?: number };
 
 function sampleRaster(r: Raster, n: number, style: LineStyle, widthM: number, line: Stroke = 'outline', dots: Dot[] = []): FPoint[] {
-  const { w, h, mask, rgba } = r;
+  const { w, h, mask, rgba, bg } = r;
   let cand: number[] = [];
   let spacing = 1;
   if (style === 'fill') {
@@ -174,15 +174,17 @@ function sampleRaster(r: Raster, n: number, style: LineStyle, widthM: number, li
       out.push({ x: (x - cx) * sc, y: -(y - cy) * sc, z: 0, tag: d.tag ?? 0, rgb: d.rgb });
       continue;
     }
-    // average a small neighbourhood of shape pixels for the colour
+    // average a small neighbourhood of shape pixels for the colour; the soft
+    // edge of a logo on white paper is half paper, so it hardly counts
     let r0 = 0, g0 = 0, b0 = 0, k = 0;
     const xi = Math.round(x), yi = Math.round(y);
-    for (let dy = -2; dy <= 2; dy++)
-      for (let dx = -2; dx <= 2; dx++) {
+    for (let dy = -3; dy <= 3; dy++)
+      for (let dx = -3; dx <= 3; dx++) {
         const xx = xi + dx, yy = yi + dy;
         if (xx < 0 || yy < 0 || xx >= w || yy >= h || !mask[yy * w + xx]) continue;
         const o = (yy * w + xx) * 4;
-        r0 += rgba[o]; g0 += rgba[o + 1]; b0 += rgba[o + 2]; k++;
+        const v = bg ? (Math.abs(rgba[o] - bg[0]) + Math.abs(rgba[o + 1] - bg[1]) + Math.abs(rgba[o + 2] - bg[2])) ** 6 : 1;
+        r0 += rgba[o] * v; g0 += rgba[o + 1] * v; b0 += rgba[o + 2] * v; k += v;
       }
     if (!k) { r0 = g0 = b0 = 255; k = 1; }
     const rgb = lightColour(r0 / k, g0 / k, b0 / k);
@@ -193,12 +195,18 @@ function sampleRaster(r: Raster, n: number, style: LineStyle, widthM: number, li
 }
 
 /** A picture colour as a drone light: same hue, but never too dark to see
-    (black and grey parts of a logo fly as white). */
+    (black and grey parts of a logo fly as white, navy as a clear blue). */
 function lightColour(r: number, g: number, b: number): [number, number, number] {
   const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-  if (mx - mn < 40) return [1, 1, 1];
-  const k = 1 / Math.max(1, mx);
-  return [r * k, g * k, b * k];
+  // very dark brand colours (a near-black navy) still have a hue worth keeping
+  const tinted = mx - mn >= 40 || (mx >= 32 && (mx - mn) / mx > 0.55);
+  if (!tinted) return [1, 1, 1];
+  const c = [r / mx, g / mx, b / mx];
+  // the eye sees pure blue as almost dark: mix in just enough white
+  const glow = (t: number) => [0.2126, 0.7152, 0.0722].reduce((a, w, i) => a + w * (c[i] + (1 - c[i]) * t) ** 2.2, 0);
+  let t = 0;
+  while (t < 0.5 && glow(t) < 0.12) t += 0.02;
+  return [c[0] + (1 - c[0]) * t, c[1] + (1 - c[1]) * t, c[2] + (1 - c[2]) * t];
 }
 
 /* ── formations ─────────────────────────────────────────── */

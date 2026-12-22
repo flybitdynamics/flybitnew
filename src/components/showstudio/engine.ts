@@ -125,6 +125,10 @@ const blend = {
   blendDstAlpha: THREE.OneFactor,
 } as const;
 
+/** A web colour as the light shader wants it: display values, not the linear
+    ones three.js stores (those would be darkened twice: orange turns red). */
+const ledColour = (hex: string, out = new THREE.Color()) => out.set(hex).convertLinearToSRGB();
+
 function pointsGeo(count: number) {
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(count * 3), 3));
@@ -442,7 +446,7 @@ export function createStudio(
   let spin = 0, roll = 0, sway = false, wave = false;
   let moveT0 = 0, vmax = 10, moving = false, phase: Stats['phase'] = 'ground';
   let effect: Effect = 'brand';
-  const colA = new THREE.Color('#c9a84c'), colB = new THREE.Color('#ffffff');
+  const colA = ledColour('#c9a84c'), colB = ledColour('#ffffff');
   let showPaths = false, autoOrbit = true, running = true, bright = 1;
   let size = { w: 40, h: 25, gap: 0 };
   let view: View = 'orbit';
@@ -587,19 +591,19 @@ export function createStudio(
 
   /* colours */
   const tmpC = new THREE.Color();
-  // The light shader deepens colours once more, so the flag's are given as LED strengths.
-  // Its green and navy are lifted: as printed (#138808, #000080) they vanish against the night.
+  const padGold = ledColour('#c9a84c'), accent = ledColour('#f5a50a'), softWhite = ledColour('#eef3ff');
+  // The flag's green and navy are lifted: as printed (#138808, #000080) they vanish against the night.
   const white = new THREE.Color('#ffffff');
   const saffron = new THREE.Color().setRGB(1, 0.67, 0.18), green = new THREE.Color().setRGB(0.08, 0.72, 0.16), navy = new THREE.Color().setRGB(0.16, 0.32, 1);
-  const flameHi = new THREE.Color('#ffd24a');
+  const flameHi = ledColour('#ffd24a');
   function colourOf(d: Drone, local: THREE.Vector3, out: THREE.Color) {
     const nx = size.w ? (local.x / size.w + 0.5) : 0.5;
     const ny = size.h ? (local.y / size.h + 0.5) : 0.5;
     switch (effect) {
       case 'brand': { // the formation's own colours (logo colours, gold accents)
-        if (d.rgb) out.setRGB(d.rgb[0], d.rgb[1], d.rgb[2], THREE.SRGBColorSpace);
-        else if (d.tag) out.set('#f5a50a');
-        else out.set('#eef3ff');
+        if (d.rgb) out.setRGB(d.rgb[0], d.rgb[1], d.rgb[2]);
+        else if (d.tag) out.copy(accent);
+        else out.copy(softWhite);
         if (d.tag === 2) {
           // a flame: flickers and dances towards yellow
           const f = Math.sin(t * 11 + d.seed * 40) * Math.sin(t * 6.7 + d.seed * 13);
@@ -612,7 +616,7 @@ export function createStudio(
       case 'gradient':
         return out.copy(colA).lerp(colB, Math.min(1, Math.max(0, nx)));
       case 'rainbow':
-        return out.setHSL(((nx * 0.9 + t * 0.12) % 1 + 1) % 1, 1, 0.58);
+        return out.setHSL(((nx * 0.9 + t * 0.12) % 1 + 1) % 1, 1, 0.58).convertLinearToSRGB();
       case 'sparkle': {
         out.copy(colA);
         const f = Math.sin(t * (2 + d.seed * 3) + d.seed * 50);
@@ -713,7 +717,7 @@ export function createStudio(
       if (d.p.y > 1) { airborne++; d.air += dt; }
       local.copy(d.p).sub(center);
       if (d.base !== d.pad) { colourOf(d, d.base, tmpC); if (d.dim !== undefined) tmpC.multiplyScalar(d.dim); }
-      else tmpC.set('#c9a84c');
+      else tmpC.copy(padGold);
       const k = d.lit * bright;
       col.setXYZ(i, tmpC.r * k, tmpC.g * k, tmpC.b * k);
       pos.setXYZ(i, d.p.x, d.p.y, d.p.z);
@@ -812,7 +816,7 @@ export function createStudio(
           battery: Math.max(18, Math.min(100, 99 - d.seed * 5 - (d.air / 60) * 5.5)),
           east: d.p.x,
           north: -d.p.z,
-          colour: `#${pickedCol.getHexString()}`,
+          colour: `#${pickedCol.getHexString(THREE.LinearSRGBColorSpace)}`,
           status: phase === 'landing' ? 'Landing' : d.speed > 0.6 ? 'Flying' : 'Holding',
         });
       }
@@ -863,7 +867,7 @@ export function createStudio(
       size = { w: 40, h: 25, gap: 0 };
     },
     setEffect(e) { effect = e; },
-    setColors(a, b) { colA.set(a); colB.set(b); },
+    setColors(a, b) { ledColour(a, colA); ledColour(b, colB); },
     setPaths(on) { showPaths = on; },
     setBrightness(v) { bright = Math.max(0.05, Math.min(2, v)); },
     setAutoOrbit(on) { autoOrbit = on; },
