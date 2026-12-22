@@ -426,12 +426,14 @@ export default function ShowStudio() {
       ref={wrap}
       className={
         full
-          ? 'fixed inset-0 z-[300] bg-[#030408] flex flex-col'
-          : 'relative w-full aspect-[4/3] sm:aspect-[16/10] min-h-[300px] rounded-[4px] overflow-hidden border border-gold/15'
+          ? '@container fixed inset-0 z-[310] bg-[#030408] flex flex-col'
+          : '@container relative w-full rounded-[4px] overflow-hidden border border-gold/15'
       }
       style={{ background: 'radial-gradient(ellipse 120% 80% at 50% 0%, #0d1630 0%, #060912 45%, #030408 100%)' }}
     >
-      <div className="relative flex-1 w-full h-full">
+      {/* the panels sit under the picture so they never cover the drones; only a wide full screen has room to lay them over it */}
+      <div className={`relative w-full flex flex-col ${full ? 'flex-1 min-h-0' : ''}`}>
+      <div className={`relative w-full ${full ? 'flex-1 min-h-0' : 'aspect-[4/3] sm:aspect-[16/10] min-h-[300px]'}`}>
         <canvas
           ref={canvas}
           aria-label="Live drone show viewport. Drag to orbit the camera."
@@ -525,9 +527,11 @@ export default function ShowStudio() {
           </div>
         )}
 
+      </div>
+
         {/* HUD: bottom stats */}
-        <div className="pointer-events-none absolute bottom-0 left-0 right-0 p-3 sm:p-4 flex items-end justify-between gap-3">
-          <div className="grid grid-cols-3 sm:grid-cols-5 gap-x-4 gap-y-1.5 font-mono text-[0.58rem] sm:text-[0.62rem] bg-black/35 backdrop-blur-sm border border-white/10 px-3 py-2">
+        <div className="pointer-events-none p-3 flex flex-col gap-2 border-t border-white/10 bg-black/40 @[1100px]:absolute @[1100px]:bottom-0 @[1100px]:inset-x-0 @[1100px]:p-4 @[660px]:flex-row @[660px]:justify-between @[660px]:gap-3 @[1100px]:items-end @[1100px]:border-0 @[1100px]:bg-transparent">
+          <div className="grid grid-cols-5 gap-x-2 @[420px]:gap-x-4 font-mono text-[0.58rem] sm:text-[0.62rem] whitespace-nowrap @[1100px]:bg-black/35 @[1100px]:backdrop-blur-sm border border-white/10 px-3 py-2">
             {[
               ['Drones', stats ? `${stats.airborne}/${MAX}` : '—'],
               ['Width', fmt(stats?.width)],
@@ -535,15 +539,15 @@ export default function ShowStudio() {
               ['Top alt.', fmt(stats?.top)],
               ['Min gap', fmt(stats?.gap)],
             ].map(([k, v]) => (
-              <div key={k} className={`leading-tight ${k === 'Height' || k === 'Top alt.' ? 'hidden sm:block' : ''}`}>
-                <div className="text-[0.48rem] tracking-[0.25em] uppercase text-gold/60 font-sans">{k}</div>
+              <div key={k} className="leading-tight">
+                <div className="text-[0.48rem] tracking-[0.08em] @[420px]:tracking-[0.25em] uppercase text-gold/60 font-sans">{k}</div>
                 <div className="text-text tabular-nums">{v}</div>
               </div>
             ))}
           </div>
-          <div className="pointer-events-auto flex flex-col items-end gap-1.5">
+          <div className="pointer-events-auto flex flex-wrap @[660px]:flex-nowrap items-stretch gap-1.5 @[1100px]:flex-col @[1100px]:items-end">
             {/* drone brightness, like the Composer preview */}
-            <label className="flex items-center gap-2 px-2.5 py-1.5 border border-white/15 bg-black/40 backdrop-blur-sm" title="Drone brightness">
+            <label className="flex flex-1 @[1100px]:flex-none items-center gap-2 px-2.5 py-1.5 border border-white/15 bg-black/40 backdrop-blur-sm" title="Drone brightness">
               <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="4" />
                 <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
@@ -557,12 +561,12 @@ export default function ShowStudio() {
                 value={bright}
                 onChange={(e) => setBright(Number(e.target.value))}
                 onDoubleClick={() => setBright(100)}
-                className="w-24 sm:w-32 accent-[#c9a84c] cursor-pointer"
+                className="w-20 flex-1 @[1100px]:w-32 @[1100px]:flex-none accent-[#c9a84c] cursor-pointer"
                 aria-label="Drone brightness"
               />
               <span className="w-8 text-right font-mono text-[0.58rem] text-text/80 tabular-nums">{bright}%</span>
             </label>
-            <div className="flex border border-white/15 bg-black/40 backdrop-blur-sm" role="radiogroup" aria-label="Camera">
+            <div className="flex grow @[1100px]:grow-0 border border-white/15 bg-black/40 backdrop-blur-sm" role="radiogroup" aria-label="Camera">
               {VIEWS.map((v) => (
                 <button
                   key={v.id}
@@ -570,7 +574,7 @@ export default function ShowStudio() {
                   role="radio"
                   aria-checked={view === v.id}
                   onClick={() => setView(v.id)}
-                  className={`px-2.5 sm:px-3 py-1.5 text-[0.5rem] sm:text-[0.54rem] tracking-[0.22em] uppercase font-sans transition-colors ${
+                  className={`grow px-2.5 sm:px-3 py-1.5 text-[0.5rem] sm:text-[0.54rem] tracking-[0.22em] uppercase font-sans transition-colors ${
                     view === v.id ? 'bg-gold text-black' : 'text-text/80 hover:text-gold'
                   }`}
                 >
@@ -578,7 +582,7 @@ export default function ShowStudio() {
                 </button>
               ))}
             </div>
-            <div className="hidden sm:block text-[0.48rem] tracking-[0.3em] uppercase text-gold/50 font-sans">Drag to look · click a drone</div>
+            <div className="hidden @[1100px]:block text-[0.48rem] tracking-[0.3em] uppercase text-gold/50 font-sans">Drag to look · click a drone</div>
           </div>
         </div>
       </div>

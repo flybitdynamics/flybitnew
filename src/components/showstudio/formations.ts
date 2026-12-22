@@ -17,6 +17,7 @@ export type Formation = {
   roll?: number; // rad/s turning in its own plane (a wheel)
   sway?: boolean; // turns gently left and right to show its depth
   wave?: boolean; // flag-style ripple
+  chakra?: number; // the Indian flag: radius of the blue wheel in the middle
 };
 
 /* ── sampling ───────────────────────────────────────────── */
@@ -383,6 +384,49 @@ function fitSpacing(f: Formation, gap = 2.4): Formation {
   return k === 1 ? f : { ...f, pts: p.map((q) => ({ ...q, x: q.x * k, y: q.y * k, z: q.z * k })) };
 }
 
+/** The Indian flag: an even grid in three equal bands with a round chakra (ring,
+    spokes and hub) in the middle. Tries every grid close to 3:2 and lets the
+    chakra take exactly the drones the grid leaves over. */
+function flagFormation(n: number): Formation {
+  const SP = 3.2, NEAR = 2.1; // metres between grid drones, and the closest two drones may be
+  const ideal = Math.sqrt(n / 1.5);
+  let best: { cost: number; chakra: number; pts: [number, number][] } | null = null;
+  for (let rows = Math.max(3, Math.floor(ideal / 3 - 0.7) * 3); rows <= ideal + 5; rows += 3) {
+    for (let cols = Math.ceil(rows * 1.1); cols <= rows * 2.4; cols++) {
+      const all: [number, number][] = [];
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) all.push([(c - (cols - 1) / 2) * SP, ((rows - 1) / 2 - r) * SP]);
+      for (let f = 0.32; f <= 0.521; f += 0.02) {
+        const band = (rows / 3) * SP;
+        const R = band * f; // chakra radius, about 3/8 of the white band
+        if ((band + SP) / 2 - R < NEAR) break; // too close to the saffron and green rows
+        for (let clear = NEAR; clear <= 3.3; clear += 0.2) {
+          const grid = all.filter(([x, y]) => Math.abs(y) > band / 2 || Math.hypot(x, y) >= R + clear); // only white makes room
+          const left = n - grid.length;
+          if (left < 6) continue;
+          for (const hub of R < NEAR ? [0] : [1, 0]) {
+            const most = hub && R / 2 >= NEAR ? Math.floor((Math.PI * R) / NEAR) : 0;
+            for (let spokes = 0; spokes <= most; spokes = Math.max(5, spokes + 1)) {
+              const ring = left - hub - spokes;
+              const gap = 2 * R * Math.sin(Math.PI / ring);
+              if (ring < 6 || gap < NEAR || gap > 4) continue;
+              const cost = Math.abs(Math.log(cols / rows / 1.5)) * 6 + Math.abs(f - 0.375) * 8 + Math.abs(clear - 2.6) * 0.6
+                + Math.abs(gap - 2.6) * 0.8 + (R > 2 * NEAR && !spokes ? 0.8 : 0) + (hub ? 0 : 0.5);
+              if (best && best.cost <= cost) continue;
+              const round = (k: number, rad: number) => Array.from({ length: k }, (_, i): [number, number] => {
+                const a = Math.PI / 2 + (i / k) * 2 * Math.PI;
+                return [Math.cos(a) * rad, Math.sin(a) * rad];
+              });
+              best = { cost, chakra: R, pts: [...grid, ...round(ring, R), ...round(spokes, R / 2), ...round(hub, 0)] };
+            }
+          }
+        }
+      }
+    }
+  }
+  if (!best) return flagFormation(n - 1);
+  return { id: 'flag', label: 'Waving flag', pts: best.pts.map(([x, y]) => ({ x, y, z: 0 })), wave: true, chakra: best.chakra };
+}
+
 export function shapeFormation(id: string, n: number): Formation {
   return fitSpacing(shapeRaw(id, n));
 }
@@ -447,16 +491,7 @@ function shapeRaw(id: string, n: number): Formation {
     }
     case 'flag':
     default: {
-      const rows = Math.max(3, Math.round(Math.sqrt(n / 1.6)));
-      const cols = Math.ceil(n / rows);
-      const pts: FPoint[] = [];
-      const sp = 3.2;
-      for (let r = 0; r < rows; r++) {
-        const inRow = Math.min(cols, n - pts.length); // last row may be short: centre it
-        for (let c = 0; c < inRow; c++)
-          pts.push({ x: (c - (inRow - 1) / 2) * sp * ((cols - 1) / Math.max(1, inRow - 1)), y: ((rows - 1) / 2 - r) * sp, z: 0 });
-      }
-      return { id: 'flag', label: 'Waving flag', pts, wave: true };
+      return flagFormation(n);
     }
   }
 }

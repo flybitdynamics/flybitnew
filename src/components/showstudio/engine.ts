@@ -587,7 +587,10 @@ export function createStudio(
 
   /* colours */
   const tmpC = new THREE.Color();
-  const saffron = new THREE.Color('#ff9933'), white = new THREE.Color('#ffffff'), green = new THREE.Color('#138808'), navy = new THREE.Color('#1a3cff');
+  // The light shader deepens colours once more, so the flag's are given as LED strengths.
+  // Its green and navy are lifted: as printed (#138808, #000080) they vanish against the night.
+  const white = new THREE.Color('#ffffff');
+  const saffron = new THREE.Color().setRGB(1, 0.67, 0.18), green = new THREE.Color().setRGB(0.08, 0.72, 0.16), navy = new THREE.Color().setRGB(0.16, 0.32, 1);
   const flameHi = new THREE.Color('#ffd24a');
   function colourOf(d: Drone, local: THREE.Vector3, out: THREE.Color) {
     const nx = size.w ? (local.x / size.w + 0.5) : 0.5;
@@ -617,7 +620,7 @@ export function createStudio(
         return out;
       }
       case 'tricolour': {
-        if (formation?.id === 'flag' && Math.abs(local.x) < size.h * 0.13 && Math.abs(local.y) < size.h * 0.13) return out.copy(navy);
+        if (formation?.chakra && Math.hypot(local.x, local.y) < formation.chakra + 0.5) return out.copy(navy);
         return ny > 0.66 ? out.copy(saffron) : ny > 0.33 ? out.copy(white) : out.copy(green);
       }
     }
