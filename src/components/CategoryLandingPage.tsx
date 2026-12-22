@@ -10,7 +10,18 @@ import JsonLd from '@/components/seo/JsonLd';
 import { TextSections, IdeasGrid, DroneTiers, BookingSteps, FaqList, RelatedLinks } from '@/components/seo/RichSections';
 import { OCCASIONS } from '@/lib/seo/occasions';
 import RealShows from '@/components/RealShows';
+import NameSkyStrip from '@/components/namesky/NameSkyStrip';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo/site';
+
+/** Pages where a name in the sky fits, and the occasion the tool opens with. */
+const NAME_SKY: Record<string, string> = {
+  'drone-show-for-wedding': 'wedding',
+  'drone-show-for-proposing': 'proposal',
+  'drone-show-for-birthday': 'birthday',
+  'drone-show-for-social-events': 'birthday',
+  'drone-show-for-corporate': 'brand',
+  'drone-show-for-product-launch': 'brand',
+};
 
 interface CategoryLandingPageProps {
   title: string;
@@ -102,6 +113,8 @@ export default function CategoryLandingPage({
           </p>
         </div>
       </section>
+
+      {slug && NAME_SKY[slug] && <NameSkyStrip occasion={NAME_SKY[slug]} />}
 
       {/* Detailed Focus Grid */}
       <section className="py-20 bg-dark-2/10 font-sans">

@@ -18,6 +18,7 @@ const STATIC_PATHS: { path: string; priority: number; changeFrequency: MetadataR
   { path: '/about', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/technology', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/contact', priority: 0.7, changeFrequency: 'yearly' },
+  { path: '/name-in-the-sky', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/faqs', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/what-is-a-drone-light-show', priority: 0.75, changeFrequency: 'monthly' },
   { path: '/drone-light-show-near-me', priority: 0.75, changeFrequency: 'monthly' },

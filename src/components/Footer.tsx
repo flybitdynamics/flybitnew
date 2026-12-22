@@ -80,6 +80,11 @@ export default function Footer({ onOpenModal }: FooterProps) {
               </a>
             </li>
             <li>
+              <Link href="/name-in-the-sky" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none block text-left">
+                Your Name in the Sky
+              </Link>
+            </li>
+            <li>
               <Link href="/what-is-a-drone-light-show" className="text-white/90 hover:text-gold text-[0.82rem] transition-colors duration-200 md:cursor-none block text-left">
                 What is a Drone Show?
               </Link>

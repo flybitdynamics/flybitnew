@@ -4,6 +4,7 @@
    (outline, double outline, or the centre line of each stroke) or as a grid
    fill, the way drones are laid out in a real show. */
 import { drawLogo } from '../technology/drone3d/logo';
+import { distanceField, evenLights } from './even';
 
 export type FPoint = { x: number; y: number; z: number; tag?: number; rgb?: [number, number, number]; dim?: number }; // tag 1 = accent (gold); rgb = own colour (0–1); dim = brightness 0–1
 export type LineStyle = 'single' | 'double' | 'fill';
@@ -22,7 +23,7 @@ export type Formation = {
 /** A rasterised picture: which pixels belong to the shape, and their colours. */
 type Raster = { w: number; h: number; mask: Uint8Array; rgba: Uint8ClampedArray };
 
-function rasterFromCanvas(cv: HTMLCanvasElement, keyOutMargin = -1): Raster {
+export function rasterFromCanvas(cv: HTMLCanvasElement, keyOutMargin = -1): Raster {
   const w = cv.width, h = cv.height;
   const rgba = cv.getContext('2d', { willReadFrequently: true })!.getImageData(0, 0, w, h).data;
   const mask = new Uint8Array(w * h);
@@ -48,160 +49,6 @@ function rasterize(w: number, h: number, draw: (ctx: CanvasRenderingContext2D) =
   cv.width = w; cv.height = h;
   draw(cv.getContext('2d', { willReadFrequently: true })!);
   return rasterFromCanvas(cv);
-}
-
-/** Distance (px, chamfer 3-4) from each shape pixel to the outside. */
-function distanceField(r: Raster): Float32Array {
-  const { w, h, mask } = r;
-  const d = new Float32Array(w * h);
-  const INF = 1e9;
-  for (let i = 0; i < w * h; i++) d[i] = mask[i] ? INF : 0;
-  const at = (x: number, y: number) => (x < 0 || y < 0 || x >= w || y >= h ? 0 : d[y * w + x]);
-  for (let y = 0; y < h; y++)
-    for (let x = 0; x < w; x++) {
-      const i = y * w + x;
-      if (!d[i]) continue;
-      d[i] = Math.min(d[i], at(x - 1, y) + 3, at(x, y - 1) + 3, at(x - 1, y - 1) + 4, at(x + 1, y - 1) + 4);
-    }
-  for (let y = h - 1; y >= 0; y--)
-    for (let x = w - 1; x >= 0; x--) {
-      const i = y * w + x;
-      if (!d[i]) continue;
-      d[i] = Math.min(d[i], at(x + 1, y) + 3, at(x, y + 1) + 3, at(x + 1, y + 1) + 4, at(x - 1, y + 1) + 4);
-    }
-  for (let i = 0; i < w * h; i++) d[i] /= 3;
-  return d;
-}
-
-/* ── even spacing along lines ───────────────────────────── */
-
-/** Zhang–Suen thinning: a pixel band becomes a one-pixel centre line. */
-function thin(src: Uint8Array, w: number, h: number): Uint8Array {
-  const m = src.slice();
-  let x0 = w, x1 = 0, y0 = h, y1 = 0;
-  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (m[y * w + x]) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-  x0 = Math.max(1, x0); y0 = Math.max(1, y0); x1 = Math.min(w - 2, x1); y1 = Math.min(h - 2, y1);
-  const del: number[] = [];
-  for (let changed = true, guard = 0; changed && guard < 200; guard++) {
-    changed = false;
-    for (let pass = 0; pass < 2; pass++) {
-      del.length = 0;
-      for (let y = y0; y <= y1; y++)
-        for (let x = x0; x <= x1; x++) {
-          const i = y * w + x;
-          if (!m[i]) continue;
-          const p2 = m[i - w], p3 = m[i - w + 1], p4 = m[i + 1], p5 = m[i + w + 1], p6 = m[i + w], p7 = m[i + w - 1], p8 = m[i - 1], p9 = m[i - w - 1];
-          const b = p2 + p3 + p4 + p5 + p6 + p7 + p8 + p9;
-          if (b < 2 || b > 6) continue;
-          const seq = [p2, p3, p4, p5, p6, p7, p8, p9, p2];
-          let a = 0;
-          for (let k = 0; k < 8; k++) if (!seq[k] && seq[k + 1]) a++;
-          if (a !== 1) continue;
-          if (pass === 0 ? p2 * p4 * p6 || p4 * p6 * p8 : p2 * p4 * p8 || p2 * p6 * p8) continue;
-          del.push(i);
-        }
-      for (const i of del) m[i] = 0;
-      if (del.length) changed = true;
-    }
-  }
-  return m;
-}
-
-type Chain = { p: number[]; closed: boolean; len: number };
-const N8 = [[1, 0], [0, 1], [-1, 0], [0, -1], [1, 1], [-1, 1], [-1, -1], [1, -1]];
-
-/** Walks a one-pixel line picture into chains of points (open or closed). */
-function traceChains(sk: Uint8Array, w: number, h: number): Chain[] {
-  const seen = new Uint8Array(w * h);
-  const on = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && sk[y * w + x] === 1;
-  const free = (x: number, y: number) => on(x, y) && !seen[y * w + x];
-  const deg = (x: number, y: number) => N8.reduce((a, [dx, dy]) => a + (free(x + dx, y + dy) ? 1 : 0), 0);
-  const pix: number[] = [];
-  for (let i = 0; i < w * h; i++) if (sk[i]) pix.push(i);
-  // line ends first, so open strokes are walked from one end to the other
-  pix.sort((i, j) => deg(i % w, (i / w) | 0) - deg(j % w, (j / w) | 0));
-  const chains: Chain[] = [];
-  for (const start of pix) {
-    if (seen[start]) continue;
-    let x = start % w, y = (start / w) | 0;
-    const p: number[] = [];
-    for (;;) {
-      seen[y * w + x] = 1;
-      p.push(x, y);
-      let nx = -1, ny = -1;
-      for (const [dx, dy] of N8) if (free(x + dx, y + dy)) { nx = x + dx; ny = y + dy; break; }
-      if (nx < 0) break;
-      x = nx; y = ny;
-    }
-    if (p.length < 2) { chains.push({ p, closed: false, len: 0 }); continue; }
-    // smooth the pixel staircase a little
-    for (let it = 0; it < 2; it++)
-      for (let k = 2; k < p.length - 2; k += 2) {
-        p[k] = (p[k - 2] + 2 * p[k] + p[k + 2]) / 4;
-        p[k + 1] = (p[k - 1] + 2 * p[k + 1] + p[k + 3]) / 4;
-      }
-    const n = p.length / 2;
-    const closed = n > 8 && Math.hypot(p[0] - p[2 * n - 2], p[1] - p[2 * n - 1]) < 2.1;
-    let len = 0;
-    for (let k = 1; k < n; k++) len += Math.hypot(p[2 * k] - p[2 * k - 2], p[2 * k + 1] - p[2 * k - 1]);
-    if (closed) len += Math.hypot(p[0] - p[2 * n - 2], p[1] - p[2 * n - 1]);
-    chains.push({ p, closed, len });
-  }
-  return chains;
-}
-
-/** Puts n points along all chains at one equal spacing (arc length). */
-function alongChains(chains: Chain[], n: number): { pts: number[]; spacing: number } {
-  chains = chains.filter((c) => c.p.length >= 2);
-  const total = chains.reduce((a, c) => a + Math.max(c.len, 1), 0);
-  if (!chains.length || n <= 0) return { pts: [], spacing: 1 };
-  const s = total / n;
-  // counts per chain: largest remainder, every visible piece gets at least one
-  const raw = chains.map((c) => Math.max(c.len, 1) / s);
-  const cnt = raw.map((r) => Math.floor(r));
-  let left = n - cnt.reduce((a, b) => a + b, 0);
-  raw.map((r, i) => [r - Math.floor(r), i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if (left > 0) { cnt[i]++; left--; } });
-  for (let i = 0; i < cnt.length; i++)
-    if (cnt[i] === 0 && raw[i] > 0.35) {
-      const big = cnt.indexOf(Math.max(...cnt));
-      if (cnt[big] > 1) { cnt[big]--; cnt[i] = 1; }
-    }
-  const out: number[] = [];
-  chains.forEach((c, ci) => {
-    const k = cnt[ci];
-    if (!k) return;
-    const m = c.p.length / 2;
-    const seg: number[] = [0];
-    for (let j = 1; j < m; j++) seg.push(seg[j - 1] + Math.hypot(c.p[2 * j] - c.p[2 * j - 2], c.p[2 * j + 1] - c.p[2 * j - 1]));
-    let j = 0;
-    for (let q = 0; q < k; q++) {
-      const t = c.closed ? (q / k) * c.len : ((q + 0.5) / k) * seg[m - 1];
-      if (t >= seg[m - 1]) {
-        // the closing segment of a loop
-        const u = c.len > seg[m - 1] ? (t - seg[m - 1]) / (c.len - seg[m - 1]) : 0;
-        out.push(c.p[2 * m - 2] + (c.p[0] - c.p[2 * m - 2]) * u, c.p[2 * m - 1] + (c.p[1] - c.p[2 * m - 1]) * u);
-        continue;
-      }
-      while (j < m - 2 && seg[j + 1] < t) j++;
-      const u = (t - seg[j]) / Math.max(1e-6, seg[j + 1] - seg[j]);
-      out.push(c.p[2 * j] + (c.p[2 * j + 2] - c.p[2 * j]) * u, c.p[2 * j + 1] + (c.p[2 * j + 3] - c.p[2 * j + 1]) * u);
-    }
-  });
-  return { pts: out, spacing: s };
-}
-
-/** Drops short side twigs that thinning leaves at the corners of bold letters. */
-function pruneSpurs(chains: Chain[], maxLen: number): Chain[] {
-  if (chains.length < 2) return chains;
-  const ends = (c: Chain) => [[c.p[0], c.p[1]], [c.p[c.p.length - 2], c.p[c.p.length - 1]]];
-  return chains.filter((c, i) => {
-    if (c.closed || c.len >= maxLen) return true;
-    // a twig touches another chain at one end only
-    const touch = ends(c).map(([x, y]) =>
-      chains.some((o, j) => j !== i && o.p.some((_, k) => k % 2 === 0 && Math.abs(o.p[k] - x) <= 2 && Math.abs(o.p[k + 1] - y) <= 2)),
-    );
-    return touch[0] === touch[1]; // twig: touches at one end only. Bridges and lone dots stay.
-  });
 }
 
 export type Stroke = 'outline' | 'centre';
@@ -281,13 +128,8 @@ function sampleRaster(r: Raster, n: number, style: LineStyle, widthM: number, li
     spacing = g;
   } else {
     let band: Uint8Array;
-    let strokeW = 4;
     if (line === 'centre' && style === 'single') {
       band = mask;
-      const d = distanceField(r);
-      let maxD = 0;
-      for (let i = 0; i < d.length; i++) if (d[i] > maxD) maxD = d[i];
-      strokeW = maxD * 2;
     } else {
       const d = distanceField(r);
       let maxD = 0;
@@ -306,11 +148,9 @@ function sampleRaster(r: Raster, n: number, style: LineStyle, widthM: number, li
       edge(0.5);
       if (style === 'double' && maxD >= 4) edge(inset);
     }
-    let chains = traceChains(thin(band, w, h), w, h);
-    if (line === 'centre' && style === 'single') chains = pruneSpurs(chains, strokeW * 0.9);
-    const res = alongChains(chains, n);
-    cand = res.pts;
-    spacing = res.spacing;
+    const res = evenLights({ w, h, mask: band }, [], n);
+    cand = res.lights.flatMap((l) => [l.x, l.y]);
+    spacing = res.gap;
   }
   // single drones placed by hand (dots of a drawing) share the picture's scale
   const firstDot = cand.length / 2;
@@ -598,31 +438,21 @@ function shapeRaw(id: string, n: number): Formation {
 
 /** Drone positions along hand-drawn strokes (pad pixels in, metres out). */
 export function drawingFormation(strokes: [number, number][][], n: number): Formation | null {
-  const segs: { a: [number, number]; b: [number, number]; l: number }[] = [];
   let total = 0, minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
   for (const s of strokes) {
     for (const p of s) {
       minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]);
       minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]);
     }
-    for (let i = 1; i < s.length; i++) {
-      const l = Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
-      if (l > 0) { segs.push({ a: s[i - 1], b: s[i], l }); total += l; }
-    }
+    for (let i = 1; i < s.length; i++) total += Math.hypot(s[i][0] - s[i - 1][0], s[i][1] - s[i - 1][1]);
   }
   if (total < 20) return null;
   const size = Math.max(maxX - minX, maxY - minY, 1);
   // size so drones along the strokes sit about 2.3 m apart (40–260 m across)
   const s = Math.min(260 / size, Math.max(40 / size, (n * 2.3) / total));
   const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-  const pts: FPoint[] = [];
-  let acc = 0, j = 0;
-  for (let k = 0; k < n; k++) {
-    const target = ((k + 0.5) / n) * total;
-    while (j < segs.length - 1 && acc + segs[j].l < target) { acc += segs[j].l; j++; }
-    const g = segs[j], u = Math.min(1, (target - acc) / g.l);
-    pts.push({ x: (g.a[0] + (g.b[0] - g.a[0]) * u - cx) * s, y: -(g.a[1] + (g.b[1] - g.a[1]) * u - cy) * s, z: 0 });
-  }
+  const { lights } = evenLights(null, strokes.filter((p) => p.length > 1).map((p) => ({ p, group: 0 })), n);
+  const pts: FPoint[] = lights.map((l) => ({ x: (l.x - cx) * s, y: -(l.y - cy) * s, z: 0 }));
   return { id: 'draw', label: 'Your drawing', pts };
 }
 
