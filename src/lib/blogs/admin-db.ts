@@ -1,6 +1,7 @@
 import { FieldValue } from 'firebase-admin/firestore';
 import { FIREBASE_BLOGS_COLLECTION } from '../firebase/config';
 import { getAdminFirestore, isAdminSdkConfigured } from '../firebase/admin-server';
+import { clearContentCache, getContentDocs } from '../firebase/content-cache';
 import { buildBlogMediaKey, isZataConfigured, uploadBufferToZata, type BlogMediaField } from '../zata/client';
 import { mapFirestoreDoc, blogToFirestore } from './firestore-mapper';
 import { SEED_BLOGS } from './seed';
@@ -69,6 +70,7 @@ export async function createBlogDb(input: BlogPostInput): Promise<string> {
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
     });
+  clearContentCache(FIREBASE_BLOGS_COLLECTION);
   return ref.id;
 }
 
@@ -89,10 +91,12 @@ export async function updateBlogDb(id: string, input: Partial<BlogPostInput>): P
   }
 
   await getAdminFirestore().collection(FIREBASE_BLOGS_COLLECTION).doc(id).update(data);
+  clearContentCache(FIREBASE_BLOGS_COLLECTION);
 }
 
 export async function deleteBlogDb(id: string): Promise<void> {
   await getAdminFirestore().collection(FIREBASE_BLOGS_COLLECTION).doc(id).delete();
+  clearContentCache(FIREBASE_BLOGS_COLLECTION);
 }
 
 export async function duplicateBlogDb(blog: BlogPost): Promise<string> {
@@ -134,13 +138,8 @@ export async function getPublishedBlogsDb(limitCount?: number): Promise<BlogPost
   }
 
   try {
-    const snap = await getAdminFirestore()
-      .collection(FIREBASE_BLOGS_COLLECTION)
-      .orderBy('createdAt', 'desc')
-      .get();
-
-    const published = snap.docs
-      .map((d) => mapFirestoreDoc(d.id, d.data() as Record<string, unknown>))
+    const published = (await getContentDocs(FIREBASE_BLOGS_COLLECTION))
+      .map((d) => mapFirestoreDoc(d.id, d.data))
       .filter(isPublished);
 
     if (published.length > 0) {
@@ -154,25 +153,5 @@ export async function getPublishedBlogsDb(limitCount?: number): Promise<BlogPost
 }
 
 export async function getBlogBySlugDb(slug: string): Promise<BlogPost | null> {
-  if (!isAdminSdkConfigured()) {
-    return SEED_BLOGS.find((b) => b.slug === slug && (b.published || b.status === 'published')) ?? null;
-  }
-
-  try {
-    const snap = await getAdminFirestore()
-      .collection(FIREBASE_BLOGS_COLLECTION)
-      .where('slug', '==', slug)
-      .limit(1)
-      .get();
-
-    if (!snap.empty) {
-      const d = snap.docs[0]!;
-      const blog = mapFirestoreDoc(d.id, d.data() as Record<string, unknown>);
-      if (isPublished(blog)) return blog;
-    }
-  } catch {
-    /* fall through */
-  }
-
-  return null;
+  return (await getPublishedBlogsDb()).find((b) => b.slug === slug) ?? null;
 }

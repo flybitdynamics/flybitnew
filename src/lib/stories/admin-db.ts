@@ -1,6 +1,7 @@
 import { FieldValue } from 'firebase-admin/firestore';
 import { FIREBASE_COLLECTION } from '../firebase/config';
 import { getAdminFirestore, isAdminSdkConfigured } from '../firebase/admin-server';
+import { clearContentCache, getContentDocs } from '../firebase/content-cache';
 import { buildStoryMediaKey, isZataConfigured, uploadBufferToZata, type StoryMediaFolder } from '../zata/client';
 import { mapFirestoreDoc, storyToFirestore } from './firestore-mapper';
 import { SEED_STORIES } from './seed';
@@ -47,13 +48,8 @@ export async function getPublishedStoriesDb(limitCount?: number): Promise<Conten
   }
 
   try {
-    const snap = await getAdminFirestore()
-      .collection(FIREBASE_COLLECTION)
-      .orderBy('createdAt', 'desc')
-      .get();
-
-    const published = snap.docs
-      .map((d) => mapFirestoreDoc(d.id, d.data() as Record<string, unknown>))
+    const published = (await getContentDocs(FIREBASE_COLLECTION))
+      .map((d) => mapFirestoreDoc(d.id, d.data))
       .filter((s) => s.status === 'published');
 
     if (published.length > 0) {
@@ -70,27 +66,7 @@ export async function getPublishedStoriesDb(limitCount?: number): Promise<Conten
 }
 
 export async function getStoryBySlugDb(slug: string): Promise<ContentStory | null> {
-  if (!isAdminSdkConfigured()) {
-    return SEED_STORIES.find((s) => s.slug === slug && s.status === 'published') ?? null;
-  }
-
-  try {
-    const snap = await getAdminFirestore()
-      .collection(FIREBASE_COLLECTION)
-      .where('slug', '==', slug)
-      .limit(1)
-      .get();
-
-    if (!snap.empty) {
-      const d = snap.docs[0]!;
-      const story = mapFirestoreDoc(d.id, d.data() as Record<string, unknown>);
-      if (story.status === 'published') return story;
-    }
-  } catch {
-    /* fall through */
-  }
-
-  return SEED_STORIES.find((s) => s.slug === slug && s.status === 'published') ?? null;
+  return (await getPublishedStoriesDb()).find((s) => s.slug === slug) ?? null;
 }
 
 export async function getStoryByIdAdminDb(id: string): Promise<ContentStory | null> {
@@ -120,6 +96,7 @@ export async function createStoryDb(input: ContentStoryInput): Promise<string> {
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
     });
+  clearContentCache(FIREBASE_COLLECTION);
   return ref.id;
 }
 
@@ -134,10 +111,12 @@ export async function updateStoryDb(id: string, input: Partial<ContentStoryInput
   }
 
   await getAdminFirestore().collection(FIREBASE_COLLECTION).doc(id).update(data);
+  clearContentCache(FIREBASE_COLLECTION);
 }
 
 export async function deleteStoryDb(id: string): Promise<void> {
   await getAdminFirestore().collection(FIREBASE_COLLECTION).doc(id).delete();
+  clearContentCache(FIREBASE_COLLECTION);
 }
 
 export async function duplicateStoryDb(story: ContentStory): Promise<string> {

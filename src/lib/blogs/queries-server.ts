@@ -42,8 +42,7 @@ export async function getBlogBySlugServer(slug: string): Promise<BlogPost | null
   const idMatch = slug.match(/-([a-zA-Z0-9]{20})$/);
   if (idMatch) {
     const id = idMatch[1];
-    const { getBlogByIdAdminDb } = await import('./admin-db');
-    const dbBlog = await getBlogByIdAdminDb(id);
+    const dbBlog = (await getPublishedBlogsDb()).find((b) => b.id === id);
     if (dbBlog) {
       dbBlog.slug = slug;
       return dbBlog;
