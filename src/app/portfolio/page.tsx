@@ -26,7 +26,7 @@ export default function PortfolioPage() {
     <div className="relative min-h-screen bg-black text-text selection:bg-gold selection:text-black">
       <Navbar onOpenModal={openModal} />
 
-      <main className="pt-24">
+      <main className="pt-28">
         {/* Header Hero Banner */}
         <section className="px-6 md:px-20 py-12 max-w-[1440px] mx-auto text-center border-b border-border/10">
           <div className="eyebrow text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-3">

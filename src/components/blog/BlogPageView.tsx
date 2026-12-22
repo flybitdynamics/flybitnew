@@ -117,7 +117,7 @@ export default function BlogPageView({ blog, relatedBlogs }: BlogPageViewProps) 
 
       <Navbar onOpenModal={openModal} />
 
-      <div className="pt-24 px-6 md:px-20 pb-12 max-w-[1400px] mx-auto">
+      <div className="pt-32 px-6 md:px-20 pb-12 max-w-[1400px] mx-auto">
         {/* Breadcrumb path */}
         <nav className="text-[0.68rem] text-text-dim mb-8 font-sans tracking-wide">
           <Link href="/" className="hover:text-gold transition-colors">

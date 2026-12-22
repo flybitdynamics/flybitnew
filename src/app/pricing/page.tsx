@@ -81,7 +81,7 @@ export default function PricingPage() {
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
-      <section className="relative pt-28 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
         {/* Grid and Radial Glow Background */}
         <div
           className="absolute inset-0 pointer-events-none"

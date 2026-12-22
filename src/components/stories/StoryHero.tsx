@@ -10,7 +10,7 @@ export default function StoryHero({
   subtitle = 'Reels, case studies, and long-form stories from the sky — our work, our process, and the industry we love.',
 }: StoryHeroProps) {
   return (
-    <section className="relative pt-28 pb-12 px-6 md:px-20 bg-black overflow-hidden">
+    <section className="relative pt-32 pb-12 px-6 md:px-20 bg-black overflow-hidden">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{

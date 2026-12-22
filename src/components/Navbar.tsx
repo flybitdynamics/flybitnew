@@ -1,8 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import HeaderLogo from '@/components/HeaderLogo';
 
 /** Public company profile (PDF in /public). The file name carries the search words. */
 export const COMPANY_PROFILE_PDF_PATH = '/flybit-dynamics-drone-show-company-profile.pdf';
@@ -80,25 +80,14 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
     <>
       <nav
         id="nav"
-        className={`fixed top-0 left-0 right-0 z-[200] flex justify-between items-center px-6 md:px-20 py-4 transition-all duration-400 ${
-          scrolled ? 'nav-scrolled-blur shadow-2xl' : 'bg-transparent max-md:nav-scrolled-blur shadow-2xl'
+        className={`fixed top-0 left-0 right-0 z-[200] flex justify-between items-center px-6 md:px-20 lg:pr-10 xl:pr-20 py-2 transition-all duration-400 ${
+          scrolled ? 'nav-scrolled-blur shadow-2xl' : 'bg-transparent max-lg:nav-scrolled-blur shadow-2xl'
         }`}
       >
-        <Link href="/" className="logo-img-link flex items-center no-underline">
-          <Image
-            src="/logo.png"
-            alt="FLYBIT Dynamics"
-            width={666}
-            height={276}
-            sizes="200px"
-            priority
-            className="nav-logo-img"
-            style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
-          />
-        </Link>
+        <HeaderLogo />
         
         {/* Desktop Links */}
-        <ul className="nav-links hidden md:flex gap-6 md:gap-4 xl:gap-8 2xl:gap-10 list-none items-center">
+        <ul className="nav-links hidden lg:flex gap-4 xl:gap-8 2xl:gap-10 list-none items-center">
           <li>
             <Link href="/about" className={getLinkClass('/about')}>
               About
@@ -167,7 +156,7 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
         {/* Mobile Hamburger Button */}
         <button
           onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 bg-transparent border-none cursor-pointer focus:outline-none z-[300]"
+          className="lg:hidden flex flex-col justify-center items-center w-8 h-8 gap-1.5 bg-transparent border-none cursor-pointer focus:outline-none z-[300]"
           aria-label="Toggle Menu"
         >
           <span
@@ -192,13 +181,13 @@ export default function Navbar({ onOpenModal }: NavbarProps) {
       {menuOpen && (
         <div
           onClick={() => setMenuOpen(false)}
-          className="fixed inset-0 z-[240] bg-black/60 backdrop-blur-sm md:hidden transition-opacity duration-300"
+          className="fixed inset-0 z-[240] bg-black/60 backdrop-blur-sm lg:hidden transition-opacity duration-300"
         />
       )}
 
       {/* Mobile Drawer */}
       <div
-        className={`fixed top-0 right-0 bottom-0 w-[280px] z-[250] bg-[#0c0c0d] border-l border-gold/10 p-8 pt-28 flex flex-col md:hidden transition-transform duration-300 ease-in-out shadow-2xl ${
+        className={`fixed top-0 right-0 bottom-0 w-[280px] z-[250] bg-[#0c0c0d] border-l border-gold/10 p-8 pt-28 flex flex-col lg:hidden transition-transform duration-300 ease-in-out shadow-2xl ${
           menuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >

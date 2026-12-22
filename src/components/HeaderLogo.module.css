@@ -1,0 +1,85 @@
+/* "Powered by RĀGHAVA" under the header logo. Design from the Flybit brand guidelines 2.0:
+   Fira Sans (SIL Open Font License), POWERED BY in white 62 %, RĀGHAVA bold in Star Gold, no glow on the letters.
+   The fonts hold only the letters of this line. Capitals are typed here through text-transform. */
+@font-face {
+  font-family: 'Flybit Powered';
+  font-weight: 500;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAP8AA4AAAAAB6QAAAOnAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgUgcNgZgAGQRCAqEKIM+ATYCJAMoCxYABCAFg1AHIBsvBkgeg23bKSpe5+NRz0zcZB0mIqjWyJ65uydWz0KicMgaOKRUIhQJyzYsNKCKQp2Kyx7UaRNoc0bJTSOx8iZHsXgd9Dq/BKX9D+A98GzN7E1RA3liYStkndsSkKxr48lXqCpH7FBI9hzf2hfmDXL3YPRFDHMfKtAFSCG1C4EOU0SICyqDA4acjcMaYMgVVlkPQ25FE00wBBFKl0DcrMSagIpAqLVrE9qERJu0gog9VSjD17/wJ+Wrv4HyIP/tHT9SvnsaAGDcJkhUWuuc1V8mS+SgiYA78ijqM8rwGfgMcgbYFKiTHd805O30AFjPHyEOAQ0hyE4ygQRSjQCA+QOFDM5ACm+15/9PwBNBA+ym2Z9twCQCEhWGEASGEO0AfXohYJKMkoWNm7eUWqaC+bfluzNO69ThmKPhRP85RKEXdIAhoAd3gW8AoIYLs6WLhbuHxmqQbr066dTuNNrn5QdT3yMIib4oP1DhAvqdd7hpH5Hbn1QRgc4/iNuBb4ZPSArVOxDolO7W1VgtRzI8/+MNHv50s7PoNx11IIMtoLUTakXiCsEvVnB4ER9aQSYEkFBCoQfD9zTGg0cIPrrX/ybi0psa1vjmXW/rGHFUqDX4rj59bmV/mkJl2Wr3B0O+kK9hiP23jLDh2ZllF8683Lj8RNv+zNh7qae8YVEMrbNl8uDx8e7Rrrc/fXCpv3xVG3S+nWPXbMNatdvmOAPBMqZlt2i3z+1prrBPnEPYuWObMHeOe6gFtj1b3tgUX4FNsH6e2XZZGVLzNBOWqJNqOUOO/rVHvdrnklLuVQ9tL1j7Lm4TS1hCjgzVqIGx1zb5+MGarPqsPROPz3BrW7QLm7RhLYif3T9Int3cf7h8mcS7NQAE6tl/vebPyXCv4G8bgfAK8L4oxQbADwuf0ZX0ecw8B7RKEHxByyKAJbvhYPM6cr0J/pAXYM25Gvoot8lPM1izHA2WgN4pKklOh0mEDiFY1+YSQdQ04AEo88KkjbzU4wWvMudie43xGsOSvBbjMahfj7lgUahVnUJCdLxKFVIoUYlhKco1azEO5kPNuBSoEqVQhaVqlgIpHABUDjNqNl6tBg2TgCoxStO0llqGypCirdUOFK3UoFIVNNnKVb1dEakiKkbAdB7EwYgGi9YapZHNUl3SLhbBlHHtptYw8Mk5KMjwTWNSqoXgSmHiWzOxRoZqL2N4QgueYsXiyi/J0qJQmVIkHmlQxCOYauQPmakYEIDSESoCAAAA) format('woff2');
+}
+@font-face {
+  font-family: 'Flybit Powered';
+  font-weight: 700;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAANcAA4AAAAABmwAAAMIAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgTIcNgZgAEwRCAqCNIF/ATYCJAMYCw4ABCAFg1AHIBsyBQiuCrIhUz6sZQR46Vh1gnadb+RfPBUP0P7+/9fM2ZdIj2g0mp2E9BKIL4fIKM3FWts3CwV9i6qO3B+eNNHIZs10OklD90y7QL3KcsoZtITiwJJYric9P1Oq4Nv9Xf6eAdfUv09+wEjDN63cRhUWTcE/oZmlJdi0QCc2oQHPOplt61OimzlzcvJQ/56AUkAUBHmCgGJtGOAHDPLFYGj+eqQHQ4vX1bswtGIuOgFD8JCSgLB8ITIBZAQEmSKFgkJBRKGoCzz6CSHISL8nwNb0SxrSP4heNqhH2dTMyZbIjSEmN7cjo7gUl+MWwOksGuJjecQDcQowfH5AmEUSeoFYQsYRQJQhAED/CTYL7OkrkTv9f6IZikB9b6yJd9AIDhE51MIJqIXXBShWKIr6colIpIS+nNhPp+fpUTolACAIKakA+aAUBRgHrAMg+1MivrUQN1paTiExEsWx4mJJfhEt83N5+uIDX9v2TcnB7qE4UYZ9+br4wLdh+3fflZThqFgqgYal4Wj45rm88Y1tX08oNdNv/Sps/7S4eG4GtVCSn32Gox82OXrx4/Y7fNjWks0hbf2/mZNIwvtn5PT5pXWv8siOn8tUDIqS45bZ9/w+XCOTDic2C25bf+7CnSP656VHD5oV9inaPuHzyJHmcqtxyoCxay0efLLeyrmd2l3p2Z3z9t3++N3tK6uyjR0ABGTt/6jjT8+u0P1WmMP9wdc0Ggf4XrVPvyTjivgsKBBB4MNK8bREtAEGBPlCx8YYqN24W2NW7RvbY6DhVUErq2/MgXOFFsEJGQU4C1OCaltKVOiqktPGnZKp50fJUydE5DP1tpXrEDqxaWveQI2L6mqYfBm6j6lq0pQFiIzWMSYJETEJPplX4GGKSajv85u0qK2nZ4KjOWPCXW2bZGBaC+uxsa6nroGJuBqrUQJmAo5KI/Z174DFpJ4aGQEJESktqxgbC214kfFLnrHA3BcT6hCDjP4b63qrLeggTNEQbhuoQrRNQVkscFZ7BK2KaGpfFOTggwPSHe0AAAA=) format('woff2');
+  unicode-range: U+41-5A;
+}
+@font-face {
+  font-family: 'Flybit Powered';
+  font-weight: 700;
+  font-display: block;
+  src: url(data:font/woff2;base64,d09GMgABAAAAAAJ8AA4AAAAABTgAAAIrAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhQbdBw2BmAANBEICmhxATYCJAMQCwoABCAFg1AHIBtEBCAuC2xj0tgP43kp6rS4zXPj1MhPGQ/970e7M+8vrJiEgqo32NCIxD10GgkaJZJNsjf+T/vz3cR+6SsOcBL6pwalzJIW45IS5LlVcZWhpdvfcSO4QMXK//naiXPx1jrASMOZZmjSwPp8Qxlg1PNrgaS9woO9zYtj5eGDyLH+fIFWQEghBJot0OHbsm26BXz58cEAfP2RqAO+c/FkAeaDmkDcvnqwIIRAqDRpFBqFRKPUCdAPQ1IIKZ+VLlKCGIjBmEsAqHJdvtFAPs0TwO7lZJxTiHUgWxrLea6ioE5tPjIawDeE8uL/P/rAaEJA9uRrTPIiUdDLK9DLZxKoVIJQSx9bpwAhajpABRpR0IEhoB2tgKyJxlK1HWs+0ny+5ey16KknsWh7OaNp/Or2XbU827EQ+ty28N5CMA2hKPGOSaCePFNmIVSL/7nOJ9f8oZQf8NYOAb63evH/3VfmSxCiEOacA17/HIQgzsU5s7mvfgpxfIJApUXqUAQASIFG13hF1YTnmGzo9mRTo5dsscCPrYz6sw2GI4F5yOhYuyWxzIhKBnASP4gEBME6zRF4NsfdAYCyRijIyStIG+dXpBC2FCLCjO1BZTBIgEl2ZtFGKtsECHlTvigWGUQSYDm8rG9k9GVMqA6Q+71HAzaDoCSjIKeoaWhrZKApuvjp3EUWENreEx0cv2fQ96WMFKeBdDRkf9AR70DlODnKOFIZMmwHsqyFiSkvUGeRCgAA) format('woff2');
+  unicode-range: U+100;
+}
+
+.lockup {
+  --logo-h: 52px;
+  --logo-w: calc(var(--logo-h) * 666 / 276);
+  display: block;
+  flex: none;
+  width: var(--logo-w);
+  text-decoration: none;
+}
+.logo { display: block; width: var(--logo-w); height: var(--logo-h); }
+
+/* The path of a small light that flies under the logo and draws the gold line. */
+.trail { position: relative; display: block; height: 1px; margin-top: 6px; }
+.line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(245, 163, 9, 0.15), rgba(245, 163, 9, 0.9));
+  transform-origin: left;
+  animation: draw 1.3s 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.light {
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  width: 9px;
+  height: 9px;
+  animation: fly 1.3s 0.35s cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.light svg { display: block; width: 100%; height: 100%; animation: twinkle 3.6s 2s ease-in-out infinite; }
+
+.powered {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 5px;
+  font-family: 'Flybit Powered', 'Fira Sans', sans-serif;
+  font-size: 9.5px;
+  line-height: 1;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.by { font-weight: 500; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.62); animation: appear 0.7s 0.7s ease-out both; }
+/* The last letter's own spacing is taken back, so the name ends exactly under the logo's edge. */
+.name { font-weight: 700; letter-spacing: 0.18em; margin-right: -0.18em; color: #f5a309; animation: appear 0.7s 1.2s ease-out both; }
+
+/* Pointing at the logo flies the light again. */
+@media (hover: hover) {
+  .lockup:hover .line { animation-name: redraw; animation-delay: 0s; }
+  .lockup:hover .light { animation-name: refly; animation-delay: 0s; }
+}
+
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes redraw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fly { from { left: -4px; opacity: 0; } 15% { opacity: 1; } to { left: calc(100% - 5px); opacity: 1; } }
+@keyframes refly { from { left: -4px; } to { left: calc(100% - 5px); } }
+@keyframes appear { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+@keyframes twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(0.72); opacity: 0.7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .line, .light, .light svg, .by, .name { animation: none !important; }
+  .light { left: calc(100% - 5px); }
+}

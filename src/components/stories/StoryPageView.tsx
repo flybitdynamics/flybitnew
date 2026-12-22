@@ -32,7 +32,7 @@ export default function StoryPageView({ story, relatedStories }: StoryPageViewPr
     <div className="min-h-screen bg-black text-text">
       <Navbar onOpenModal={openModal} />
 
-      <div className="pt-28 px-6 md:px-20 pb-16 max-w-[1400px] mx-auto">
+      <div className="pt-32 px-6 md:px-20 pb-16 max-w-[1400px] mx-auto">
         <nav className="text-[0.68rem] text-text-dim mb-8 font-sans tracking-wide">
           <Link href="/" className="hover:text-gold">
             Home
