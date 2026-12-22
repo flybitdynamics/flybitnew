@@ -5,6 +5,7 @@
    fill, the way drones are laid out in a real show. */
 import { drawLogo } from '../technology/drone3d/logo';
 import { distanceField, evenLights } from './even';
+import { hindi, hindiScript } from './hindiFonts';
 
 export type FPoint = { x: number; y: number; z: number; tag?: number; rgb?: [number, number, number]; dim?: number }; // tag 1 = accent (gold); rgb = own colour (0–1); dim = brightness 0–1
 export type LineStyle = 'single' | 'double' | 'fill';
@@ -210,6 +211,28 @@ export const FONTS: { id: FontId; label: string; css: (px: number) => string }[]
   { id: 'script', label: 'Script', css: (px) => `italic 700 ${px}px "Segoe Script", "Brush Script MT", "Lucida Handwriting", "Dancing Script", cursive, ${SCRIPTS}` },
 ];
 
+const isHindi = (s: string) => /\p{Script=Devanagari}/u.test(s);
+
+/** The lettering for a text. Hindi flown as a single line needs open loops. */
+function fontCss(text: string, style: LineStyle, font: FontId): (px: number) => string {
+  const css = (FONTS.find((f) => f.id === font) ?? FONTS[0]).css;
+  if (style !== 'single' || !isHindi(text)) return css;
+  const own = (font === 'script' ? hindiScript : hindi).style.fontFamily;
+  const latin = /\p{Script=Latin}/u.test(text);
+  return (px) => {
+    const [, families] = css(px).split('px ');
+    return `300 ${px}px ${latin ? families.replace(SCRIPTS, `${own}, ${SCRIPTS}`) : `${own}, ${SCRIPTS}`}`;
+  };
+}
+
+/** Fetches the Hindi lettering when a text needs it; null when it can fly at once. */
+export function loadLettering(text: string, style: LineStyle, font: FontId): Promise<unknown> | null {
+  const css = fontCss(text, style, font)(40);
+  if (style !== 'single' || !isHindi(text) || document.fonts.check(css, text)) return null;
+  // on a very slow line the device's own font has to do
+  return Promise.race([document.fonts.load(css, text).catch(() => []), new Promise((r) => setTimeout(r, 4000))]);
+}
+
 /** A name or message. Single line flies the centre line of each stroke (one
     drone wide, like a pen line); double line flies the letter outlines; fill
     fills the letters. */
@@ -228,17 +251,19 @@ export function textFormation(text: string, n: number, style: LineStyle = 'fill'
   }
   const W = 1000, H = lines.length > 1 ? 460 : 260;
   const longest = Math.max(...lines.map((l) => l.length));
-  const css = (FONTS.find((f) => f.id === font) ?? FONTS[0]).css;
+  const css = fontCss(clean, style, font);
+  // signs above and below Hindi letters need room between two lines
+  const tall = lines.length > 1 && isHindi(clean);
   const raster = rasterize(W, H, (ctx) => {
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    let fs = 180;
+    let fs = tall ? 150 : 180;
     ctx.font = css(fs);
     const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
     fs = Math.min(fs, (fs * (W - 60)) / widest);
     ctx.font = css(fs);
-    const lh = fs * 1.15;
+    const lh = fs * (tall ? 1.4 : 1.15);
     lines.forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * lh));
   });
   const widthM = Math.min(90, 26 + longest * 7);

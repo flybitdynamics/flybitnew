@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { DroneInfo, Effect, Stats, Studio, View } from './engine';
 import { VENUES, type VenueId } from './venues';
-import { FONTS, drawingFormation, imageFormation, logoFormation, shapeFormation, textFormation, type FontId, type Formation, type LineStyle } from './formations';
+import { FONTS, drawingFormation, imageFormation, loadLettering, logoFormation, shapeFormation, textFormation, type FontId, type Formation, type LineStyle } from './formations';
 
 const MAX = 500; // largest fleet the studio shows; keep in step with engine.ts
 const MIN = 50;
@@ -153,6 +153,7 @@ export default function ShowStudio() {
   const [view, setView] = useState<View>('orbit');
   const [info, setInfo] = useState<DroneInfo | null>(null);
   const [depth, setDepth] = useState(false);
+  const flight = useRef(0); // the latest thing asked to fly
   const logoImg = useRef<HTMLImageElement | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -170,7 +171,17 @@ export default function ShowStudio() {
   function fly(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean } = {}) {
     const s = studio.current;
     if (!s) return;
-    const f = build(m, n, opts);
+    const turn = ++flight.current;
+    const wait = m === 'name' ? loadLettering(opts.text ?? text, opts.style ?? textStyle, opts.font ?? font) : null;
+    if (wait) {
+      // the lettering arrives first, unless something else was flown meanwhile
+      wait.then(() => { if (turn === flight.current && studio.current === s) launch(s, build(m, n, opts)); });
+      return;
+    }
+    launch(s, build(m, n, opts));
+  }
+
+  function launch(s: Studio, f: Formation | null) {
     if (!f) return;
     s.setFormation(f);
     setLabel(f.label);

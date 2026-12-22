@@ -1,12 +1,11 @@
 import type { Metadata } from 'next';
-import { Dancing_Script, Kalam, Poppins } from 'next/font/google';
+import { Dancing_Script } from 'next/font/google';
 import NameSkyPage from '@/components/namesky/NameSkyPage';
+import { hindi, hindiScript } from '@/components/showstudio/hindiFonts';
 import { pageMetadata } from '@/lib/seo/site';
 
 // handwriting for the letters in the sky; only this page downloads it
 const script = Dancing_Script({ weight: '500', subsets: ['latin'], variable: '--font-sky-script', preload: false });
-const hindi = Poppins({ weight: '200', subsets: ['devanagari'], variable: '--font-sky-hindi', preload: false });
-const hindiScript = Kalam({ weight: '300', subsets: ['devanagari'], variable: '--font-sky-hindi-script', preload: false });
 
 export const metadata: Metadata = pageMetadata({
   title: 'See Your Name in the Sky | Free Drone Show Preview | FLYBIT',
