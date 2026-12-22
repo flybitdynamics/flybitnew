@@ -39,6 +39,7 @@ export default function About({ onOpenModal }: AboutProps) {
               alt="Globe drone formation at Science City — FLYBIT Dynamics"
               fill
               sizes="(min-width: 1024px) 560px, 92vw"
+              unoptimized
               className="object-cover object-[center_28%]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
