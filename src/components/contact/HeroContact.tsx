@@ -5,7 +5,7 @@ export default function HeroContact() {
   return (
     <section 
       id="hero" 
-      className="relative pt-28 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[420px] flex items-center"
+      className="relative pt-32 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[420px] flex items-center"
     >
       {/* Background glow and coordinate grids */}
       <div 
@@ -33,11 +33,14 @@ export default function HeroContact() {
         <div className="hero-inner fade-up max-w-[680px]">
           <div className="hero-eyebrow text-[0.62rem] tracking-[0.4em] uppercase text-gold mb-6 flex items-center gap-5">
             <span className="w-10 h-[1px] bg-gradient-to-r from-transparent to-gold-dim" />
-            Get In Touch
+            Let&apos;s Light Up Your Sky Together
           </div>
           
           <h1 className="hero-title font-bebas text-[clamp(3.5rem,8vw,6.8rem)] leading-[0.88] tracking-[0.03em] mb-8 uppercase text-text">
-            LET&apos;S LIGHT<br />UP YOUR <span className="text-gold">SKY</span><br />TOGETHER.
+            BOOK A <span className="text-gold">DRONE{' '}<br />LIGHT SHOW</span>{' '}
+            <span className="block mt-4 text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1] tracking-[0.04em]">
+              ANYWHERE IN INDIA
+            </span>
           </h1>
           
           <p className="hero-sub text-[0.95rem] text-white/90 leading-[1.9] max-w-[480px] font-sans">

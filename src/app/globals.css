@@ -1235,4 +1235,85 @@ body, section, p, span, h1, h2, h3, h4, h5, h6, a, li, td, th, div:not(.slider-t
   -ms-user-select: text !important;
 }
 
+/* PHONE TEXT SIZES
+   The phone base size is 13.5px, which made the small labels 6 to 9px. These rules set readable
+   sizes on phones only; tablets and desktops keep the sizes in the class names. */
+@media (max-width: 767px) {
+  [class~="text-[0.46rem]"],
+  [class~="text-[0.48rem]"],
+  [class~="text-[0.5rem]"],
+  [class~="text-[0.52rem]"],
+  [class~="text-[0.54rem]"],
+  [class~="text-[0.55rem]"],
+  [class~="text-[0.56rem]"],
+  [class~="text-[0.58rem]"],
+  .text-\[8px\] {
+    font-size: 10.5px;
+  }
 
+  [class~="text-[0.6rem]"],
+  [class~="text-[0.62rem]"],
+  [class~="text-[0.64rem]"],
+  [class~="text-[0.65rem]"],
+  [class~="text-[0.66rem]"],
+  [class~="text-[0.68rem]"] {
+    font-size: 11.5px;
+  }
+
+  [class~="text-[0.7rem]"],
+  [class~="text-[0.72rem]"],
+  [class~="text-[0.73rem]"],
+  [class~="text-[0.75rem]"],
+  [class~="text-[0.76rem]"],
+  [class~="text-[0.78rem]"],
+  .text-xs {
+    font-size: 12.5px;
+  }
+
+  [class~="text-[0.8rem]"],
+  [class~="text-[0.82rem]"],
+  [class~="text-[0.85rem]"],
+  [class~="text-[0.88rem]"],
+  .text-sm {
+    font-size: 14px;
+  }
+
+  [class~="text-[0.9rem]"],
+  [class~="text-[0.92rem]"],
+  [class~="text-[0.95rem]"],
+  [class~="text-[0.98rem]"] {
+    font-size: 14.5px;
+  }
+
+  /* The same sizes for the older named styles, mostly on the About page. */
+  .eyebrow,
+  .fleet-label,
+  .mission-label,
+  .client-type,
+  .work-label,
+  .office-tag,
+  .modal-eyebrow,
+  .stab,
+  .about-quote cite {
+    font-size: 11.5px;
+  }
+
+  .apill,
+  .mission-btn {
+    font-size: 12.5px;
+  }
+
+  .proc-desc,
+  .why-desc,
+  .fleet-desc,
+  .addon-card li {
+    font-size: 13.5px;
+  }
+
+  /* Wide letter spacing on larger labels would push them onto two lines. */
+  [class~="tracking-[0.4em]"],
+  [class~="tracking-[0.35em]"],
+  [class~="tracking-[0.3em]"] {
+    letter-spacing: 0.2em;
+  }
+}

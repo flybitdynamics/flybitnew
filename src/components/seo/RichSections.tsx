@@ -2,7 +2,7 @@ import Link from 'next/link';
 import type { FaqEntry } from '@/lib/seo/site';
 import type { DroneTier } from '@/lib/seo/occasions';
 import { BOOKING_STEPS, OCCASION_LINKS } from '@/lib/seo/occasions';
-import { nearbyCities, citiesByState } from '@/lib/seo/city-index';
+import { CITY_INDEX, nearbyCities, citiesByState } from '@/lib/seo/city-index';
 
 /** Shared, crawlable content blocks for occasion and city pages, in the site's visual style. */
 
@@ -79,7 +79,22 @@ export function DroneTiers({ tiers, name }: { tiers: DroneTier[]; name: string }
   );
 }
 
-export function BookingSteps() {
+export function BookingSteps({ short = false }: { short?: boolean }) {
+  // City pages show the steps by name only: the same long text on every city page reads as copied.
+  if (short) {
+    return (
+      <section className="py-14 bg-dark-2/10 border-t border-gold/10 font-sans" aria-label="How it works">
+        <ol className="max-w-[1200px] mx-auto px-6 md:px-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {BOOKING_STEPS.map((s, i) => (
+            <li key={s.title} className="flex items-baseline gap-4">
+              <span className="font-bebas text-gold text-3xl">{String(i + 1).padStart(2, '0')}</span>
+              <span className="text-text text-[0.95rem]">{s.title}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    );
+  }
   return (
     <section className="py-20 bg-dark-2/10 border-t border-gold/10 font-sans">
       <div className="max-w-[1200px] mx-auto px-6 md:px-20">
@@ -123,9 +138,9 @@ export function FaqList({ faqs, heading }: { faqs: FaqEntry[]; heading: string }
 }
 
 /** Links to related occasions and cities: helps visitors explore and spreads link value across the site. */
-export function RelatedLinks({ occasions, currentSlug }: { occasions?: string[]; currentSlug?: string }) {
+export function RelatedLinks({ occasions, currentSlug, near }: { occasions?: string[]; currentSlug?: string; near?: string[] }) {
   const occ = (occasions && occasions.length ? occasions : Object.keys(OCCASION_LINKS)).filter((s) => s !== currentSlug);
-  const cities = nearbyCities(currentSlug, 8);
+  const cities = near?.length ? near.flatMap((s) => CITY_INDEX.find((c) => c.slug === s) ?? []) : nearbyCities(currentSlug, 8);
   return (
     <section className="py-16 border-t border-gold/10 font-sans">
       <div className="max-w-[1200px] mx-auto px-6 md:px-20 grid grid-cols-1 md:grid-cols-3 gap-10">

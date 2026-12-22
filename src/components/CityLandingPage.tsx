@@ -135,7 +135,7 @@ export default function CityLandingPage({
             {tagline}
           </div>
           <h1 className="font-bebas text-[clamp(3.5rem,10vw,8rem)] leading-[0.9] tracking-[0.03em] mb-8 uppercase">
-            <span className="text-gold block">Drone Show in</span>
+            <span className="text-gold block">Drone Show in</span>{' '}
             <span className="text-text block">{city}</span>
           </h1>
           <p className="text-[0.95rem] text-white max-w-[550px] mb-14 leading-[1.8] tracking-[0.02em] font-sans">
@@ -237,82 +237,59 @@ export default function CityLandingPage({
         </div>
       </section>
 
-      {/* Packages Quick View */}
-      <section className="py-20">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-20">
-          <div className="text-center mb-16">
-            <div className="text-[0.62rem] tracking-[0.35em] uppercase text-gold mb-4">
-              Our Packages
+      {content?.extras && (
+        <>
+          {/* Planning facts for this city only */}
+          <section className="py-16 border-t border-gold/10 font-sans" aria-labelledby="city-facts">
+            <div className="max-w-[1200px] mx-auto px-6 md:px-20">
+              <h2 id="city-facts" className="font-cormorant text-3xl md:text-4xl font-light text-text mb-10">
+                {content.city} at a glance
+              </h2>
+              <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8">
+                {[
+                  ['Best months', content.extras.season],
+                  ['Airspace to plan around', content.extras.airspace],
+                  ['Names and messages in', content.extras.scripts],
+                  ['Our crew', content.extras.crew],
+                ].map(([term, detail]) => (
+                  <div key={term} className="border-t border-gold/30 pt-4">
+                    <dt className="text-[0.68rem] tracking-[0.2em] uppercase text-gold mb-3">{term}</dt>
+                    <dd className="text-[0.92rem] text-text-muted leading-relaxed">{detail}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
-            <h2 className="font-cormorant text-4xl md:text-5xl font-light text-text">
-              Flexible Swarm Sizes for <em className="text-gold italic">Any Event</em>
-            </h2>
-          </div>
+          </section>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="p-8 border border-gold/10 rounded bg-white/[0.005] hover:border-gold/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] font-sans">
-              <div>
-                <span className="font-bebas text-gold text-3xl tracking-[0.05em] block mb-2">Logo &amp; Brand Displays</span>
-                <span className="text-xs text-text-dim tracking-[0.1em] uppercase block mb-6">Names &amp; Brand Reveals</span>
-                <p className="text-[0.92rem] text-text-muted leading-relaxed mb-6">
-                  Perfect for brand logos, names, and linear geometric designs. High visibility animations for weddings and launches.
+          {/* Show ideas made for this city */}
+          <section className="py-20 border-t border-gold/10 font-sans" aria-labelledby="city-ideas">
+            <div className="max-w-[1200px] mx-auto px-6 md:px-20">
+              <h2 id="city-ideas" className="font-cormorant text-3xl md:text-4xl font-light text-text mb-10">
+                Show ideas for <em className="text-gold italic">{content.city}</em>
+              </h2>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {content.extras.ideas.map((idea) => (
+                  <div key={idea.title} className="p-8 border border-gold/10 hover:border-gold/30 rounded bg-white/[0.005] transition-colors duration-300">
+                    <h3 className="font-bebas text-gold text-3xl tracking-[0.05em] mb-4">{idea.title}</h3>
+                    <p className="text-[0.92rem] text-text-muted leading-relaxed">{idea.body}</p>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-10 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+                <p className="text-[0.95rem] text-text">
+                  From <span className="font-bebas text-gold text-2xl tracking-[0.05em]">₹4 lakh</span>, designed for you.
                 </p>
-              </div>
-              <div className="border-t border-gold/10 pt-6">
-                <span className="text-xs text-text-dim block mb-1">Starting from</span>
-                <span className="text-gold font-bebas text-2xl tracking-[0.05em] block">₹4.0 Lakhs onwards</span>
-              </div>
-            </div>
-
-            <div className="p-8 border border-gold/25 rounded bg-gold/[0.01] hover:border-gold transition-all duration-300 flex flex-col justify-between min-h-[360px] relative font-sans">
-              <span className="absolute top-4 right-4 bg-gold text-black text-[0.58rem] font-bold tracking-[0.15em] uppercase px-2.5 py-1 rounded">Popular</span>
-              <div>
-                <span className="font-bebas text-gold text-3xl tracking-[0.05em] block mb-2">Dynamic 3D Animations</span>
-                <span className="text-xs text-text-dim tracking-[0.1em] uppercase block mb-6">High Fidelity Storytelling</span>
-                <p className="text-[0.92rem] text-text-muted leading-relaxed mb-6">
-                  Stunning 3D dynamic transitions, multi-colored drone choreography, and optimized design fidelity.
-                </p>
-              </div>
-              <div className="border-t border-gold/10 pt-6">
-                <span className="text-xs text-text-dim block mb-1">Starting from</span>
-                <span className="text-gold font-bebas text-2xl tracking-[0.05em] block">₹4.0 Lakhs onwards</span>
+                <button
+                  onClick={() => openModal(`Drone show ideas for ${city}`, `Tell us your date and venue in ${city}, and we will suggest a design.`)}
+                  className="self-start bg-transparent border border-gold/30 hover:border-gold text-gold hover:text-gold-light font-semibold px-8 py-3.5 text-[0.72rem] tracking-[0.15em] uppercase rounded-[2px] transition-colors duration-200"
+                >
+                  Ask for a design idea
+                </button>
               </div>
             </div>
-
-            <div className="p-8 border border-gold/10 rounded bg-white/[0.005] hover:border-gold/30 transition-all duration-300 flex flex-col justify-between min-h-[360px] font-sans">
-              <div>
-                <span className="font-bebas text-gold text-3xl tracking-[0.05em] block mb-2">Grand Cinematic Spectacles</span>
-                <span className="text-xs text-text-dim tracking-[0.1em] uppercase block mb-6">Custom Swarm Formations</span>
-                <p className="text-[0.92rem] text-text-muted leading-relaxed mb-6">
-                  Complex spatial layout animations, dense fleet storytelling, stadium openings, and national festival landmarks.
-                </p>
-              </div>
-              <div className="border-t border-gold/10 pt-6">
-                <span className="text-xs text-text-dim block mb-1">Starting from</span>
-                <span className="text-gold font-bebas text-2xl tracking-[0.05em] block">₹4.0 Lakhs onwards</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* City Regulations Section */}
-      <section className="py-20 bg-dark-2/20 border-t border-gold/10 font-sans">
-        <div className="max-w-[800px] mx-auto px-6 text-center">
-          <h3 className="font-cormorant text-3xl text-text font-light mb-6">
-            DGCA Compliant Operations in <em className="text-gold italic">{city}</em>
-          </h3>
-          <p className="text-[0.92rem] text-text-muted leading-relaxed mb-10">
-            Safety and regulatory clearance is our topmost priority. For every show in {city}, we handle coordinates mapping, ATC permissions, local police approvals, and secure DGCA clearance under Indian drone regulations. All operations are controlled by certified drone flight coordinators.
-          </p>
-          <button
-            onClick={() => openModal(`Consultation for ${city} Drone Flight`, `Request detailed information on airspace restrictions and safe setup spaces in ${city}.`)}
-            className="bg-transparent border border-gold/30 hover:border-gold text-gold hover:text-gold-light font-semibold px-8 py-3.5 text-[0.72rem] tracking-[0.15em] uppercase rounded-[2px] transition-colors duration-200"
-          >
-            Get Regulatory Info
-          </button>
-        </div>
-      </section>
+          </section>
+        </>
+      )}
 
       {content && (
         <>
@@ -336,9 +313,9 @@ export default function CityLandingPage({
               </div>
             </section>
           )}
-          <BookingSteps />
+          <BookingSteps short />
           <FaqList faqs={content.faqs} heading={`Drone shows in ${content.city}: common questions`} />
-          <RelatedLinks currentSlug={content.slug} />
+          <RelatedLinks currentSlug={content.slug} near={content.extras?.near} />
         </>
       )}
 

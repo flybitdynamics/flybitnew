@@ -22,7 +22,7 @@ export default function StoryHero({
           Content
         </div> */}
         <h1 className="font-cormorant text-4xl md:text-6xl font-light text-text leading-tight mb-5">
-          Stories & <em className="text-gold italic">Insights</em>
+          Real Drone Light Shows <em className="text-gold italic">We Have Flown</em>
         </h1>
         <p className="text-[0.9rem] text-text-muted max-w-[560px] mx-auto leading-relaxed font-sans">
           {subtitle}

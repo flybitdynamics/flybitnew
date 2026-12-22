@@ -190,6 +190,11 @@ export default function BlogPageView({ blog, relatedBlogs }: BlogPageViewProps) 
                 width: 100% !important;
                 white-space: normal !important;
               }
+              /* Lists are indented, so full width would push them past the screen edge on phones. */
+              .prose-story ul,
+              .prose-story ol {
+                width: auto !important;
+              }
             ` }} />
             {/* The core compiled HTML content inside our styling prose */}
             <div

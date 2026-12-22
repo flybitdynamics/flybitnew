@@ -1,4 +1,5 @@
 import type { CityContent } from './cities';
+import { CITY_EXTRAS } from './city-extras';
 
 /**
  * City landing pages added in December 2026. Cities were chosen from real demand (Google Ads search
@@ -750,5 +751,5 @@ export function geoMeta(region: string, place: string, lat: number, lng: number)
 }
 
 export function cityContent(c: CityPage): CityContent {
-  return { slug: c.slug, city: c.city, state: c.state, ...c.content };
+  return { slug: c.slug, city: c.city, state: c.state, ...c.content, extras: CITY_EXTRAS[c.slug] };
 }

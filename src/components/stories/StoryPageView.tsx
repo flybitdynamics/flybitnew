@@ -54,16 +54,16 @@ export default function StoryPageView({ story, relatedStories }: StoryPageViewPr
           </div>
         </div>
 
-        {/* {relatedStories.length > 0 && (
+        {relatedStories.length > 0 && (
           <div className="mt-12 pt-10 border-t border-border">
-            <h2 className="font-cormorant text-2xl md:text-3xl text-text mb-8">Related Stories</h2>
+            <h2 className="font-cormorant text-2xl md:text-3xl text-text mb-8">More shows we have flown</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 justify-items-center">
               {relatedStories.map((s) => (
-                <StoryCard key={s.id} story={s} onClick={setActiveStory} />
+                <StoryCard key={s.id} story={s} />
               ))}
             </div>
           </div>
-        )} */}
+        )}
 
         <div className="mt-16 p-8 border border-border bg-dark-2 rounded-[3px] text-center">
           <h3 className="font-cormorant text-2xl text-text mb-3">Ready to light up your sky?</h3>

@@ -1,4 +1,5 @@
 import type { FaqEntry } from './site';
+import { CITY_EXTRAS, type CityExtras } from './city-extras';
 
 /** Extra content for each city page. FLYBIT's office is in Ahmedabad; other cities are served by the travelling crew. */
 export interface CityContent {
@@ -9,6 +10,8 @@ export interface CityContent {
   places: string[];
   stories?: { slug: string; title: string }[];
   faqs: FaqEntry[];
+  /** Local planning facts and show ideas, from city-extras.ts. */
+  extras?: CityExtras;
 }
 
 export const CITIES: Record<string, CityContent> = {
@@ -164,3 +167,5 @@ export const CITIES: Record<string, CityContent> = {
     ],
   },
 };
+
+for (const slug of Object.keys(CITIES)) CITIES[slug].extras = CITY_EXTRAS[slug];

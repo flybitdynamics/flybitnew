@@ -36,9 +36,11 @@ export default function StoryCard({ story, onClick }: StoryCardProps) {
           {story.title}
         </h3>
 
-        <p className="text-[0.92rem] text-text-muted leading-relaxed line-clamp-3 flex-1">
-          {story.shortDescription}
-        </p>
+        <div className="flex-1">
+          <p className="text-[0.92rem] text-text-muted leading-relaxed line-clamp-3">
+            {story.shortDescription}
+          </p>
+        </div>
 
         <div className="flex items-center gap-2 mt-4 text-[0.68rem] tracking-[0.15em] uppercase text-gold-dim group-hover:text-gold group-hover:gap-3 transition-all duration-300">
           Read Story →

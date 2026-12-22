@@ -33,9 +33,9 @@ export default function BlogHero({
 
         {/* H1 Headline */}
         <h1 className="font-cormorant text-4xl sm:text-5xl md:text-6xl text-text leading-[1.1] mb-6 max-w-4xl tracking-tight">
-          Exploring the Frontiers of{' '}
+          Drone Light Show Guides for{' '}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold via-gold-light to-gold">
-            Drone Technology
+            Weddings, Festivals &amp; Brands
           </span>
         </h1>
 

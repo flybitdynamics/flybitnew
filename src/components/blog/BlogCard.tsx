@@ -61,9 +61,11 @@ export default function BlogCard({ blog }: BlogCardProps) {
         </h3>
 
         {/* Description Excerpt */}
-        <p className="font-sans text-xs text-text-muted line-clamp-3 leading-relaxed mb-5 flex-grow">
-          {blog.description}
-        </p>
+        <div className="mb-5 flex-grow">
+          <p className="font-sans text-xs text-text-muted line-clamp-3 leading-relaxed">
+            {blog.description}
+          </p>
+        </div>
 
         {/* Tags Row */}
         {blog.tags && blog.tags.length > 0 && (

@@ -4,7 +4,7 @@ import DroneViewer from './drone3d/DroneViewer';
 
 export default function HeroTechnology() {
   return (
-    <section id="hero" className="relative pt-28 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[75vh] flex items-center">
+    <section id="hero" className="relative pt-32 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[75vh] flex items-center">
       {/* Background Radiance */}
       <div 
         className="absolute inset-0 pointer-events-none" 
@@ -29,13 +29,15 @@ export default function HeroTechnology() {
         <div className="fade-up hero-inner max-w-[640px]">
           <div className="text-[0.62rem] tracking-[0.4em] uppercase text-gold mb-6 flex items-center gap-4 font-sans">
             <span className="w-10 h-[1px] bg-gold-dim" />
-            Our Technology
+            The Brains Behind The Beauty
           </div>
           
           <h1 className="font-bebas text-[clamp(3.5rem,8vw,7.5rem)] leading-[0.88] tracking-[0.03em] mb-8 text-text">
-            THE <span className="text-gold">BRAINS</span><br />
-            BEHIND<br />
-            THE BEAUTY.
+            <span className="text-gold">DRONE SHOW</span>{' '}<br />
+            TECHNOLOGY{' '}
+            <span className="block mt-4 text-[clamp(1.7rem,3.4vw,3.1rem)] leading-[1] tracking-[0.04em]">
+              THE DRONES, SOFTWARE &amp; SAFETY BEHIND EVERY SHOW
+            </span>
           </h1>
           
           <p className="text-[0.95rem] text-text-muted leading-[1.9] max-w-[480px] font-sans mb-10">

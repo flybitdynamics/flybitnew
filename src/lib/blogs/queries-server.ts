@@ -1,3 +1,4 @@
+import { nextInGroup } from '@/lib/related';
 import { getPublishedBlogsDb, getBlogBySlugDb } from './admin-db';
 import { getStaticBlogs } from './mdx';
 import type { BlogPost } from './types';
@@ -71,18 +72,7 @@ export async function getRelatedBlogsServer(
   limitCount = 3
 ): Promise<BlogPost[]> {
   const published = await getPublishedBlogsServer();
-  const related = published
-    .filter((b) => b.slug !== currentSlug && b.category.toLowerCase() === category.toLowerCase())
-    .slice(0, limitCount);
-
-  if (related.length >= limitCount) return related;
-
-  // Fill up with others if not enough related in same category
-  const others = published
-    .filter((b) => b.slug !== currentSlug && b.category.toLowerCase() !== category.toLowerCase())
-    .slice(0, limitCount - related.length);
-
-  return [...related, ...others];
+  return nextInGroup(published, currentSlug, category, (b) => b.category, limitCount);
 }
 
 export async function getAllPublishedSlugsServer(): Promise<string[]> {
