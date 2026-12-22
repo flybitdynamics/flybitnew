@@ -1,26 +1,40 @@
-import { NextResponse } from 'next/server';
-import { ADMIN_SESSION_COOKIE, ADMIN_SESSION_VALUE } from '@/lib/admin/session';
+import { NextResponse, type NextRequest } from 'next/server';
+import {
+  ADMIN_SESSION_COOKIE,
+  ADMIN_SESSION_SECONDS,
+  adminCredentialsMatch,
+  adminEmail,
+  createAdminSessionToken,
+  isAdminLoginConfigured,
+} from '@/lib/admin/session';
+import { createRateLimit, visitorIp } from '@/lib/rate-limit';
 
-export async function POST(request: Request) {
-  const body = await request.json().catch(() => ({}));
-  const email = String(body.email || '').trim().toLowerCase();
-  const password = String(body.password || '');
+const allowAttempt = createRateLimit(8, 15 * 60 * 1000);
 
-  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@flybit.in').trim().toLowerCase();
-  const adminPassword = process.env.ADMIN_PASSWORD || 'Flybit@Admin2025';
-
-  if (email !== adminEmail || password !== adminPassword) {
-    return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
+export async function POST(request: NextRequest) {
+  if (!allowAttempt(visitorIp(request))) {
+    return NextResponse.json({ error: 'Too many attempts. Please wait 15 minutes.' }, { status: 429 });
+  }
+  if (!isAdminLoginConfigured()) {
+    return NextResponse.json(
+      { error: 'Admin login is off until a new ADMIN_PASSWORD is set in the hosting settings.' },
+      { status: 503 }
+    );
   }
 
-  const response = NextResponse.json({ ok: true, email: adminEmail });
-  response.cookies.set(ADMIN_SESSION_COOKIE, ADMIN_SESSION_VALUE, {
+  const body = await request.json().catch(() => ({}));
+  const token = adminCredentialsMatch(String(body?.email ?? ''), String(body?.password ?? ''))
+    ? createAdminSessionToken()
+    : null;
+  if (!token) return NextResponse.json({ error: 'Invalid email or password.' }, { status: 401 });
+
+  const response = NextResponse.json({ ok: true, email: adminEmail() });
+  response.cookies.set(ADMIN_SESSION_COOKIE, token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
     path: '/',
-    maxAge: 60 * 60 * 24 * 7, // 7 days
+    maxAge: ADMIN_SESSION_SECONDS,
   });
-
   return response;
 }

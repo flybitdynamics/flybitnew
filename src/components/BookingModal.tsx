@@ -2,6 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { trackEvent } from './Analytics';
+import { EnquiryError, SpamTrap } from './EnquiryFormParts';
+import { submitEnquiry } from '@/lib/enquiries/submit';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -21,9 +23,6 @@ export default function BookingModal({
   onMouseLeaveLink,
 }: BookingModalProps) {
   const [submitted, setSubmitted] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState('');
-  
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -32,7 +31,8 @@ export default function BookingModal({
     date: '',
     city: '',
     vision: '',
-    budget: ''
+    budget: '',
+    extra_note: ''
   });
   const [showMore, setShowMore] = useState(false);
 
@@ -46,22 +46,20 @@ export default function BookingModal({
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState('');
+  const [sendFailed, setSendFailed] = useState(false);
 
   const isSubmittingRef = useRef(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  // Synchronize dropdown selection with eventType field in state
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    setFormData((prev) => ({ ...prev, eventType: selectedEvent }));
-  }, [selectedEvent]);
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   // Reset form states when the modal is closed
   useEffect(() => {
     if (!isOpen) {
       const timer = setTimeout(() => {
         setSubmitted(false);
-        setSelectedEvent('');
-        setDropdownOpen(false);
         setFormData({
           name: '',
           email: '',
@@ -70,7 +68,8 @@ export default function BookingModal({
           date: '',
           city: '',
           vision: '',
-          budget: ''
+          budget: '',
+          extra_note: ''
         });
         setShowMore(false);
         setErrors({
@@ -86,15 +85,38 @@ export default function BookingModal({
     }
   }, [isOpen]);
 
+  // Escape closes the popup, Tab stays inside it, and the keyboard returns to where it was afterwards
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
+    if (!isOpen) return;
+    const before = document.activeElement as HTMLElement | null;
+    dialogRef.current?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onCloseRef.current();
+        return;
+      }
+      const dialog = dialogRef.current;
+      if (event.key !== 'Tab' || !dialog) return;
+      const stops = [
+        ...dialog.querySelectorAll<HTMLElement>('a[href], button, input, select, textarea'),
+      ].filter((el) => el.tabIndex >= 0 && !el.matches(':disabled'));
+      const first = stops[0];
+      const last = stops[stops.length - 1];
+      const at = document.activeElement;
+      if (event.shiftKey && (at === first || at === dialog)) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && at === last) {
+        event.preventDefault();
+        first?.focus();
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      before?.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -109,6 +131,7 @@ export default function BookingModal({
     e.preventDefault();
     if (isSubmittingRef.current) return;
     setSubmitError('');
+    setSendFailed(false);
 
     const newErrors = {
       name: !formData.name.trim(),
@@ -131,24 +154,12 @@ export default function BookingModal({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        trackEvent('generate_lead', { form: 'booking_popup', event_type: formData.eventType || 'not_given', budget: formData.budget || 'not_given' });
-        setSubmitted(true);
-      } else {
-        throw new Error(data.error || 'Failed to submit enquiry.');
-      }
-    } catch (error: any) {
-      setSubmitError(error.message || 'An error occurred. Please try again.');
+      await submitEnquiry(formData);
+      trackEvent('generate_lead', { form: 'booking_popup', event_type: formData.eventType || 'not_given', budget: formData.budget || 'not_given' });
+      setSubmitted(true);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'An error occurred. Please try again.');
+      setSendFailed(true);
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -172,8 +183,17 @@ export default function BookingModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-[#0c0c0d] border border-border max-w-[560px] w-[90%] p-8 md:p-14 relative rounded-[3px] shadow-2xl">
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-title"
+        tabIndex={-1}
+        className="bg-[#0c0c0d] border border-border max-w-[560px] w-[90%] max-h-[94dvh] overflow-y-auto overflow-x-hidden p-8 md:p-14 relative rounded-[3px] shadow-2xl outline-none"
+      >
         <button
+          type="button"
+          aria-label="Close"
           className="absolute top-6 right-6 bg-transparent border-none text-text-muted hover:text-gold text-2xl cursor-pointer md:cursor-none leading-none transition-colors duration-200"
           onClick={onClose}
           onMouseEnter={onMouseEnterLink}
@@ -184,10 +204,10 @@ export default function BookingModal({
         <div className="text-[0.62rem] tracking-[0.4em] uppercase text-gold mb-3 font-sans">
           Start Your Journey
         </div>
-        <h3 className="font-cormorant text-3xl md:text-[2rem] text-text mb-2 leading-tight">
+        <h3 id="booking-title" className="font-cormorant text-3xl md:text-[2rem] text-text mb-2 leading-tight">
           {submitted ? 'Enquiry Received!' : title}
         </h3>
-        <p className="text-[0.92rem] text-text-muted mb-8 leading-relaxed">
+        <p role={submitted ? 'status' : undefined} className="text-[0.92rem] text-text-muted mb-8 leading-relaxed">
           {submitted
             ? "Thank you. Our team will call or WhatsApp you on the number you gave to discuss your show."
             : description}
@@ -195,15 +215,16 @@ export default function BookingModal({
 
         {!submitted && (title.toLowerCase().includes('book') || title.toLowerCase().includes('quote') || title.toLowerCase().includes('enquiry') || title.toLowerCase().includes('show')) ? (
           <form className="flex flex-col gap-4 font-sans" onSubmit={handleSubmit}>
-            {submitError && (
-              <div className="text-red-500 text-[0.78rem] bg-red-950/20 border border-red-900/30 p-3 rounded-[2px] leading-relaxed">
-                ✦ {submitError}
-              </div>
-            )}
+            {submitError && <EnquiryError message={submitError} offerContact={sendFailed} fields={formData} />}
+            <SpamTrap value={formData.extra_note} onChange={(v) => handleInputChange('extra_note', v)} />
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
                 type="text"
+                name="name"
+                autoComplete="name"
+                aria-label="Your name (required)"
+                aria-invalid={errors.name}
                 placeholder="Your Name *"
                 value={formData.name}
                 onChange={(e) => handleInputChange('name', e.target.value)}
@@ -215,6 +236,10 @@ export default function BookingModal({
               />
               <input
                 type="tel"
+                name="phone"
+                autoComplete="tel"
+                aria-label="WhatsApp or phone number (required)"
+                aria-invalid={errors.phone}
                 placeholder="WhatsApp / Phone Number *"
                 value={formData.phone}
                 onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -226,60 +251,26 @@ export default function BookingModal({
               />
             </div>
             
-            {/* Custom Theme Dropdown Select */}
-            <div className="relative" ref={dropdownRef}>
-              <div
-                onClick={() => !isSubmitting && setDropdownOpen(!dropdownOpen)}
-                className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] hover:border-gold/30 transition-colors duration-200 cursor-pointer flex justify-between items-center select-none"
-              >
-                <span className={selectedEvent ? 'text-text' : 'text-text-muted/60'}>
-                  {selectedEvent || 'Event Type'}
-                </span>
-                <svg 
-                  className={`fill-current h-4 w-4 text-text-muted transition-transform duration-300 ${dropdownOpen ? 'rotate-180 text-gold' : ''}`}
-                  viewBox="0 0 20 20"
-                >
-                  <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" />
-                </svg>
-              </div>
-
-              {dropdownOpen && (
-                <div className="absolute top-[calc(100%+4px)] left-0 right-0 bg-[#0d0d0e] border border-border/80 rounded-[2px] shadow-2xl z-[600] overflow-hidden max-h-[220px] overflow-y-auto">
-                  {eventTypes.map((type) => (
-                    <div
-                      key={type}
-                      onClick={() => {
-                        setSelectedEvent(type);
-                        setDropdownOpen(false);
-                      }}
-                      className="px-5 py-3 hover:bg-gold/10 hover:text-gold text-[0.85rem] text-text-muted/90 cursor-pointer transition-colors duration-150 flex items-center justify-between"
-                    >
-                      <span>{type}</span>
-                      {selectedEvent === type && (
-                        <span className="text-gold text-[0.7rem]">✦</span>
-                      )}
-                    </div>
-                  ))}
-                </div>
-              )}
-
-              {/* Hidden Select input for standard HTML5 validation support */}
-              <select
-                value={selectedEvent}
-                onChange={(e) => setSelectedEvent(e.target.value)}
-                disabled={isSubmitting}
-                className="absolute inset-0 opacity-0 pointer-events-none w-full h-full"
-              >
-                <option value="" disabled>Event Type</option>
-                {eventTypes.map((type) => (
-                  <option key={type} value={type}>{type}</option>
-                ))}
-              </select>
-            </div>
+            <select
+              value={formData.eventType}
+              onChange={(e) => handleInputChange('eventType', e.target.value)}
+              disabled={isSubmitting}
+              aria-label="Event type (optional)"
+              style={{ colorScheme: 'dark' }}
+              className={`bg-dark-3 border border-border p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-pointer md:cursor-none w-full ${formData.eventType ? 'text-text' : 'text-text-muted/60'}`}
+            >
+              <option value="">Event Type</option>
+              {eventTypes.map((type) => (
+                <option key={type} value={type}>{type}</option>
+              ))}
+            </select>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <input
                 type="text"
+                name="city"
+                aria-label="Event city (required)"
+                aria-invalid={errors.city}
                 placeholder="Event Location (City) *"
                 value={formData.city}
                 onChange={(e) => handleInputChange('city', e.target.value)}
@@ -291,6 +282,8 @@ export default function BookingModal({
               />
               <input
                 type="date"
+                name="date"
+                aria-label="Event date (optional)"
                 value={formData.date}
                 onChange={(e) => handleInputChange('date', e.target.value)}
                 disabled={isSubmitting}
@@ -317,6 +310,9 @@ export default function BookingModal({
               <>
                 <input
                   type="email"
+                  name="email"
+                  autoComplete="email"
+                  aria-label="Email (optional)"
                   placeholder="Email (optional)"
                   value={formData.email}
                   onChange={(e) => handleInputChange('email', e.target.value)}
@@ -324,6 +320,8 @@ export default function BookingModal({
                   className="bg-dark-3 border border-border text-text p-[0.9rem_1.2rem] text-[0.85rem] rounded-[2px] outline-none hover:border-gold/30 focus:border-gold/40 transition-colors duration-200 cursor-text md:cursor-none w-full"
                 />
                 <textarea
+                  name="vision"
+                  aria-label="Anything else (optional)"
                   placeholder="Anything else? Venue, names or logo, ideas (optional)"
                   value={formData.vision}
                   onChange={(e) => handleInputChange('vision', e.target.value)}

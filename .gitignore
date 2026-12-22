@@ -51,3 +51,6 @@ _local_assets_backup/
 # Source images for the city pages (the site uses public/cities)
 /public/AI Images for flybit/
 Thumbs.db
+
+# Enquiries typed into the forms during local development
+/.dev-data/

@@ -7,6 +7,7 @@ import { subscribeAdminAuth, adminSignOut } from '@/lib/firebase/auth-admin';
 
 const NAV = [
   { href: '/admin', label: 'Dashboard' },
+  { href: '/admin/enquiries', label: 'Enquiries' },
   { href: '/admin/stories', label: 'Stories' },
   { href: '/admin/stories/create', label: 'Create Story' },
   { href: '/admin/blogs', label: 'Blogs' },
@@ -43,8 +44,8 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
   if (!authed) return null;
 
   return (
-    <div className="min-h-screen bg-black text-text flex font-sans">
-      <aside className="w-56 shrink-0 border-r border-border bg-dark p-6 flex flex-col">
+    <div className="min-h-screen bg-black text-text flex flex-col md:flex-row font-sans">
+      <aside className="md:w-56 shrink-0 border-b md:border-b-0 md:border-r border-border bg-dark p-6 flex flex-col">
         <Link href="/admin" className="font-bebas text-2xl text-gold tracking-wider mb-8">
           FLYBIT Admin
         </Link>
@@ -74,7 +75,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
           ← Back to site
         </Link>
       </aside>
-      <main className="flex-1 p-8 overflow-auto">{children}</main>
+      <main className="flex-1 p-5 md:p-8 overflow-auto">{children}</main>
     </div>
   );
 }

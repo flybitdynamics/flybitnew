@@ -7,9 +7,11 @@ interface DatePickerProps {
   onChange: (date: string) => void;
   placeholder?: string;
   error?: boolean;
+  /** Id of the element that names this field. */
+  labelledBy?: string;
 }
 
-export default function DatePicker({ value, onChange, placeholder = 'Select date', error }: DatePickerProps) {
+export default function DatePicker({ value, onChange, placeholder = 'Select date', error, labelledBy }: DatePickerProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [currentDate, setCurrentDate] = useState<Date>(value ? new Date(value) : new Date());
   const containerRef = useRef<HTMLDivElement>(null);
@@ -111,9 +113,13 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
   return (
     <div className="relative w-full" ref={containerRef}>
       {/* Trigger Button */}
-      <div
+      <button
+        type="button"
+        id="contact-date"
+        aria-labelledby={labelledBy && `${labelledBy} contact-date`}
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="bg-dark-3 border text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full cursor-pointer flex justify-between items-center select-none"
+        className="text-left bg-dark-3 border text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full cursor-pointer flex justify-between items-center select-none"
         style={{
           borderColor: error ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.1)'
         }}
@@ -133,7 +139,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
           <line x1="8" y1="2" x2="8" y2="6" />
           <line x1="3" y1="10" x2="21" y2="10" />
         </svg>
-      </div>
+      </button>
 
       {/* Calendar Dropdown */}
       {isOpen && (

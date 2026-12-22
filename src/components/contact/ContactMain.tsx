@@ -1,7 +1,9 @@
 'use client';
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import DatePicker from './DatePicker';
 import { trackEvent } from '../Analytics';
+import { EnquiryError, SpamTrap } from '../EnquiryFormParts';
+import { submitEnquiry } from '@/lib/enquiries/submit';
 
 import { EmailLink, EmailText } from '@/components/EmailAddress';
 export default function ContactMain() {
@@ -12,23 +14,23 @@ export default function ContactMain() {
     eventType: '',
     date: '',
     city: '',
-    vision: ''
+    vision: '',
+    extra_note: ''
   });
 
   const [errors, setErrors] = useState({
     name: false,
     email: false,
-    phone: false
+    phone: false,
+    city: false
   });
 
-  const [showToast, setShowToast] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [toastType, setToastType] = useState<'success' | 'error'>('success');
-  const [toastText, setToastText] = useState('');
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [sendFailed, setSendFailed] = useState(false);
 
   const isSubmittingRef = useRef(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const eventTypes = [
     'Social / Wedding',
@@ -41,16 +43,6 @@ export default function ContactMain() {
     'Other'
   ];
 
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-        setDropdownOpen(false);
-      }
-    };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
-
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     if (errors[field as keyof typeof errors]) {
@@ -61,20 +53,21 @@ export default function ContactMain() {
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (isSubmittingRef.current) return;
+    setSubmitted(false);
+    setSubmitError('');
+    setSendFailed(false);
 
     const newErrors = {
       name: !formData.name.trim(),
       email: false,
-      phone: formData.phone.replace(/\D/g, '').length < 10
+      phone: formData.phone.replace(/\D/g, '').length < 10,
+      city: !formData.city.trim()
     };
 
     setErrors(newErrors);
 
-    if (newErrors.name || newErrors.phone || !formData.city.trim()) {
-      setToastType('error');
-      setToastText('Please fill in your name, a 10-digit phone number and your city.');
-      setShowToast(true);
-      setTimeout(() => setShowToast(false), 4500);
+    if (newErrors.name || newErrors.phone || newErrors.city) {
+      setSubmitError('Please fill in your name, a 10-digit phone number and your city.');
       return;
     }
 
@@ -82,45 +75,22 @@ export default function ContactMain() {
     setIsSubmitting(true);
 
     try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
+      await submitEnquiry(formData);
+      trackEvent('generate_lead', { form: 'contact_page', event_type: formData.eventType || 'not_given' });
+      setSubmitted(true);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        eventType: '',
+        date: '',
+        city: '',
+        vision: '',
+        extra_note: ''
       });
-
-      const data = await response.json();
-
-      if (response.ok && data.success) {
-        trackEvent('generate_lead', { form: 'contact_page', event_type: formData.eventType || 'not_given' });
-        setToastType('success');
-        setToastText('Thank you. Our team will call or WhatsApp you on the number you gave.');
-        setShowToast(true);
-        setTimeout(() => {
-          setShowToast(false);
-        }, 4500);
-
-        // Clear Form
-        setFormData({
-          name: '',
-          email: '',
-          phone: '',
-          eventType: '',
-          date: '',
-          city: '',
-          vision: ''
-        });
-      } else {
-        throw new Error(data.error || 'Failed to submit enquiry.');
-      }
-    } catch (error: any) {
-      setToastType('error');
-      setToastText(error.message || 'An error occurred. Please try again.');
-      setShowToast(true);
-      setTimeout(() => {
-        setShowToast(false);
-      }, 5000);
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : 'An error occurred. Please try again.');
+      setSendFailed(true);
     } finally {
       isSubmittingRef.current = false;
       setIsSubmitting(false);
@@ -129,21 +99,6 @@ export default function ContactMain() {
 
   return (
     <>
-      {/* Dynamic Overlay Success Toast */}
-      <div
-        className={`toast fixed bottom-10 right-10 bg-dark-2 border text-text p-6 rounded-[3px] text-[0.82rem] z-[1000] pointer-events-none max-w-[320px] transition-transform duration-500 cubic-bezier(0.16,1,0.3,1) ${toastType === 'error' ? 'border-red-500/50' : 'border-gold'
-          } ${showToast ? 'translate-y-0 opacity-100' : 'translate-y-[150%] opacity-0'
-          }`}
-      >
-        <div className={`toast-title font-cormorant text-[1.1rem] mb-1 font-semibold ${toastType === 'error' ? 'text-red-500' : 'text-gold'
-          }`}>
-          {toastType === 'error' ? 'Submission Error ✦' : 'Message Sent ✦'}
-        </div>
-        <p className="text-text-muted text-[0.78rem] leading-[1.6]">
-          {toastText || 'Thank you. Our team will call or WhatsApp you on the number you gave.'}
-        </p>
-      </div>
-
       <section id="contact-main" className="p-0 bg-[#0d0d0d] border-t border-border/40">
         <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-[2px] bg-border/20 overflow-hidden">
 
@@ -163,15 +118,20 @@ export default function ContactMain() {
               </p>
             </div>
 
-            <form onSubmit={handleFormSubmit} className="flex flex-col gap-5">
+            <form onSubmit={handleFormSubmit} className="relative flex flex-col gap-5">
+              <SpamTrap value={formData.extra_note} onChange={(v) => handleInputChange('extra_note', v)} />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
+                  <label htmlFor="contact-name" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
                     Full Name <span className="text-gold ml-0.5">*</span>
                   </label>
 
                   <input
                     type="text"
+                    id="contact-name"
+                    name="name"
+                    autoComplete="name"
+                    aria-invalid={errors.name}
                     placeholder="Your full name"
                     value={formData.name}
                     onChange={(e) => handleInputChange('name', e.target.value)}
@@ -183,12 +143,15 @@ export default function ContactMain() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                    Email <span className="text-text-dim/70 normal-case tracking-normal">(optional)</span>
+                  <label htmlFor="contact-email" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
+                    Email <span className="text-text-muted/70 normal-case tracking-normal">(optional)</span>
                   </label>
 
                   <input
                     type="email"
+                    id="contact-email"
+                    name="email"
+                    autoComplete="email"
                     placeholder="your@gmail.com"
                     value={formData.email}
                     onChange={(e) => handleInputChange('email', e.target.value)}
@@ -202,12 +165,16 @@ export default function ContactMain() {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
+                  <label htmlFor="contact-phone" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
                     WhatsApp / Phone <span className="text-gold ml-0.5">*</span>
                   </label>
 
                   <input
                     type="tel"
+                    id="contact-phone"
+                    name="phone"
+                    autoComplete="tel"
+                    aria-invalid={errors.phone}
                     placeholder="Your 10-digit number"
                     value={formData.phone}
                     onChange={(e) => handleInputChange('phone', e.target.value)}
@@ -219,103 +186,81 @@ export default function ContactMain() {
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
+                  <label htmlFor="contact-event" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
                     Event Type
                   </label>
 
-                  <div className="relative" ref={dropdownRef}>
-                    <div
-                      onClick={() => !isSubmitting && setDropdownOpen(!dropdownOpen)}
-                      className="bg-dark-3 border text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full cursor-pointer flex justify-between items-center select-none"
-                      style={{
-                        borderColor: 'rgba(201,168,76,0.1)'
-                      }}
-                    >
-                      <span className={formData.eventType ? 'text-text' : 'text-text/40'}>
-                        {formData.eventType || 'Select event type'}
-                      </span>
-                      <svg
-                        className={`fill-current h-4 w-4 text-text-muted transition-transform duration-300 ${dropdownOpen ? 'rotate-180 text-gold' : ''}`}
-                        viewBox="0 0 20 20"
-                      >
-                        <path d="M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z" fill="#7a6530" />
-                      </svg>
-                    </div>
-
-                    {dropdownOpen && (
-                      <div className="absolute top-[calc(100%+4px)] left-0 right-0 bg-[#131313] border border-gold/10 rounded-[2px] shadow-2xl z-[600] overflow-hidden max-h-[220px] overflow-y-auto">
-                        {eventTypes.map((type) => (
-                          <div
-                            key={type}
-                            onClick={() => {
-                              handleInputChange('eventType', type);
-                              setDropdownOpen(false);
-                            }}
-                            className="px-5 py-3 hover:bg-gold/10 hover:text-gold text-[0.85rem] text-text cursor-pointer transition-colors duration-150 flex items-center justify-between"
-                          >
-                            <span>{type}</span>
-                            {formData.eventType === type && (
-                              <span className="text-gold text-[0.7rem]">✦</span>
-                            )}
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <select
-                      value={formData.eventType}
-                      onChange={(e) => handleInputChange('eventType', e.target.value)}
-                      className="absolute inset-0 opacity-0 pointer-events-none w-full h-full"
-                    >
-                      <option value="" disabled>Select event type</option>
-                      {eventTypes.map((type) => (
-                        <option key={type} value={type}>{type}</option>
-                      ))}
-                    </select>
-                  </div>
+                  <select
+                    id="contact-event"
+                    value={formData.eventType}
+                    onChange={(e) => handleInputChange('eventType', e.target.value)}
+                    style={{ colorScheme: 'dark' }}
+                    className={`form-input bg-dark-3 border border-gold/10 px-4 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full ${formData.eventType ? 'text-text' : 'text-text/40'}`}
+                  >
+                    <option value="">Select event type</option>
+                    {eventTypes.map((type) => (
+                      <option key={type} value={type}>{type}</option>
+                    ))}
+                  </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
+                  <span id="contact-date-label" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
                     Preferred Event Date
-                  </label>
+                  </span>
 
                   <DatePicker
                     value={formData.date}
                     onChange={(date) => handleInputChange('date', date)}
                     placeholder="dd/mm/yyyy"
+                    labelledBy="contact-date-label"
                   />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
+                  <label htmlFor="contact-city" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
                     City <span className="text-gold ml-0.5">*</span>
                   </label>
 
                   <input
                     type="text"
+                    id="contact-city"
+                    name="city"
+                    aria-invalid={errors.city}
                     placeholder="Event city"
                     value={formData.city}
                     onChange={(e) => handleInputChange('city', e.target.value)}
-                    className="form-input bg-dark-3 border border-gold/10 text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full"
+                    className="form-input bg-dark-3 border text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full"
+                    style={{
+                      borderColor: errors.city ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.1)'
+                    }}
                   />
                 </div>
               </div>
 
               <div className="flex flex-col gap-2">
-                <label className="text-[0.65rem] tracking-[0.18em] uppercase text-text-dim font-sans font-medium">
-                  Anything Else? <span className="text-text-dim/70 normal-case tracking-normal">(optional)</span>
+                <label htmlFor="contact-vision" className="text-[0.65rem] tracking-[0.18em] uppercase text-text-muted font-sans font-medium">
+                  Anything Else? <span className="text-text-muted/70 normal-case tracking-normal">(optional)</span>
                 </label>
 
                 <textarea
+                  id="contact-vision"
+                  name="vision"
                   placeholder="Venue, guest count, names or logo for the sky, budget range, ideas…"
                   value={formData.vision}
                   onChange={(e) => handleInputChange('vision', e.target.value)}
                   className="form-textarea bg-dark-3 border border-gold/10 text-text px-5 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full resize-y min-h-[130px] leading-relaxed"
                 />
               </div>
+
+              {submitError && <EnquiryError message={submitError} offerContact={sendFailed} fields={formData} />}
+              {submitted && (
+                <div role="status" className="text-gold text-[0.85rem] bg-gold/10 border border-gold/40 p-3.5 rounded-[2px] leading-relaxed font-sans">
+                  Thank you, we have your enquiry. Our team will call or WhatsApp you on the number you gave.
+                </div>
+              )}
 
               <button
                 type="submit"
@@ -341,7 +286,7 @@ export default function ContactMain() {
                 )}
               </button>
 
-              <p className="form-note text-[0.68rem] text-text-dim text-center mt-2 tracking-wide font-sans">
+              <p className="form-note text-[0.68rem] text-text-muted text-center mt-2 tracking-wide font-sans">
                 We respond within 24 hours · <EmailText />
               </p>
             </form>

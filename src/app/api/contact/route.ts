@@ -1,275 +1,83 @@
-import { NextRequest, NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
-import path from 'path';
+import { NextResponse, type NextRequest } from 'next/server';
+import { emailEnquiry, isEnquiryEmailConfigured } from '@/lib/enquiries/email';
+import { isEnquiryStoreConfigured, saveEnquiry, updateEnquiry } from '@/lib/enquiries/store';
+import type { EnquiryInput } from '@/lib/enquiries/types';
+import { createRateLimit, visitorIp } from '@/lib/rate-limit';
 
-/** Visitor text goes into an HTML email: escape it so it shows as typed and cannot add markup or links. */
-function esc(value: unknown): string {
-  return String(value ?? '')
-    .slice(0, 2000)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+// Saving and emailing together can take longer than the host's shortest limit
+export const maxDuration = 60;
+
+const allowEnquiry = createRateLimit(8, 10 * 60 * 1000);
+
+const refuse = (error: string, status: number) => NextResponse.json({ error }, { status });
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`No answer within ${ms / 1000} s`)), ms);
+  });
+  return Promise.race([work, timeout]).finally(() => clearTimeout(timer));
 }
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const raw = {
-      name: String(body.name ?? '').trim(),
-      email: String(body.email ?? '').trim(),
-      phone: String(body.phone ?? '').trim(),
-      city: String(body.city ?? '').trim(),
-    };
+/**
+ * An enquiry is both saved and emailed. The visitor is told it arrived only when at least one of the
+ * two worked; otherwise they are asked to call or WhatsApp, so no enquiry disappears unnoticed.
+ */
+export async function POST(request: NextRequest) {
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== 'object') return refuse('Something was wrong with the form. Please try again.', 400);
 
-    // Only what is needed to reach the visitor is required; everything else is optional.
-    if (!raw.name || !raw.phone || !raw.city) {
-      return NextResponse.json(
-        { error: 'Please fill in your name, phone number and city.' },
-        { status: 400 }
-      );
-    }
-    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw.email) ? raw.email : '';
-    const telHref = raw.phone.replace(/[^\d+]/g, '');
-    const name = esc(raw.name);
-    const email = esc(validEmail);
-    const phone = esc(raw.phone);
-    const city = esc(raw.city);
-    const eventType = esc(body.eventType);
-    const date = esc(body.date);
-    const budget = esc(body.budget);
-    const vision = esc(body.vision);
+  const text = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+  const line = (value: unknown, max: number) => text(value, max).replace(/\s+/g, ' ');
+  const email = line(body.email, 200);
+  const enquiry: EnquiryInput = {
+    name: line(body.name, 120),
+    phone: line(body.phone, 40),
+    city: line(body.city, 120),
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '',
+    eventType: line(body.eventType, 80),
+    date: line(body.date, 40),
+    budget: line(body.budget, 80),
+    vision: text(body.vision, 2000),
+    page: line(body.page, 200),
+    suspectedSpam: line(body.extra_note, 200) !== '',
+  };
 
-    // Build standard email HTML template matching Flybit's branding (Black & Gold luxury theme)
-    const emailHtml = `
-<!DOCTYPE html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <title>New Event Inquiry - Flybit Dynamics</title>
-  <style>
-    body {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-      background-color: #050505;
-      color: #e5e5e7;
-      margin: 0;
-      padding: 0;
-      -webkit-font-smoothing: antialiased;
-    }
-    .wrapper {
-      width: 100%;
-      background-color: #050505;
-      padding: 40px 0;
-    }
-    .container {
-      max-width: 600px;
-      margin: 0 auto;
-      background-color: #0d0d0d;
-      border: 1px solid rgba(201, 168, 76, 0.3);
-      border-radius: 4px;
-      overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-    }
-    .header {
-      background-color: #000000;
-      padding: 30px;
-      text-align: center;
-      border-bottom: 1px solid rgba(201, 168, 76, 0.15);
-    }
-    .header h1 {
-      color: #c9a84c;
-      margin: 0;
-      font-size: 22px;
-      letter-spacing: 4px;
-      font-weight: 300;
-      text-transform: uppercase;
-      font-family: Georgia, serif;
-    }
-    .content {
-      padding: 40px 35px;
-    }
-    .eyebrow {
-      color: #c9a84c;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 3px;
-      margin-bottom: 25px;
-      font-weight: 600;
-    }
-    .details-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-bottom: 35px;
-    }
-    .details-table td {
-      padding: 14px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      vertical-align: top;
-    }
-    .label {
-      color: #8a8a93;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      width: 35%;
-      font-weight: bold;
-    }
-    .value {
-      color: #ffffff;
-      font-size: 14px;
-    }
-    .vision-container {
-      margin-top: 25px;
-    }
-    .vision-title {
-      color: #c9a84c;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      margin-bottom: 12px;
-      font-weight: bold;
-    }
-    .vision-box {
-      background-color: #141416;
-      border-left: 3px solid #c9a84c;
-      padding: 20px;
-      border-radius: 2px;
-    }
-    .vision-text {
-      color: #e5e5e7;
-      font-size: 14px;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      margin: 0;
-    }
-    .footer {
-      background-color: #000000;
-      padding: 25px;
-      text-align: center;
-      font-size: 11px;
-      color: #636366;
-      border-top: 1px solid rgba(201, 168, 76, 0.1);
-      letter-spacing: 0.5px;
-    }
-  </style>
-</head>
-<body>
-  <div class="wrapper">
-    <div class="container">
-      <div class="header">
-        <img src="cid:logo" alt="Flybit Dynamics" style="height: 44px; width: auto; display: block; margin: 0 auto;" />
-      </div>
-      <div class="content">
-        <div class="eyebrow">✦ New Inquiry Details</div>
-        <table class="details-table">
-          <tr>
-            <td class="label">Full Name</td>
-            <td class="value" style="font-weight: 500;">${name}</td>
-          </tr>
-          <tr>
-            <td class="label">Email</td>
-            <td class="value">${email ? `<a href="mailto:${email}" style="color: #c9a84c; text-decoration: none; border-bottom: 1px dashed rgba(201,168,76,0.4);">${email}</a>` : 'Not given'}</td>
-          </tr>
-          <tr>
-            <td class="label">Phone</td>
-            <td class="value"><a href="tel:${telHref}" style="color: #c9a84c; text-decoration: none;">${phone}</a></td>
-          </tr>
-          <tr>
-            <td class="label">Event Type</td>
-            <td class="value">${eventType || 'Not Specified'}</td>
-          </tr>
-          <tr>
-            <td class="label">Preferred Date</td>
-            <td class="value">${date || 'Not Specified'}</td>
-          </tr>
-          <tr>
-            <td class="label">City</td>
-            <td class="value">${city}</td>
-          </tr>
-          <tr>
-            <td class="label">Budget</td>
-            <td class="value">${budget || 'Not Specified'}</td>
-          </tr>
-        </table>
-        
-        <div class="vision-container">
-          <div class="vision-title">Event Vision & Details</div>
-          <div class="vision-box">
-            <p class="vision-text">${vision || 'Nothing added.'}</p>
-          </div>
-        </div>
-      </div>
-      <div class="footer">
-        This is an automated request generated from the Flybit Dynamics contact page form.
-      </div>
-    </div>
-  </div>
-</body>
-</html>
-    `;
+  // Only what is needed to reach the visitor is required; everything else is optional.
+  if (!enquiry.name || !enquiry.phone || !enquiry.city) {
+    return refuse('Please fill in your name, phone number and city.', 400);
+  }
+  if (enquiry.phone.replace(/\D/g, '').length < 10) {
+    return refuse('Please enter a 10-digit phone number so we can reach you.', 400);
+  }
+  if (!allowEnquiry(visitorIp(request))) {
+    return refuse('You have sent several enquiries already. Please call or WhatsApp us instead.', 429);
+  }
 
-    const smtpUser = process.env.SMTP_USER;
-    const smtpPass = process.env.SMTP_PASS;
-    const smtpHost = process.env.SMTP_HOST || 'smtp.gmail.com';
-    const smtpPort = parseInt(process.env.SMTP_PORT || '587');
+  const saving = isEnquiryStoreConfigured()
+    ? withTimeout(saveEnquiry(enquiry), 10_000)
+    : Promise.reject(new Error('No enquiry database is configured'));
+  const emailing = async () => {
+    if (!isEnquiryEmailConfigured()) throw new Error('SMTP_USER / SMTP_PASS are not configured');
+    // Suspected spam stays out of the inbox, but only if it was really saved for someone to check.
+    if (enquiry.suspectedSpam && (await saving.then(() => true, () => false))) return false;
+    await withTimeout(emailEnquiry(enquiry), 25_000);
+    return true;
+  };
+  const [saved, emailed] = await Promise.allSettled([saving, emailing()]);
 
-    const targetEmail = 'flybitdynamics@gmail.com';
+  if (saved.status === 'rejected') console.error('Enquiry NOT saved:', saved.reason);
+  if (emailed.status === 'rejected') console.error('Enquiry NOT emailed:', emailed.reason);
 
-    // If SMTP environment variables are missing, simulate a successful log submission and return success in dev/test
-    if (!smtpUser || !smtpPass) {
-      console.warn('⚠️ SMTP credentials (SMTP_USER/SMTP_PASS) are not configured in .env.local.');
-      console.log('--- Submitting simulated email ---');
-      console.log(`To: ${targetEmail}`);
-      console.log(`Subject: New Event Inquiry from ${name}`);
-      console.log(`Form Data:`, body);
-      console.log('----------------------------------');
-
-      return NextResponse.json({
-        success: true,
-        mocked: true,
-        message: 'SMTP credentials missing, but form submission simulated successfully.',
-      });
-    }
-
-    const transporter = nodemailer.createTransport({
-      host: smtpHost,
-      port: smtpPort,
-      secure: smtpPort === 465, // true for 465, false for 587 or other ports
-      auth: {
-        user: smtpUser,
-        pass: smtpPass,
-      },
-    });
-
-    const logoPath = path.join(process.cwd(), 'public', 'logo.png');
-
-    const mailOptions = {
-      from: `"${raw.name.replace(/["<>\r\n]/g, '')} (Flybit Contact Form)" <${smtpUser}>`,
-      to: targetEmail,
-      ...(validEmail ? { replyTo: validEmail } : {}),
-      subject: `✦ New Event Inquiry from ${raw.name.replace(/[\r\n]/g, ' ')} - ${String(body.eventType || 'General').replace(/[\r\n]/g, ' ')} - ${raw.city.replace(/[\r\n]/g, ' ')}`,
-      html: emailHtml,
-      attachments: [
-        {
-          filename: 'logo.png',
-          path: logoPath,
-          cid: 'logo'
-        }
-      ]
-    };
-
-    await transporter.sendMail(mailOptions);
-
-    return NextResponse.json({
-      success: true,
-      message: 'Email sent successfully.',
-    });
-  } catch (error: any) {
-    console.error('Error handling contact form submission:', error);
-    return NextResponse.json(
-      { error: 'Internal Server Error. Please try again later.', details: error.message },
-      { status: 500 }
+  if (saved.status === 'fulfilled') {
+    const sent = emailed.status === 'fulfilled' && emailed.value;
+    await withTimeout(updateEnquiry(saved.value, { emailed: sent }), 5_000).catch((error) =>
+      console.error('Could not note whether the enquiry was emailed:', error)
     );
   }
+
+  if (saved.status === 'rejected' && emailed.status === 'rejected') {
+    return refuse('Sorry, your enquiry could not be sent. Please call or WhatsApp us instead.', 503);
+  }
+  return NextResponse.json({ success: true });
 }
