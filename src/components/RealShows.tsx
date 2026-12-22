@@ -49,12 +49,14 @@ const PICKS: Record<string, (keyof typeof SHOWS)[]> = {
   'drone-show-for-product-launch': ['satdham', 'sciknow', 'science', 'dgp'],
   'drone-show-for-government': ['ajmer', 'seva', 'govindpur', 'dgp'],
   'drone-show-for-spiritual': ['iskcon', 'namotsav', 'khodiyar', 'amrut'],
+  'drone-show-ahmedabad': ['iskcon', 'navratri', 'seva', 'science'],
   'drone-show-for-sports-entertainment': ['dgp', 'navratri', 'ajmer', 'kesariya'],
   pricing: ['wedding', 'iskcon', 'dgp', 'ajmer'],
 };
 
 export default function RealShows({ page, heading = 'Real shows we have flown' }: { page: string; heading?: string }) {
-  const picks = (PICKS[page] || PICKS.pricing).map((k) => SHOWS[k]);
+  if (!PICKS[page]) return null; // only pages with picked real shows get the strip
+  const picks = PICKS[page].map((k) => SHOWS[k]);
   return (
     <section className="py-16 border-t border-gold/10 font-sans" aria-labelledby={`real-shows-${page}`}>
       <div className="max-w-[1200px] mx-auto px-6">

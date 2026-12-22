@@ -8,6 +8,7 @@ import Link from 'next/link';
 import JsonLd from '@/components/seo/JsonLd';
 import { TextSections, BookingSteps, FaqList, RelatedLinks } from '@/components/seo/RichSections';
 import Image from 'next/image';
+import RealShows from '@/components/RealShows';
 import type { CityContent } from '@/lib/seo/cities';
 import type { CityImage } from '@/lib/seo/city-server';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo/site';
@@ -315,6 +316,7 @@ export default function CityLandingPage({
 
       {content && (
         <>
+          {slug && <RealShows page={slug} heading={`Real shows we have flown in ${city}`} />}
           <TextSections sections={content.sections} />
           {content.stories && content.stories.length > 0 && (
             <section className="py-16 border-t border-gold/10 font-sans">

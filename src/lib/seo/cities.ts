@@ -41,6 +41,10 @@ export const CITIES: Record<string, CityContent> = {
       { slug: 'science-city-drones-show', title: 'Drone show at Science City' },
       { slug: 'satdham-vidyamandir-inauguration-ahmedabad', title: 'Satdham Vidyamandir inauguration, Ahmedabad' },
       { slug: 'govindpurs-recognition-as-ahmedabads-25th-ward', title: 'Govindpura’s recognition as Ahmedabad’s 25th ward' },
+      { slug: 'iskcon-kathwada-janmashtami', title: 'Janmashtami at ISKCON Kathwada, Ahmedabad' },
+      { slug: 'raas-garba-navratri', title: 'Raas Navratri garba night, Ahmedabad' },
+      { slug: 'seva-sankalp-samarpan-abhiyan-ahmedabad', title: 'Seva, Sankalp ane Samarpan Abhiyan, Ahmedabad' },
+      { slug: 'amrut-vandana', title: 'Amrut Vandana book launch at SGVP, Ahmedabad' },
     ],
     faqs: [
       { question: 'How much does a drone show cost in Ahmedabad?', answer: 'Drone shows in Ahmedabad start from ₹4 lakh. Because our fleet and crew are based in Ahmedabad, there is little travel cost; the final price depends on drone count, design and permissions.' },

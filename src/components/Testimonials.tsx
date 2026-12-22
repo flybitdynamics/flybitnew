@@ -110,7 +110,7 @@ export default function Testimonials({ onOpenModal }: TestimonialsProps) {
                 {testi.name}
               </div>
 
-              <div className="testi-role text-[0.7rem] text-text-dim mt-1">
+              <div className="testi-role text-[0.7rem] text-text-muted mt-1">
                 {testi.role}
               </div>
             </div>
