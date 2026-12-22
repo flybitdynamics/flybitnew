@@ -5,7 +5,9 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 /** Public company profile (PDF in /public). The file name carries the search words. */
-export const COMPANY_PROFILE_PDF = '/flybit-dynamics-drone-show-company-profile.pdf';
+export const COMPANY_PROFILE_PDF_PATH = '/flybit-dynamics-drone-show-company-profile.pdf';
+/** Link for buttons. Change the date when the PDF changes, so caches fetch the new file at once. */
+export const COMPANY_PROFILE_PDF = `${COMPANY_PROFILE_PDF_PATH}?v=20261222`;
 
 function DownloadIcon() {
   return (

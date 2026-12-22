@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import Navbar, { COMPANY_PROFILE_PDF } from '@/components/Navbar';
+import Navbar, { COMPANY_PROFILE_PDF, COMPANY_PROFILE_PDF_PATH } from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import JsonLd from '@/components/seo/JsonLd';
@@ -51,7 +51,7 @@ const REASONS = [
   ['Proven on big nights', 'Gujarat Police DGP Cup 2026, Ram Navami at Science City, SciKnow Fest, Khodal Dham and many weddings.'],
 ];
 
-const PDF_URL = absoluteUrl(COMPANY_PROFILE_PDF);
+const PDF_URL = absoluteUrl(COMPANY_PROFILE_PDF_PATH);
 
 const documentJsonLd = {
   '@context': 'https://schema.org',
