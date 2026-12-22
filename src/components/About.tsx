@@ -4,7 +4,7 @@ import Image from 'next/image';
 import React from 'react';
 import Link from 'next/link';
 import FadeUp from './FadeUp';
-import { publicAsset } from '@/lib/public-assets';
+import { cardAsset } from '@/lib/public-assets';
 
 interface AboutProps {
   onOpenModal: (title: string, description: string) => void;
@@ -35,7 +35,7 @@ export default function About({ onOpenModal }: AboutProps) {
 
           <div className="about-inner absolute inset-[18px] border border-gold/[0.06] rounded-[2px] bg-dark-3 overflow-hidden">
             <Image
-              src={publicAsset('/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_31.jpg')}
+              src={cardAsset('/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_31.jpg')}
               alt="Globe drone formation at Science City — FLYBIT Dynamics"
               fill
               sizes="(min-width: 1024px) 560px, 92vw"

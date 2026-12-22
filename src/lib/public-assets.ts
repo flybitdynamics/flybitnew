@@ -70,6 +70,20 @@ export function publicAsset(localPath: string): string {
   return finalRel;
 }
 
+/**
+ * Small (720px wide) copy of a past-show or reel photo, for cards. The copies live in public/cards/
+ * and their name is the original path in lower case with dashes. Other paths fall back to publicAsset.
+ */
+export function cardAsset(localPath: string): string {
+  if (!/^\/(past_shows|reelsthumbnail)\//.test(localPath)) return publicAsset(localPath);
+  const name = localPath
+    .replace(/\.[a-z]+$/i, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return `/cards/${name}.avif`;
+}
+
 export function mapPublicAssets(paths: readonly string[]): string[] {
   return paths.map(publicAsset);
 }

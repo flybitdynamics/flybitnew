@@ -4,7 +4,7 @@ import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import AdaptiveVideo from './AdaptiveVideo';
 import FadeUp from './FadeUp';
-import { publicAsset } from '@/lib/public-assets';
+import { cardAsset, publicAsset } from '@/lib/public-assets';
 
 interface ShowcaseProps {
   onOpenModal: (title: string, description: string) => void;
@@ -36,7 +36,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Community Video', cat: 'videos', isVideo: true, name: 'Govindpur, Ahmedabad\'s 25th Ward', src: '/stories/govindpurs-recognition-as-ahmedabads-25th-ward/thumbnail.png', videoUrl: '/stories-web/govindpurs-recognition-as-ahmedabads-25th-ward.mp4' },
   // Photo Showcase Items
   { tag: 'Wedding', cat: 'wedding', name: 'Grand Sky Finale', src: '/past_shows/wedding images/ChatGPT Image May 29, 2026, 10_21_15 AM.png' },
-  { tag: 'National Event', cat: 'government', name: 'Tricolour Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },
+  { tag: 'National Event', cat: 'government', name: 'DNA Helix Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Divine Celebration', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_0pimfkMTfW.png' },
   { tag: 'Corporate', cat: 'corporate', name: 'Product Launch', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_13.jpg' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Stadium Spectacle', src: '/past_shows/sports & Ent/bb107a21-d8cb-4415-9ceb-49893721099f.png' },
@@ -46,7 +46,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Gov. & National', cat: 'government', name: 'National Emblem', src: '/past_shows/Gov. & national/Gemini_Generated_Image_o2mu96o2mu96o2mu.png' },
   { tag: 'Gov. & National', cat: 'government', name: 'Patriotic Display', src: '/past_shows/Gov. & national/Gemini_Generated_Image_ouditaouditaoudi.png' },
   { tag: 'Gov. & National', cat: 'government', name: 'Government Event', src: '/past_shows/Gov. & national/magnific_enhance-this-real-drone-l_2986599818.png' },
-  { tag: 'Gov. & National', cat: 'government', name: 'Freedom Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_20_34.jpg' },
+  { tag: 'Gov. & National', cat: 'government', name: 'Atom Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_20_34.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'State Celebration', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_16_17_10_52.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'State Inauguration', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_18_16_32_12.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'Public Event', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_18_16_32_22.jpg' },
@@ -56,7 +56,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Spiritual', cat: 'spiritual', name: 'Sacred Ritual', src: '/past_shows/Spiritual images/d905ecea-460f-4a78-add4-ac9cb16fc144.png' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Temple Formation', src: '/past_shows/Spiritual images/fb0adb1a-bb10-4bf0-9d6e-63a43fb4f91b.png' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Religious Festival', src: '/past_shows/Spiritual images/magnific_WMOM7zncXe.png' },
-  { tag: 'Spiritual', cat: 'spiritual', name: 'Spiritual Sky Formation', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_PijYVqq42C.png' },
+  { tag: 'Spiritual', cat: 'spiritual', name: 'Meditating Figure Formation', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_PijYVqq42C.png' },
   { tag: 'Corporate', cat: 'corporate', name: 'Corporate Summit', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_26.jpg' },
   { tag: 'Corporate', cat: 'corporate', name: 'Tech Expo', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_31.jpg' },
   { tag: 'Corporate', cat: 'corporate', name: 'Brand Event', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_18_30_brighter.jpg' },
@@ -74,17 +74,17 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/fdaeab6f-caad-46b6-b725-b35ef37e05ff.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_43kRLWP9Aa.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Lakeside Celebration', src: '/past_shows/wedding images/magnific_74H4g1zJAL.png' },
-  { tag: 'Wedding', cat: 'wedding', name: 'Palace Wedding Sky', src: '/past_shows/wedding images/magnific_cDyDnho0eP.png' },
+  { tag: 'Wedding', cat: 'wedding', name: 'Dove & Hearts Formation', src: '/past_shows/wedding images/magnific_cDyDnho0eP.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_brmwLtD5Y2.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_mCV5I4ahJQ.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_mCV5dmRhJQ.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_swf7k5sl8e.png' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Arena Sky Light Show', src: '/past_shows/sports & Ent/18e98e5d-fd45-4e5f-b043-33ea18497cba.jpg' },
-  { tag: 'Sports & Ent', cat: 'sports', name: 'Stadium Light Formation', src: '/past_shows/sports & Ent/magnific_enhance-this-real-drone-l_2986599818.png' },
+  { tag: 'Sports & Ent', cat: 'sports', name: 'Lion Head Formation', src: '/past_shows/sports & Ent/magnific_enhance-this-real-drone-l_2986599818.png' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Sports Spectacle', src: '/past_shows/sports & Ent/magnific_this-is-a-real-photograph_WMNI8aRcXe.png' },
 ];
 
-const SHOWS_UNORDERED = SHOWS_RAW.map((show) => ({ ...show, src: publicAsset(show.src) }));
+const SHOWS_UNORDERED = SHOWS_RAW.map((show) => ({ ...show, src: cardAsset(show.src) }));
 
 const interleaveShows = (shows: typeof SHOWS_UNORDERED) => {
   const groups: Record<string, typeof SHOWS_UNORDERED> = {};
@@ -217,15 +217,14 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
               >
                 <div className="show-card-bg absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-105">
                   {/* A real img with lazy loading: the browser fetches each picture only when its card nears the screen. */}
-                  {/* next/image: local story thumbnails (multi-MB PNGs) are resized to the card size. Media-server photos are already AVIF,
-                      which Vercel's resizer passes through unchanged, so they load directly. */}
+                  {/* Story thumbnails (multi-MB PNGs) are resized by next/image; /cards/ photos are already card-sized AVIF. */}
                   <Image
                     src={show.src}
                     alt={`${show.name} by FLYBIT Dynamics`}
                     fill
                     sizes="(min-width: 768px) 340px, 280px"
                     quality={90}
-                    unoptimized={!show.src.startsWith('/')}
+                    unoptimized={show.src.endsWith('.avif')}
                     className="object-contain object-center bg-black/90 p-2"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:via-black/20 transition-colors duration-500" />

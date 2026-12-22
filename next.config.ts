@@ -53,6 +53,11 @@ const nextConfig: NextConfig = {
     // instead of checking back with the origin on every download.
     return [
       {
+        // Card photos never change under the same name: keep them for 30 days.
+        source: '/cards/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, s-maxage=2592000' }],
+      },
+      {
         source: '/flybit-dynamics-drone-show-company-profile.pdf',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800' },
