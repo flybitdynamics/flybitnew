@@ -28,7 +28,7 @@ export default function CTAContact() {
         <div className="w-[70px] h-[1px] bg-gold-dim/40 mx-auto my-8" />
         
         <p className="cta-sub text-text-muted text-[0.9rem] max-w-[420px] mx-auto leading-[1.9] mb-12 font-sans">
-          Join hundreds of satisfied clients who have made their events unforgettable with FLYBIT Dynamics. Every extraordinary show begins with a conversation.
+          Temples, schools, police, civic bodies and families across India have trusted FLYBIT Dynamics with their big night. Every extraordinary show begins with a conversation.
         </p>
 
         <div className="flex gap-4 justify-center flex-wrap">

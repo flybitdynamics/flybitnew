@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
-import { SITE_URL, SITE_NAME, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, jsonLdString } from "@/lib/seo/site";
+import { SITE_URL, SITE_NAME, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, GOOGLE_PROFILE_URL, jsonLdString } from "@/lib/seo/site";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -139,7 +139,7 @@ export default function RootLayout({
         "url": SITE_URL,
         "address": { "@type": "PostalAddress", ...BUSINESS.address },
         "geo": { "@type": "GeoCoordinates", ...BUSINESS.geo },
-        "hasMap": "https://maps.google.com/?q=Satyamev+Eminence+Science+City+Road+Ahmedabad",
+        "hasMap": GOOGLE_PROFILE_URL,
         "priceRange": "From ₹4,00,000",
         "currenciesAccepted": "INR",
         "areaServed": { "@type": "Country", "name": "India" },

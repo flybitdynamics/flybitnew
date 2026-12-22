@@ -24,7 +24,7 @@ export default function Pricing(_props: PricingProps) {
           </div>
           <p className="text-[0.9rem] text-text-muted leading-relaxed max-w-[560px]">
             Type a name, draw a shape or pick a formation, and watch up to 500 drones take off and fly it, planned the same way we plan
-            every real show. Every show is tailored to your budget and imagination: tell us what you&apos;d like and we&apos;ll quote it.
+            every real show. This is a design preview: our own fleet flies shows of up to 200 drones. Every show is tailored to your budget and imagination: tell us what you&apos;d like and we&apos;ll quote it.
           </p>
         </FadeUp>
         <FadeUp delay={100}>

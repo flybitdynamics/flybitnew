@@ -59,6 +59,10 @@ const SLUG_MAP: Record<string, string> = {
   'k0E2GuU9pzfJDJkPKKRd': 'amrut-vandana',
 };
 
+// The only public email is flybitdynamics@gmail.com; older story texts in Firestore still carry info@.
+const PUBLIC_EMAIL = 'flybitdynamics@gmail.com';
+const cleanText = (v: unknown) => String(v || '').replace(/info@flybitdynamics\.com/gi, PUBLIC_EMAIL);
+
 export function mapFirestoreDoc(id: string, data: Record<string, unknown>): ContentStory {
   const showType = SHOW_TYPES.includes(data.showType as ShowType)
     ? (data.showType as ShowType)
@@ -74,8 +78,8 @@ export function mapFirestoreDoc(id: string, data: Record<string, unknown>): Cont
     title: String(data.title || ''),
     slug,
     showType,
-    shortDescription: String(data.shortDescription || ''),
-    content: String(data.content || ''),
+    shortDescription: cleanText(data.shortDescription),
+    content: cleanText(data.content),
     thumbnailUrl: publicAsset(localThumb),
     coverImageUrl: publicAsset(localThumb),
     videoUrl: matchedVideo ? publicAsset(matchedVideo) : '',

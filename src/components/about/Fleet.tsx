@@ -60,7 +60,7 @@ export default function Fleet() {
           <div className="fleet-desc">Full brand narrative sequences. Our most popular configuration for mid-large events.</div>
         </div>
       </div>
-      <p style={{fontSize: '.7rem', color: 'var(--color-text-muted)', marginTop: '1rem', textAlign: 'center', letterSpacing: '.06em'}}>Larger fleets available on request · 2km sky engagement radius</p>
+      <p style={{fontSize: '.7rem', color: 'var(--color-text-muted)', marginTop: '1rem', textAlign: 'center', letterSpacing: '.06em'}}>Shows of up to 200 drones from our own fleet · 2km sky engagement radius</p>
     </div>
   </div>
 </section>

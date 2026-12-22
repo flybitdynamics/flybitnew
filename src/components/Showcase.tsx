@@ -36,7 +36,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Community Video', cat: 'videos', isVideo: true, name: 'Govindpur, Ahmedabad\'s 25th Ward', src: '/stories/govindpurs-recognition-as-ahmedabads-25th-ward/thumbnail.png', videoUrl: '/stories-web/govindpurs-recognition-as-ahmedabads-25th-ward.mp4' },
   // Photo Showcase Items
   { tag: 'Wedding', cat: 'wedding', name: 'Grand Sky Finale', src: '/past_shows/wedding images/ChatGPT Image May 29, 2026, 10_21_15 AM.png' },
-  { tag: 'National Event', cat: 'government', name: 'Republic Day', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },
+  { tag: 'National Event', cat: 'government', name: 'Tricolour Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_16_20.jpg' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Divine Celebration', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_0pimfkMTfW.png' },
   { tag: 'Corporate', cat: 'corporate', name: 'Product Launch', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_13.jpg' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Stadium Spectacle', src: '/past_shows/sports & Ent/bb107a21-d8cb-4415-9ceb-49893721099f.png' },
@@ -46,7 +46,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Gov. & National', cat: 'government', name: 'National Emblem', src: '/past_shows/Gov. & national/Gemini_Generated_Image_o2mu96o2mu96o2mu.png' },
   { tag: 'Gov. & National', cat: 'government', name: 'Patriotic Display', src: '/past_shows/Gov. & national/Gemini_Generated_Image_ouditaouditaoudi.png' },
   { tag: 'Gov. & National', cat: 'government', name: 'Government Event', src: '/past_shows/Gov. & national/magnific_enhance-this-real-drone-l_2986599818.png' },
-  { tag: 'Gov. & National', cat: 'government', name: 'Independence Day', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_20_34.jpg' },
+  { tag: 'Gov. & National', cat: 'government', name: 'Freedom Formation', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_14_12_20_34.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'State Celebration', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_16_17_10_52.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'State Inauguration', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_18_16_32_12.jpg' },
   { tag: 'Gov. & National', cat: 'government', name: 'Public Event', src: '/past_shows/Gov. & national/wildmind_zeel_2026_03_18_16_32_22.jpg' },
@@ -56,7 +56,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Spiritual', cat: 'spiritual', name: 'Sacred Ritual', src: '/past_shows/Spiritual images/d905ecea-460f-4a78-add4-ac9cb16fc144.png' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Temple Formation', src: '/past_shows/Spiritual images/fb0adb1a-bb10-4bf0-9d6e-63a43fb4f91b.png' },
   { tag: 'Spiritual', cat: 'spiritual', name: 'Religious Festival', src: '/past_shows/Spiritual images/magnific_WMOM7zncXe.png' },
-  { tag: 'Spiritual', cat: 'spiritual', name: 'Spiritual Show Enhanced', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_PijYVqq42C.png' },
+  { tag: 'Spiritual', cat: 'spiritual', name: 'Spiritual Sky Formation', src: '/past_shows/Spiritual images/magnific_enhance-this-real-wedding_PijYVqq42C.png' },
   { tag: 'Corporate', cat: 'corporate', name: 'Corporate Summit', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_26.jpg' },
   { tag: 'Corporate', cat: 'corporate', name: 'Tech Expo', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_16_31.jpg' },
   { tag: 'Corporate', cat: 'corporate', name: 'Brand Event', src: '/past_shows/corporate/wildmind_zeel_2026_03_14_12_18_30_brighter.jpg' },
@@ -74,13 +74,13 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/fdaeab6f-caad-46b6-b725-b35ef37e05ff.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_43kRLWP9Aa.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Lakeside Celebration', src: '/past_shows/wedding images/magnific_74H4g1zJAL.png' },
-  { tag: 'Wedding', cat: 'wedding', name: 'Royal Palace Wedding', src: '/past_shows/wedding images/magnific_cDyDnho0eP.png' },
+  { tag: 'Wedding', cat: 'wedding', name: 'Palace Wedding Sky', src: '/past_shows/wedding images/magnific_cDyDnho0eP.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_brmwLtD5Y2.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_mCV5I4ahJQ.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_enhance-this-real-wedding_mCV5dmRhJQ.png' },
   { tag: 'Wedding', cat: 'wedding', name: 'Wedding Show', src: '/past_shows/wedding images/magnific_swf7k5sl8e.png' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Arena Sky Light Show', src: '/past_shows/sports & Ent/18e98e5d-fd45-4e5f-b043-33ea18497cba.jpg' },
-  { tag: 'Sports & Ent', cat: 'sports', name: 'Sports Spectacle Enhanced', src: '/past_shows/sports & Ent/magnific_enhance-this-real-drone-l_2986599818.png' },
+  { tag: 'Sports & Ent', cat: 'sports', name: 'Stadium Light Formation', src: '/past_shows/sports & Ent/magnific_enhance-this-real-drone-l_2986599818.png' },
   { tag: 'Sports & Ent', cat: 'sports', name: 'Sports Spectacle', src: '/past_shows/sports & Ent/magnific_this-is-a-real-photograph_WMNI8aRcXe.png' },
 ];
 
@@ -230,6 +230,13 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-black/10 group-hover:via-black/20 transition-colors duration-500" />
                 </div>
 
+                {/* Photo cards are design concepts (AI-made or AI-enhanced), not photos of a booked event */}
+                {!show.isVideo && (
+                  <div className="absolute top-4 right-4 z-10 px-3 py-1 bg-black/80 border border-white/25 text-white/85 text-[0.58rem] font-medium tracking-[0.18em] uppercase rounded-full backdrop-blur-md">
+                    Design concept
+                  </div>
+                )}
+
                 {/* Video Tag / Play Overlay */}
                 {show.isVideo && (
                   <>
@@ -257,7 +264,7 @@ export default function Showcase({ onOpenModal }: ShowcaseProps) {
                     {show.name}
                   </h3>
                   <div className="mt-2 text-[0.65rem] tracking-[0.15em] uppercase text-gold-dim group-hover:text-gold flex items-center gap-1">
-                    {show.isVideo ? 'Watch Reel Video →' : 'Enquire Show →'}
+                    {show.isVideo ? 'Watch Reel Video →' : 'Enquire about this design →'}
                   </div>
                 </div>
               </div>

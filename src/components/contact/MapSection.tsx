@@ -18,7 +18,7 @@ export default function MapSection() {
           </div>
           
           <p className="sec-body text-[0.9rem] text-white/90 leading-[1.95] font-sans">
-            Located in Ahmedabad, our studio is equipped with the latest drone technology and testing facilities. Our operations span pan-India with deployment teams ready within 48 hours.
+            Located in Ahmedabad, our studio is equipped with the latest drone technology and testing facilities. Our operations span pan-India with deployment teams ready within 48 hours. For venues in red or yellow airspace zones, book 4–6 weeks ahead so the permissions can be cleared.
           </p>
         </div>
 

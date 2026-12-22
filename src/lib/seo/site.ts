@@ -13,6 +13,10 @@ export const OG_IMAGE = {
   alt: 'FLYBIT Dynamics drone light show over the night sky in India',
 };
 
+/** Our Google Business Profile on Maps, and the link that opens its "write a review" box. */
+export const GOOGLE_PROFILE_URL = 'https://www.google.com/maps/place/?q=place_id:ChIJY3ne65SdXjkRygMuZxkPlLU';
+export const GOOGLE_REVIEW_URL = 'https://g.page/r/CcoDLmcZD5S1EBE/review';
+
 export const BUSINESS = {
   name: SITE_NAME,
   legalName: 'FLYBIT Dynamics',
@@ -28,6 +32,7 @@ export const BUSINESS = {
   },
   geo: { latitude: 23.0525, longitude: 72.531 },
   sameAs: [
+    GOOGLE_PROFILE_URL,
     'https://www.linkedin.com/company/flybitdynamics/',
     'https://www.instagram.com/flybitdynamics',
     'https://www.youtube.com/@FlybitDynamics',

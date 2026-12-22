@@ -8,6 +8,7 @@ import JsonLd from '@/components/seo/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/seo/site';
 import BookingModal from '@/components/BookingModal';
 import Link from 'next/link';
+import RealShows from '@/components/RealShows';
 
 interface FAQItem {
   question: string;
@@ -129,6 +130,8 @@ export default function PricingPage() {
           </div>
         </div>
       </section>
+
+      <RealShows page="pricing" heading="Real shows, real clients" />
 
       {/* Packages Section */}
       <section className="py-20 bg-dark-2/10 font-sans border-b border-gold/10">

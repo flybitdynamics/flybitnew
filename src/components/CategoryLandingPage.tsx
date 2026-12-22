@@ -9,6 +9,7 @@ import { SERVICE_IMAGES, type ServiceImageCategory } from '@/lib/services/servic
 import JsonLd from '@/components/seo/JsonLd';
 import { TextSections, IdeasGrid, DroneTiers, BookingSteps, FaqList, RelatedLinks } from '@/components/seo/RichSections';
 import { OCCASIONS } from '@/lib/seo/occasions';
+import RealShows from '@/components/RealShows';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo/site';
 
 interface CategoryLandingPageProps {
@@ -151,6 +152,8 @@ export default function CategoryLandingPage({
 
         </div>
       </section>
+
+      {slug && <RealShows page={slug} />}
 
       {content && (
         <>

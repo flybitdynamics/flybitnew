@@ -52,7 +52,7 @@ export default function Services({ onOpenModal }: ServicesProps) {
     {
       num: '04',
       name: 'Government & National Events',
-      desc: 'Trusted by state governments for Republic Day, Independence Day, and summit events. Full regulatory compliance with the highest security protocols.',
+      desc: 'Drone shows for Republic Day, Independence Day, civic celebrations and summits, with every permission and security check handled for you.',
       modalTitle: 'Government & National Events',
       modalDesc: 'FLYBIT has delivered Republic Day celebrations, state government shows, and international summits with full VVIP-grade security clearances and flawless execution.',
       icon: (

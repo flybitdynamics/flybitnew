@@ -46,7 +46,7 @@ export default function WhyChooseUs({ onOpenModal }: WhyChooseUsProps) {
     <p className="sec-body" style={{maxWidth: '520px', margin: '0 auto'}}>Five reasons the best events across India choose FLYBIT Dynamics for their sky show.</p>
   </div>
   <div className="why-grid fu">
-    <div className="why-card"  onClick={() => openModal(`India's Elite Storytelling Crew`, `FLYBIT is the leading drone storytelling company in Gujarat and West India — not just a technology provider. We combine creative narrative with precision engineering for shows that move people emotionally.`)}>
+    <div className="why-card"  onClick={() => openModal(`India's Elite Storytelling Crew`, `FLYBIT is a drone storytelling company from Ahmedabad — not just a technology provider. We combine creative narrative with precision engineering for shows that move people emotionally.`)}>
       <div className="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
       <div className="why-title">India&apos;s Elite Storytelling Crew</div>
       <p className="why-desc">Not just a technology company — we are storytellers who use drones as the medium. Every show has a narrative arc, an emotional peak, and a lasting image.</p>
