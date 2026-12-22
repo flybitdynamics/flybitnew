@@ -1,10 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { preload } from 'react-dom';
-import { mapPublicAssets } from '@/lib/public-assets';
+import { cardAsset, publicAsset } from '@/lib/public-assets';
 
-const HERO_IMAGES = mapPublicAssets([
+const HERO_IMAGES = [
   '/hero_section_images/ChatGPT Image Jun 10, 2026, 04_40_14 PM (2).png',
   '/hero_section_images/ChatGPT Image Jun 10, 2026, 04_44_35 PM.png',
   '/hero_section_images/magnific_cDNqawr0eP.png',
@@ -19,7 +18,7 @@ const HERO_IMAGES = mapPublicAssets([
   '/hero_section_images/magnific_realistic-drone-light-sho_hEYZ1mkvqL.png',
   '/hero_section_images/magnific_swQcNohl8e.png',
   '/hero_section_images/magnific_ultrarealistic-spiritual-_UybVIJcwny.png',
-]);
+].map((path) => ({ full: publicAsset(path), phone: cardAsset(path) }));
 
 interface HeroProps {
   onOpenModal: (title: string, description: string) => void;
@@ -31,9 +30,6 @@ export default function Hero({ onOpenModal }: HeroProps) {
   // Highest slide shown so far. Only slides up to one ahead of it get their picture,
   // so the page downloads 2 images at first instead of all 15.
   const [furthest, setFurthest] = useState(0);
-
-  // Ask the browser for the first picture straight away, before the script runs.
-  preload(HERO_IMAGES[0], { as: 'image', fetchPriority: 'high' });
 
 
   // Extend images array with a clone of the first image for seamless looping
@@ -68,25 +64,33 @@ export default function Hero({ onOpenModal }: HeroProps) {
       id="hero"
       className="relative min-h-screen flex items-center overflow-hidden bg-black"
     >
+      {/* Ask the browser for the first picture straight away: the small copy on phones, the full one elsewhere. */}
+      <link rel="preload" as="image" href={HERO_IMAGES[0].phone} media="(max-width: 767.98px)" fetchPriority="high" />
+      <link rel="preload" as="image" href={HERO_IMAGES[0].full} media="(min-width: 768px)" fetchPriority="high" />
+
       {/* Background Image Slider — smaller frame on mobile only */}
       <div className="absolute left-1/2 -translate-x-1/2 top-20 w-[88%] max-w-[400px] h-[36vh] md:inset-0 md:left-0 md:top-0 md:translate-x-0 md:w-full md:max-w-none md:h-full pointer-events-none opacity-40 overflow-hidden">
         <div 
           className={`flex w-full h-full ${isTransitioning ? 'transition-transform duration-1000 ease-in-out' : ''}`}
           style={{ transform: `translateX(-${currentIndex * 100}%)` }}
         >
-          {extendedImages.map((src, idx) => (
+          {extendedImages.map((image, idx) => {
+            // The last slide is a copy of the first, already downloaded.
+            const show = idx <= furthest + 1 || idx === extendedImages.length - 1;
+            return (
             <div
               key={idx}
-              className="flex-shrink-0 w-full h-full"
+              className={`flex-shrink-0 w-full h-full ${show ? 'bg-(image:--phone) md:bg-(image:--full)' : ''}`}
               style={{
-                // The last slide is a copy of the first, already downloaded.
-                backgroundImage:
-                  idx <= furthest + 1 || idx === extendedImages.length - 1 ? `url('${src}')` : undefined,
+                // The browser downloads only the one that its screen size uses.
+                '--phone': `url('${image.phone}')`,
+                '--full': `url('${image.full}')`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center 35%',
-              }}
+              } as React.CSSProperties}
             />
-          ))}
+            );
+          })}
         </div>
       </div>
 

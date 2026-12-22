@@ -71,11 +71,12 @@ export function publicAsset(localPath: string): string {
 }
 
 /**
- * Small (720px wide) copy of a past-show or reel photo, for cards. The copies live in public/cards/
+ * Small copy of a past-show or reel photo for cards (720px wide), or of a home-page opening
+ * picture for phones (960px wide). The copies live in public/cards/
  * and their name is the original path in lower case with dashes. Other paths fall back to publicAsset.
  */
 export function cardAsset(localPath: string): string {
-  if (!/^\/(past_shows|reelsthumbnail)\//.test(localPath)) return publicAsset(localPath);
+  if (!/^\/(past_shows|reelsthumbnail|hero_section_images)\//.test(localPath)) return publicAsset(localPath);
   const name = localPath
     .replace(/\.[a-z]+$/i, '')
     .toLowerCase()
