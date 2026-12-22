@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Navbar, { COMPANY_PROFILE_PDF } from '@/components/Navbar';
 import Footer from '@/components/Footer';
@@ -109,7 +110,7 @@ export default function CompanyProfilePage() {
                 rel="noopener"
                 className="inline-flex items-center gap-2 bg-gold hover:bg-gold-light text-black font-semibold px-8 py-3.5 text-[0.75rem] tracking-[0.15em] uppercase rounded-[2px] transition-colors duration-200 no-underline"
               >
-                Download profile (PDF, 10 MB)
+                Download profile (PDF, 7 MB)
               </a>
               <button
                 onClick={() => openModal('Book a Show', "Tell us your event details and we'll craft the perfect aerial spectacle.")}
@@ -120,7 +121,10 @@ export default function CompanyProfilePage() {
             </div>
           </div>
           <a href={COMPANY_PROFILE_PDF} target="_blank" rel="noopener" className="block">
-            <img
+            <Image
+              priority
+              quality={90}
+              sizes="(min-width: 1240px) 548px, (min-width: 1024px) 46vw, 92vw"
               src="/profile/flybit-dynamics-drone-light-show-company-profile-2026.jpg"
               alt="Cover of the FLYBIT Dynamics drone light show company profile 2026, with a map of India drawn by drones at the Gujarat Police DGP Cup 2026"
               width={1600}
@@ -161,7 +165,9 @@ export default function CompanyProfilePage() {
           <h2 className="font-cormorant text-4xl md:text-5xl font-light mb-10">
             Shows we have <em className="text-gold italic">flown</em>
           </h2>
-          <img
+          <Image
+            quality={90}
+            sizes="(min-width: 1240px) 1144px, 92vw"
             src="/profile/flybit-dynamics-drone-shows-flown-india.jpg"
             alt="Real FLYBIT Dynamics drone show formations: Gujarat Police DGP Cup 2026, Ram Navami at Science City, SciKnow Fest, Khodal Dham, Kesariya Rangratri, Hanuman Jayanti and weddings"
             width={1600}
