@@ -1,4 +1,4 @@
-import { shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { BlogPost } from './types';
 import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
 
@@ -17,11 +17,12 @@ export function buildBlogPostingJsonLd(blog: BlogPost) {
     '@type': 'BlogPosting',
     headline: blog.title,
     description: blog.description,
-    image: [image],
+    image: [absoluteUrl(image)],
     datePublished: blog.date || blog.createdAt,
     dateModified: blog.updatedAt || blog.createdAt,
     author: {
-      '@type': 'Person',
+      // Company bylines ("FLYBIT Dynamics", "FLYBIT Team") are an organisation, not a person.
+      '@type': !blog.author || /flybit/i.test(blog.author) ? 'Organization' : 'Person',
       name: blog.author || 'FLYBIT Dynamics Team',
     },
     publisher: {

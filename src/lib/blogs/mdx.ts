@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import type { BlogPost } from './types';
+import type { BlogPost, BlogPostFaq } from './types';
 import { calculateReadingTime } from '../stories/utils';
 import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
 import { mapFirestoreDoc } from './firestore-mapper';
@@ -51,10 +51,33 @@ export function parseFrontmatter(fileContent: string) {
   return { frontmatter, content };
 }
 
+/**
+ * Take the "## Frequently asked questions" section (### question, then its answer) out of a post,
+ * so it shows in the FAQ box and in the page's FAQ data. It must be the last section of the post.
+ */
+export function splitFaqs(markdown: string): { body: string; faqs: BlogPostFaq[] } {
+  const text = markdown.replace(/\r\n/g, '\n');
+  const start = text.search(/^##\s+Frequently asked questions\s*$/im);
+  if (start === -1) return { body: markdown, faqs: [] };
+
+  const faqs = text
+    .slice(start)
+    .split(/^###\s+/m)
+    .slice(1)
+    .map((part) => {
+      const [question, ...answer] = part.split('\n');
+      return { question: question.trim(), answer: answer.join(' ').replace(/\s+/g, ' ').trim() };
+    })
+    .filter((f) => f.question && f.answer);
+
+  return faqs.length ? { body: text.slice(0, start), faqs } : { body: markdown, faqs: [] };
+}
+
 // Convert markdown to clean, basic HTML elements
 // So that it displays beautifully inside .prose-story
 export function markdownToHtml(markdown: string): string {
-  let html = markdown;
+  // One kind of line ending, or lists in files saved on Windows are missed.
+  let html = markdown.replace(/\r\n/g, '\n');
 
   // Process code blocks (```lang ... ```)
   html = html.replace(/```(\w*)\r?\n([\s\S]*?)\r?\n```/g, (_, lang, code) => {
@@ -67,13 +90,13 @@ export function markdownToHtml(markdown: string): string {
   });
 
   // Process blockquotes (> quote)
-  html = html.replace(/^\s*>\s+(.*)$/gm, '<blockquote>$1</blockquote>');
+  html = html.replace(/^[ \t]*>[ \t]+(.*)$/gm, '<blockquote>$1</blockquote>');
 
   // Process H3 (### Header)
-  html = html.replace(/^\s*###\s+(.*)$/gm, '<h3>$1</h3>');
+  html = html.replace(/^[ \t]*###[ \t]+(.*)$/gm, '<h3>$1</h3>');
 
   // Process H2 (## Header)
-  html = html.replace(/^\s*##\s+(.*)$/gm, '<h2>$1</h2>');
+  html = html.replace(/^[ \t]*##[ \t]+(.*)$/gm, '<h2>$1</h2>');
 
   // Process tables
   html = processMarkdownTables(html);
@@ -132,7 +155,8 @@ export function markdownToHtml(markdown: string): string {
       block.startsWith('<blockquote') ||
       block.startsWith('<ul') ||
       block.startsWith('<ol') ||
-      block.startsWith('<table')
+      block.startsWith('<table') ||
+      block.startsWith('<div')
     ) {
       continue;
     }
@@ -153,6 +177,9 @@ function escapeHtml(text: string): string {
     .replace(/'/g, '&#039;');
 }
 
+// Marks the source lines of a table; blank lines between paragraphs must stay.
+const TABLE_LINE = '\u0000';
+
 function processMarkdownTables(text: string): string {
   const lines = text.split('\n');
   let insideTable = false;
@@ -166,7 +193,7 @@ function processMarkdownTables(text: string): string {
         tableRows = [];
       }
       tableRows.push(line);
-      lines[i] = ''; 
+      lines[i] = TABLE_LINE;
     } else {
       if (insideTable) {
         lines[i - 1] = renderHtmlTable(tableRows);
@@ -178,7 +205,7 @@ function processMarkdownTables(text: string): string {
     lines[lines.length - 1] = renderHtmlTable(tableRows);
   }
 
-  return lines.filter((l) => l !== '').join('\n');
+  return lines.filter((l) => l !== TABLE_LINE).join('\n');
 }
 
 function renderHtmlTable(rows: string[]): string {
@@ -233,7 +260,8 @@ export function getStaticBlogs(): BlogPost[] {
       if (frontmatter.published === false) continue;
 
       const dateStr = frontmatter.date || new Date().toISOString();
-      const contentHtml = markdownToHtml(content);
+      const { body, faqs } = splitFaqs(content);
+      const contentHtml = markdownToHtml(body);
 
       posts.push({
         id: `static-${slug}`,
@@ -253,6 +281,7 @@ export function getStaticBlogs(): BlogPost[] {
         status: 'published',
         views: 0,
         readingTime: calculateReadingTime(contentHtml),
+        faqs,
         createdAt: dateStr,
         updatedAt: dateStr,
       });
