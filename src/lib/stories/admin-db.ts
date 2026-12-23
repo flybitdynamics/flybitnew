@@ -4,6 +4,7 @@ import { getAdminFirestore, isAdminSdkConfigured } from '../firebase/admin-serve
 import { clearContentCache, getContentDocs } from '../firebase/content-cache';
 import { buildStoryMediaKey, isZataConfigured, uploadBufferToZata, type StoryMediaFolder } from '../zata/client';
 import { mapFirestoreDoc, storyToFirestore } from './firestore-mapper';
+import { getLiveStories } from './live-copy';
 import { tidyStory } from './tidy-story';
 import { SEED_STORIES } from './seed';
 import type { ContentStory, ContentStoryInput } from './types';
@@ -42,9 +43,15 @@ export async function listAllStoriesAdminDb(): Promise<ContentStory[]> {
   }
 }
 
+/** When the database gives nothing: the live website's copy if allowed, else the backup texts in code. */
+async function storiesWithoutDatabase(): Promise<ContentStory[]> {
+  const live = await getLiveStories();
+  return live ? withSeedExtras(live.map(tidyStory), true) : publishedSeed();
+}
+
 export async function getPublishedStoriesDb(limitCount?: number): Promise<ContentStory[]> {
   if (!isAdminSdkConfigured()) {
-    const seed = publishedSeed();
+    const seed = await storiesWithoutDatabase();
     return limitCount ? seed.slice(0, limitCount) : seed;
   }
 
@@ -62,7 +69,7 @@ export async function getPublishedStoriesDb(limitCount?: number): Promise<Conten
     /* fall through */
   }
 
-  const seed = publishedSeed();
+  const seed = await storiesWithoutDatabase();
   return limitCount ? seed.slice(0, limitCount) : seed;
 }
 
