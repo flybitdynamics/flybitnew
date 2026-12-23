@@ -1,136 +1,123 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
-import { RelatedLinks, CityDirectory } from '@/components/seo/RichSections';
 import BookingModal from '@/components/BookingModal';
-import Link from 'next/link';
+import RealShows from '@/components/RealShows';
+import QuickPrice from '@/components/seo/QuickPrice';
+import { BookingSteps, CityDirectory, FaqList, RelatedLinks } from '@/components/seo/RichSections';
+import { COMPANY_FACTS, COMPANY_CHECKS, INDIA_FAQS } from '@/lib/seo/india';
+import { GOOGLE_PROFILE_URL } from '@/lib/seo/site';
 
-export interface DroneShowIndiaLandingProps {
-  eyebrow?: string;
-  h1Prefix?: string;
-  h1Highlight: string;
-  intro: string;
-  ctaTitle: string;
-  ctaModalDesc: string;
-}
-
-export default function DroneShowIndiaLanding({
-  eyebrow = 'NATIONWIDE OPERATIONS',
-  h1Prefix = 'Premier',
-  h1Highlight,
-  intro,
-  ctaTitle,
-  ctaModalDesc,
-}: DroneShowIndiaLandingProps) {
-  const [modalOpen, setModalOpen] = useState(false);
-  const [modalTitle, setModalTitle] = useState('');
-  const [modalDesc, setModalDesc] = useState('');
-
-  const openModal = (title: string, description: string) => {
-    setModalTitle(title);
-    setModalDesc(description);
-    setModalOpen(true);
-  };
+/** The page for people looking for a drone show company in India. Only true, checkable facts. */
+export default function DroneShowIndiaLanding() {
+  const [modal, setModal] = useState<{ title: string; description: string } | null>(null);
+  const openModal = (title: string, description: string) => setModal({ title, description });
 
   return (
     <main className="min-h-screen bg-black text-text selection:bg-gold selection:text-black">
       <Navbar onOpenModal={openModal} />
 
-      <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-black border-b border-gold/10">
+      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
         <div
           className="absolute inset-0 pointer-events-none"
-          style={{
-            backgroundImage: `
-              radial-gradient(ellipse 70% 60% at 50% 15%, rgba(201, 168, 76, 0.08) 0%, transparent 60%),
-              linear-gradient(rgba(201, 168, 76, 0.02) 1px, transparent 1px),
-              linear-gradient(90deg, rgba(201, 168, 76, 0.02) 1px, transparent 1px)
-            `,
-            backgroundSize: '100% 100%, 60px 60px, 60px 60px',
-          }}
+          style={{ backgroundImage: 'radial-gradient(ellipse 70% 60% at 50% 15%, rgba(201, 168, 76, 0.1) 0%, transparent 60%)' }}
         />
-
-        <div className="relative z-10 max-w-[1440px] mx-auto px-6 md:px-20 text-center">
-          <div className="text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-6 flex items-center justify-center gap-3 font-sans font-medium">
-            <span className="w-6 h-[1px] bg-gold-dim" />
-            {eyebrow}
-            <span className="w-6 h-[1px] bg-gold-dim" />
-          </div>
-          <h1 className="font-cormorant text-5xl md:text-7xl font-light text-text leading-tight mb-8">
-            {h1Prefix} <em className="text-gold italic">{h1Highlight}</em> Displays
+        <div className="relative z-10 max-w-[1000px] mx-auto px-6 text-center">
+          <h1 className="font-cormorant text-4xl md:text-7xl font-light text-text leading-tight mb-7">
+            Drone Light Show Company <em className="text-gold italic">in India</em>
           </h1>
-          <p className="text-[0.95rem] text-text-muted max-w-[650px] mx-auto leading-[1.8] font-sans">
-            {intro}
+          <p className="text-[1rem] text-text max-w-[660px] mx-auto leading-[1.8] font-sans">
+            FLYBIT Dynamics designs and flies drone light shows across India with its own fleet of 200 drones. Our base is in
+            Ahmedabad, and the crew and drones travel to your venue.
+          </p>
+          <QuickPrice
+            message={"Hi Flybit, I'd like a drone show.\nCity: \nDate: \nOccasion: "}
+            note="100 to 200 drones, with design, permissions and crew"
+          />
+        </div>
+      </section>
+
+      <section className="py-16 border-t border-gold/10 bg-dark-2/10 font-sans" aria-labelledby="at-a-glance">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <h2 id="at-a-glance" className="font-cormorant text-3xl md:text-4xl font-light text-text mb-8">
+            FLYBIT at a glance
+          </h2>
+          <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-12">
+            {COMPANY_FACTS.map((f) => (
+              <div key={f.k} className="grid grid-cols-[110px_1fr] gap-4 py-4 border-t border-gold/15">
+                <dt className="text-[0.92rem] text-gold">{f.k}</dt>
+                <dd className="text-[0.95rem] text-text leading-relaxed">{f.v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <RealShows page="drone-light-show-in-india" heading="Shows we have flown" />
+
+      <section className="py-20 border-t border-gold/10 font-sans">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <h2 className="font-cormorant text-3xl md:text-5xl font-light text-text leading-tight mb-5">
+            How to choose a drone show company
+          </h2>
+          <p className="text-[0.95rem] text-text-muted leading-[1.8] max-w-[760px] mb-12">
+            Ask these questions to every company on your list, including us. The answers tell you more than a showreel.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-14 gap-y-10">
+            {COMPANY_CHECKS.map((c) => (
+              <div key={c.q}>
+                <h3 className="text-text text-[1.1rem] font-medium mb-3">{c.q}</h3>
+                <p className="text-[0.95rem] text-text-muted leading-relaxed mb-3">{c.why}</p>
+                <p className="text-[0.95rem] text-text leading-relaxed">
+                  <span className="text-gold">Our answer: </span>
+                  {c.us}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-12 text-[0.95rem] text-text-muted leading-relaxed">
+            You can also{' '}
+            <a href={GOOGLE_PROFILE_URL} target="_blank" rel="noopener noreferrer" className="text-gold hover:text-gold-light underline underline-offset-4">
+              read our Google reviews
+            </a>{' '}
+            or see the{' '}
+            <Link href="/company-profile" className="text-gold hover:text-gold-light underline underline-offset-4">
+              company profile
+            </Link>
+            .
           </p>
         </div>
       </section>
 
-      <section className="py-20 bg-dark-2/20 font-sans">
-        <div className="max-w-[1440px] mx-auto px-6 md:px-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <div className="text-[0.62rem] tracking-[0.35em] uppercase text-gold mb-4">
-              Regional Operations
-            </div>
-            <h2 className="font-cormorant text-4xl md:text-5xl font-light text-text leading-tight mb-8">
-              Serving Major Cities <em className="text-gold italic">Nationwide</em>
-            </h2>
-            <p className="text-[0.92rem] text-text-muted leading-relaxed mb-6">
-              Our active regional setup enables rapid deployment for drone shows across all major hubs in India, including Jaipur, Udaipur, Ahmedabad, Delhi, and Mumbai.
-            </p>
-            <p className="text-[0.92rem] text-text-muted leading-relaxed">
-              We manage local airspace regulations and secure flight NOCs end-to-end for every region, ensuring the highest standards of safety compliance under DGCA rules.
-            </p>
-          </div>
+      <BookingSteps />
 
-          <div className="border border-gold/15 p-8 rounded bg-black/40 relative overflow-hidden flex flex-col justify-between min-h-[300px]">
-            <span className="text-gold font-bebas text-2xl tracking-[0.1em] uppercase block mb-4">Active Hubs</span>
-            <ul className="space-y-4 text-[0.88rem] text-text-muted">
-              <li><strong>North India:</strong> Delhi NCR airspace clearances, Gurugram, Noida, and regional hubs.</li>
-              <li><strong>West India:</strong> Mumbai metropolitan setups, Ahmedabad, and Gujarat cultural shows.</li>
-              <li><strong>Rajasthan:</strong> Royal destination weddings in Fairmont Jaipur, Udaipur lakesides, and Jodhpur.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <CityDirectory />
+
+      <FaqList faqs={INDIA_FAQS} heading="Booking a drone show in India: common questions" />
 
       <section className="py-20 border-t border-gold/10 bg-dark-3/10 font-sans">
         <div className="max-w-[800px] mx-auto px-6 text-center">
-          <h2 className="font-cormorant text-4xl text-text font-light mb-6">
-            {ctaTitle}
-          </h2>
-          <p className="text-[0.88rem] text-text-muted leading-relaxed mb-10">
-            Submit details for your event location to receive a custom animation storyboard and feasibility estimate.
+          <h2 className="font-cormorant text-3xl md:text-4xl text-text font-light mb-5">Tell us your city and date</h2>
+          <p className="text-[0.95rem] text-text-muted leading-relaxed mb-8">
+            We check the venue and the airspace first, then suggest a design and confirm the price.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <button
-              onClick={() => openModal('Request Show Proposal', ctaModalDesc)}
-              className="bg-gold hover:bg-gold-light text-black font-semibold px-8 py-3.5 text-[0.75rem] tracking-[0.15em] uppercase rounded-[2px] transition-colors duration-200"
-            >
-              Inquire Now
-            </button>
-            <Link
-              href="/pricing"
-              className="border border-text/20 hover:border-gold text-text hover:text-gold px-8 py-3.5 text-[0.75rem] tracking-[0.15em] uppercase rounded-[2px] transition-colors duration-200"
-            >
-              Pricing Guide
-            </Link>
-          </div>
+          <button
+            onClick={() => openModal('Request a Drone Show', 'Tell us your city, venue and date.')}
+            className="bg-gold hover:bg-gold-light text-black font-semibold px-8 py-3.5 text-[0.78rem] tracking-[0.12em] uppercase rounded-[2px] transition-colors"
+          >
+            Request a quote
+          </button>
         </div>
       </section>
-
-      <CityDirectory />
 
       <RelatedLinks />
 
       <Footer onOpenModal={openModal} />
 
-      <BookingModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        title={modalTitle}
-        description={modalDesc}
-      />
+      <BookingModal isOpen={!!modal} onClose={() => setModal(null)} title={modal?.title ?? ''} description={modal?.description ?? ''} />
     </main>
   );
 }

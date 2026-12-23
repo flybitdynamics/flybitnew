@@ -51,6 +51,7 @@ const PICKS: Record<string, (keyof typeof SHOWS)[]> = {
   'drone-show-for-spiritual': ['iskcon', 'namotsav', 'khodiyar', 'amrut'],
   'drone-show-ahmedabad': ['iskcon', 'navratri', 'seva', 'science'],
   'drone-show-for-sports-entertainment': ['dgp', 'navratri', 'ajmer', 'kesariya'],
+  'drone-light-show-in-india': ['wedding', 'iskcon', 'dgp', 'ajmer'],
   pricing: ['wedding', 'iskcon', 'dgp', 'ajmer'],
 };
 

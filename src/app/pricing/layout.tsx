@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: "Drone Show Cost in India 2026: From ₹4 Lakh | FLYBIT",
-  description: "How much does a drone show cost in India? FLYBIT drone shows start from ₹4 lakh for 100 to 200 drones. See what changes the price and get your price on a call.",
+  title: "Drone Show Cost in India 2026–27: From ₹4 Lakh | FLYBIT",
+  description: "See what 100, 150 and 200 drones can draw, and what a wedding, proposal, birthday or corporate drone show costs in your city. From ₹4 lakh, permissions included.",
   keywords: [
     "drone show cost",
     "price of drone show",

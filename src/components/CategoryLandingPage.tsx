@@ -10,6 +10,8 @@ import JsonLd from '@/components/seo/JsonLd';
 import { TextSections, IdeasGrid, DroneTiers, BookingSteps, FaqList, RelatedLinks } from '@/components/seo/RichSections';
 import { OCCASIONS } from '@/lib/seo/occasions';
 import RealShows from '@/components/RealShows';
+import QuickPrice from '@/components/seo/QuickPrice';
+import WeddingPlan from '@/components/seo/WeddingPlan';
 import NameSkyStrip from '@/components/namesky/NameSkyStrip';
 import { breadcrumbJsonLd, faqJsonLd, serviceJsonLd } from '@/lib/seo/site';
 
@@ -47,6 +49,7 @@ export default function CategoryLandingPage({
   ctaText,
   slug,
 }: CategoryLandingPageProps) {
+  const isWedding = slug === 'drone-show-for-wedding';
   const content = slug ? OCCASIONS[slug] : undefined;
   const [modalOpen, setModalOpen] = useState(false);
   const [modalTitle, setModalTitle] = useState('');
@@ -106,11 +109,21 @@ export default function CategoryLandingPage({
             <span className="w-6 h-[1px] bg-gold-dim" />
           </div>
           <h1 className="font-cormorant text-5xl md:text-7xl font-light text-text leading-tight mb-8">
-            Bespoke <em className="text-gold italic">{title}</em>
+            {isWedding ? (
+              <>Wedding Drone Shows <em className="text-gold italic">in India</em></>
+            ) : (
+              <>Bespoke <em className="text-gold italic">{title}</em></>
+            )}
           </h1>
           <p className="text-[0.98rem] text-text-muted max-w-[700px] mx-auto leading-[1.8] font-sans">
             {introText}
           </p>
+          {isWedding && (
+            <QuickPrice
+              message={"Hi Flybit, I'd like a price for a wedding drone show.\nCity: \nVenue: \nWedding date: "}
+              note="Your names, a heart and the date, with design, permissions and crew"
+            />
+          )}
         </div>
       </section>
 
@@ -167,6 +180,8 @@ export default function CategoryLandingPage({
       </section>
 
       {slug && <RealShows page={slug} />}
+
+      {isWedding && <WeddingPlan />}
 
       {content && (
         <>
