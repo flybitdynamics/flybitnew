@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import dynamic from 'next/dynamic';
 import { trackEvent } from '@/components/Analytics';
 import {
   COLOURS, DRONES, LANGUAGES, LETTERS, OCCASIONS, SCENES, START, SYMBOLS,
@@ -9,6 +10,9 @@ import {
 } from './design';
 import { hasEnglish, toHindi } from './hindi';
 import { createSky, type Sky } from './sky';
+
+// downloaded only when someone opens it
+const SkyCameraView = dynamic(() => import('./SkyCameraView'), { ssr: false });
 
 const chip = (on: boolean) =>
   `min-h-[40px] px-3.5 rounded-[2px] border text-[0.8rem] transition-colors ${
@@ -52,6 +56,8 @@ export default function NameSkyTool() {
   const [size, setSize] = useState('');
   const [nudge, setNudge] = useState(false);
   const [note, setNote] = useState('');
+  const [camera, setCamera] = useState(false);
+  const closeCamera = useCallback(() => setCamera(false), []);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const skyRef = useRef<Sky | null>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -72,6 +78,12 @@ export default function NameSkyTool() {
   // A shared design arrives after the #. Read it, then take the names out of the address bar.
   useEffect(() => {
     const open = () => {
+      // flybitdynamics.com/sky lands here
+      if (window.location.hash === '#camera') {
+        setCamera(true);
+        window.history.replaceState(window.history.state, '', window.location.pathname);
+        return;
+      }
       const shared = designFromHash(window.location.hash);
       if (!shared) return;
       setDesign(shared);
@@ -208,6 +220,17 @@ export default function NameSkyTool() {
           />
           <div className="absolute left-3 top-3 text-[0.72rem] text-white/80 bg-black/45 px-2.5 py-1 rounded-[2px]">Design preview</div>
           <div className="mt-2 text-[0.78rem] text-text-muted min-h-[1.4em]">{size}</div>
+          <button
+            type="button"
+            onClick={() => setCamera(true)}
+            className="mt-3 w-full min-h-[52px] px-4 flex items-center justify-center gap-3 border border-gold text-gold hover:bg-gold hover:text-black font-semibold text-[0.95rem] rounded-[2px] transition-colors"
+          >
+            <svg viewBox="0 0 24 24" className="w-5 h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 8h4l2-3h6l2 3h4v11H3z" />
+              <circle cx="12" cy="13" r="3.6" />
+            </svg>
+            See it over my own venue
+          </button>
         </div>
       </div>
 
@@ -232,6 +255,7 @@ export default function NameSkyTool() {
           </p>
         </div>
       </div>
+      {camera && <SkyCameraView design={design} onClose={closeCamera} />}
     </div>
   );
 }

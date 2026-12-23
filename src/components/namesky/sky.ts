@@ -12,7 +12,7 @@ const HOLD = 2600; // ms each picture stays when there are several
 type Ctx = CanvasRenderingContext2D;
 interface Drone { fx: number; fy: number; tx: number; ty: number; from: [number, number, number]; rgb: [number, number, number]; delay: number; tw: number }
 
-function randoms(seed: number) {
+export function randoms(seed: number) {
   return () => {
     seed = (seed * 1664525 + 1013904223) >>> 0;
     return seed / 4294967296;
@@ -194,7 +194,7 @@ function paintCrowd(c: Ctx, w: number, h: number) {
 
 const sprites = new Map<number, HTMLCanvasElement>();
 /** One light: white heart, coloured glow. Drawn once per colour, then copied. */
-function sprite([r, g, b]: [number, number, number]): HTMLCanvasElement {
+export function sprite([r, g, b]: [number, number, number]): HTMLCanvasElement {
   const q = [r, g, b].map((v) => Math.round(Math.min(1, Math.max(0, v)) * 15));
   const key = (q[0] << 8) | (q[1] << 4) | q[2];
   let s = sprites.get(key);
@@ -215,8 +215,8 @@ function sprite([r, g, b]: [number, number, number]): HTMLCanvasElement {
   return s;
 }
 
-const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
-const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+export const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+export const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Drone positions are kept as fractions of the picture, so any size draws the same design. */
 function place(f: Formation, w: number, h: number, middle = 0.345, tall = 0.52): (p: SkyPoint) => [number, number] {

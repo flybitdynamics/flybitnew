@@ -19,7 +19,7 @@ export default function NameSkyStrip({ occasion = 'wedding' }: { occasion?: stri
           <h2 className="font-cormorant text-3xl md:text-[2.6rem] font-light text-text leading-tight">
             See your name <em className="text-gold italic">in the sky</em>
           </h2>
-          <p className="mt-2 text-[0.92rem] text-text-muted leading-relaxed">Type a name and watch up to 200 drones write it in lights. The preview is free.</p>
+          <p className="mt-2 text-[0.92rem] text-text-muted leading-relaxed">Type a name and watch up to 200 drones write it in lights, then see it over your own venue with your phone camera. The preview is free.</p>
         </div>
         <form onSubmit={go} className="flex gap-3">
           <input

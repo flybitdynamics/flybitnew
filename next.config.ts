@@ -89,11 +89,15 @@ const nextConfig: NextConfig = {
       '/drone-light-show-jaipur': '/drone-show-jaipur',
       '/drone-show-for-corporate-events': '/drone-show-for-corporate',
     };
-    return Object.entries(merged).map(([source, destination]) => ({
-      source,
-      destination,
-      permanent: true,
-    }));
+    return [
+      // Short link for visiting cards, QR codes and WhatsApp: opens the camera preview.
+      { source: '/sky', destination: '/name-in-the-sky#camera', permanent: false },
+      ...Object.entries(merged).map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
+    ];
   },
 };
 

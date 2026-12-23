@@ -57,6 +57,9 @@ export default function PrivacyPage() {
             <p>
               We collect information that you submit voluntarily when filling out our booking query forms, including name, email address, telephone contact numbers, proposed show locations, target dates, and flight size preferences.
             </p>
+            <p>
+              The &quot;See it over my own venue&quot; preview uses your camera, motion sensors or a photo only on your own device. Those pictures and clips are not sent to us unless you choose to share them.
+            </p>
           </div>
 
           <div className="space-y-4">

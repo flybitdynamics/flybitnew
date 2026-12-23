@@ -10,7 +10,7 @@ const script = Dancing_Script({ weight: '500', subsets: ['latin'], variable: '--
 export const metadata: Metadata = pageMetadata({
   title: 'See Your Name in the Sky | Free Drone Show Preview | FLYBIT',
   description:
-    'Type your name and watch up to 200 drones write it in the night sky, in English or Hindi. Free preview for weddings, proposals, birthdays and brands.',
+    'Type your name and watch up to 200 drones write it in the night sky, in English or Hindi, then see it over your own venue with your phone camera. Free preview.',
   path: '/name-in-the-sky',
 });
 

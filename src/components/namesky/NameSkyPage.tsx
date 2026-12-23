@@ -28,6 +28,10 @@ const FAQS = [
     answer: 'Drone shows start from ₹4 lakh. The final price depends on your city, venue, date and design, and we confirm it on a call.',
   },
   {
+    question: 'Can I see the drones over my own venue?',
+    answer: 'Yes. Tap "See it over my own venue", allow the camera and point your phone at the sky, or use a photo of the place. You can record a short clip and share it. The camera picture stays on your phone.',
+  },
+  {
     question: 'Will the real show look exactly like this?',
     answer: 'This is a design preview. Our designers rebuild your idea as a full show with movement and music, and check your venue and the flying permissions before the show.',
   },
@@ -49,7 +53,7 @@ export default function NameSkyPage() {
             See your name <em className="text-gold italic">in the sky</em>
           </h1>
           <p className="font-sans text-[0.95rem] text-text-muted leading-relaxed max-w-[620px] mb-8">
-            Type a name and watch up to 200 drones write it in lights, in English or हिन्दी. Like it? Send us the design on WhatsApp.
+            Type a name and watch up to 200 drones write it in lights, in English or हिन्दी. Then see it over your own venue through your phone camera. Like it? Send us the design on WhatsApp.
           </p>
           <NameSkyTool />
         </div>
