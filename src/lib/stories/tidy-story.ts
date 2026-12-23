@@ -1,5 +1,6 @@
 import type { ContentStory } from './types';
 import { withPlainLetters } from './plain-letters';
+import { SEED_STORIES } from './seed';
 
 type Better = { was: string; title: string; metaTitle: string; metaDescription: string };
 
@@ -79,6 +80,10 @@ const BETTER: Record<string, Better> = {
 
 // one spelling for the bride's name, as in the page address
 const jenny = (s: string) => s.replace(/\bJeny\b/g, 'Jenny');
+// a story saved without any text: use the article written for it in seed.ts, if there is one
+const isEmpty = (html: string) => !html.replace(/<[^>]*>|&nbsp;/g, '').trim() && !/<(img|video|iframe)/i.test(html);
+const writtenFor = (s: ContentStory) => (isEmpty(s.content) ? SEED_STORIES.find((x) => x.slug === s.slug) : undefined);
+
 const byline = (author: string) => (/^(admin|flybit team)?$/i.test(author.trim()) ? 'FLYBIT Dynamics' : author);
 
 /** A saved story the way the public website shows it. The saved copy is not changed. */
@@ -86,6 +91,7 @@ export function tidyStory(saved: ContentStory): ContentStory {
   const s = withPlainLetters(saved);
   const title = jenny(s.title).trim();
   const better = BETTER[s.slug];
+  const article = writtenFor(s);
   const use = better && better.was === title ? better : null;
   return {
     ...s,
@@ -93,7 +99,8 @@ export function tidyStory(saved: ContentStory): ContentStory {
     metaTitle: use?.metaTitle ?? jenny(s.metaTitle),
     metaDescription: use?.metaDescription ?? jenny(s.metaDescription),
     shortDescription: jenny(s.shortDescription),
-    content: jenny(s.content),
+    content: jenny(article?.content ?? s.content),
+    readingTime: article?.readingTime ?? s.readingTime,
     seoKeywords: s.seoKeywords.map(jenny),
     tags: s.tags.map(jenny),
     author: byline(s.author),

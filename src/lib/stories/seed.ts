@@ -416,12 +416,13 @@ const BASE_STORIES: ContentStory[] = [
       'Celebrating the launch of AmrutVandana, a book on Pujya Shri Madhavpriyadasji Swami, organized by SGVP — illuminated through a divine drone light show by Flybit Dynamics. The event was graced by the presence of the Hon’ble CM of Gujarat.',
     content: `<h2>A divine book launch</h2>
 <p>SGVP organised Amrut Vandana to celebrate the launch of a book on Pujya Shri Madhavpriyadasji Swami. Saints, devotees and guests gathered for the programme, which was graced by the presence of the Hon'ble Chief Minister of Gujarat. To close the evening, Flybit Dynamics flew a devotional drone light show over the venue.</p>
-<h2>An evening of devotion</h2>
+<h2>What the drones showed</h2>
 <p>The programme began in daylight with the saints arriving, felicitations on stage and the unveiling of Amrut Vandana. As dusk fell, a large audience of devotees filled the seating area, and the drones rose into the evening sky.</p>
 <ul>
-<li>Formations rising into the dusk sky above the venue.</li>
-<li>Devotional scenes drawn in light.</li>
-<li>A finale where the drone show met fireworks over the grounds, "divine stories written in light".</li>
+<li>The <strong>Swaminarayan tilak and chandlo</strong>, a golden U with a red circle at its heart.</li>
+<li><strong>અમૃતવંદના</strong> (Amrut Vandana), the name of the book, written across the sky in Gujarati.</li>
+<li><strong>SGVP</strong>, the name of the organisers, in blue light.</li>
+<li>Fireworks over the grounds and the lit-up building to end the night.</li>
 </ul>
 <h2>Planning a show for a large spiritual gathering</h2>
 <p>Large gatherings need a show that every devotee can see, wherever they sit. We designed the formations to be bold and clear from a distance and timed the sequence with the evening programme, so the show followed the book launch as a natural finale.</p>
