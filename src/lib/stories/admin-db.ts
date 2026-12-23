@@ -4,6 +4,7 @@ import { getAdminFirestore, isAdminSdkConfigured } from '../firebase/admin-serve
 import { clearContentCache, getContentDocs } from '../firebase/content-cache';
 import { buildStoryMediaKey, isZataConfigured, uploadBufferToZata, type StoryMediaFolder } from '../zata/client';
 import { mapFirestoreDoc, storyToFirestore } from './firestore-mapper';
+import { withPlainLetters } from './plain-letters';
 import { SEED_STORIES } from './seed';
 import type { ContentStory, ContentStoryInput } from './types';
 import { calculateReadingTime } from './utils';
@@ -49,7 +50,7 @@ export async function getPublishedStoriesDb(limitCount?: number): Promise<Conten
 
   try {
     const published = (await getContentDocs(FIREBASE_COLLECTION))
-      .map((d) => mapFirestoreDoc(d.id, d.data))
+      .map((d) => withPlainLetters(mapFirestoreDoc(d.id, d.data)))
       .filter((s) => s.status === 'published');
 
     if (published.length > 0) {
