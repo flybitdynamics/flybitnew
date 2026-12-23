@@ -28,7 +28,7 @@ export default function SpecsBar({ onOpenModal }: SpecsBarProps) {
       label: '100% Certified',
       sub: 'Safe & legal operations',
       modalTitle: 'DGCA Approval',
-      modalDesc: 'We hold complete DGCA approvals and clearances for legal, safe, and insured operations pan-India.',
+      modalDesc: 'We hold complete DGCA approvals and clearances for legal and safe operations pan-India.',
     },
     {
       num: '2.5H',
