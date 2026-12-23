@@ -28,7 +28,7 @@ const SHOWS_RAW: ShowItem[] = [
   { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Het & Rucha Wedding', src: '/reelsthumbnail/Het & Rucha Wedding.png', videoUrl: '/stories-web/wedding.mp4' },
   { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Khodiyar Maa Temple, KKV Dham', src: '/reelsthumbnail/khodiyar ma temple ( kkv ).png', videoUrl: '/stories-web/khodiyar-ma-temple-kkv.mp4' },
   { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Namotsav', src: '/reelsthumbnail/namotsav.png', videoUrl: '/stories-web/namotsav.mp4' },
-  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Prateek & Jeny Wedding', src: '/reelsthumbnail/prateek & jenny wedding drones show.png', videoUrl: '/stories-web/prateek-jenny-wedding.mp4' },
+  { tag: 'Wedding Video', cat: 'videos', isVideo: true, name: 'Prateek & Jenny Wedding', src: '/reelsthumbnail/prateek & jenny wedding drones show.png', videoUrl: '/stories-web/prateek-jenny-wedding.mp4' },
   { tag: 'Spiritual Video', cat: 'videos', isVideo: true, name: 'Ram Navmi, Science City', src: '/reelsthumbnail/ram navmi.png', videoUrl: '/stories-web/ram-navmi.mp4' },
   { tag: 'Education Video', cat: 'videos', isVideo: true, name: 'Science City Drone Show', src: '/reelsthumbnail/science city drones show.png', videoUrl: '/stories-web/science-city-drones-show.mp4' },
   { tag: 'Education Video', cat: 'videos', isVideo: true, name: 'SciKnow Fest', src: '/stories/sciknow-fest/thumbnail.png', videoUrl: '/stories-web/sciknow-fest.mp4' },

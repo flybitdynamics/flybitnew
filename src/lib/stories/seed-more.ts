@@ -22,7 +22,7 @@ const tags = (list: string[]) =>
 const base = {
   coverImageUrl: '',
   instagramUrl: '',
-  author: 'FLYBIT Team',
+  author: 'FLYBIT Dynamics',
   readingTime: '3 min',
   featured: false,
   status: 'published' as const,
