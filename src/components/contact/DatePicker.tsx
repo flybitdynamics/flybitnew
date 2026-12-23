@@ -124,7 +124,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
           borderColor: error ? 'rgba(201,168,76,0.5)' : 'rgba(201,168,76,0.1)'
         }}
       >
-        <span className={value ? 'text-text' : 'text-text/40'}>
+        <span className={value ? 'text-text' : 'text-text/60'}>
           {getDisplayDate() || placeholder}
         </span>
         <svg 
@@ -172,7 +172,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
           {/* Weekdays */}
           <div className="grid grid-cols-7 gap-1 text-center mb-2">
             {weekdays.map((day, idx) => (
-              <span key={idx} className="text-[0.7rem] text-text-dim/60 font-semibold tracking-widest">
+              <span key={idx} className="text-[0.7rem] text-text-dim font-semibold tracking-widest">
                 {day}
               </span>
             ))}
@@ -190,7 +190,7 @@ export default function DatePicker({ value, onChange, placeholder = 'Select date
                   onClick={() => handleDayClick(item.dateString)}
                   className={`
                     h-8 w-full text-[0.8rem] rounded-[2px] transition-all duration-150 flex items-center justify-center font-sans cursor-pointer
-                    ${!item.isCurrentMonth ? 'text-text/20 hover:text-text/40' : 'text-text'}
+                    ${!item.isCurrentMonth ? 'text-text/40 hover:text-text/60' : 'text-text'}
                     ${isSelected ? 'bg-gold text-dark font-semibold' : 'hover:bg-gold/15 hover:text-gold'}
                     ${isToday && !isSelected ? 'border border-gold/45 text-gold' : ''}
                   `}

@@ -13,7 +13,7 @@
 
   --color-text: #EDE8DF;
   --color-text-muted: rgb(255 255 255 / 0.9);
-  --color-text-dim: #4a4640;
+  --color-text-dim: #a39c8d; /* quiet text: at least 6.5:1 on every dark panel */
 
   --color-border: rgba(201,168,76,0.12);
   --color-border-hover: rgba(201,168,76,0.3);

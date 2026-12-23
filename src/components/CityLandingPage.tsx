@@ -111,7 +111,7 @@ export default function CityLandingPage({
             <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-transparent to-transparent pointer-events-none lg:from-black/60" />
             <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black to-transparent pointer-events-none" />
             {image.caption && (
-              <span className="absolute bottom-4 right-6 z-10 text-[0.62rem] tracking-[0.08em] text-white/45 font-sans">
+              <span className="absolute bottom-4 right-6 z-10 text-[0.62rem] tracking-[0.08em] text-white/70 font-sans">
                 {image.caption}
               </span>
             )}

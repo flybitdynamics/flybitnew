@@ -29,7 +29,7 @@ export default function NameSkyStrip({ occasion = 'wedding' }: { occasion?: stri
             autoComplete="off"
             aria-label="Name to write in the sky"
             placeholder="Your name"
-            className="min-w-0 flex-1 bg-white/[0.04] border border-white/20 focus:border-gold outline-none rounded-[2px] px-4 text-[16px] text-text placeholder:text-white/35 transition-colors"
+            className="min-w-0 flex-1 bg-white/[0.04] border border-white/20 focus:border-gold outline-none rounded-[2px] px-4 text-[16px] text-text placeholder:text-white/55 transition-colors"
           />
           <button type="submit" className="min-h-[52px] px-6 md:px-9 bg-gold hover:bg-gold-light text-black font-semibold text-[0.88rem] rounded-[2px] transition-colors whitespace-nowrap">
             Light it up

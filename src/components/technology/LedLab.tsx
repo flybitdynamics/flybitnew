@@ -375,7 +375,7 @@ export default function LedLab() {
 
       {/* presets */}
       <div className="mt-3 flex items-center gap-2">
-        <span className="text-[0.5rem] tracking-[0.3em] uppercase text-gold/50 font-sans mr-1">Presets</span>
+        <span className="text-[0.5rem] tracking-[0.3em] uppercase text-gold/80 font-sans mr-1">Presets</span>
         {PRESETS.map((p) => {
           const c = hex(hsv(p.h, p.s, 1));
           return (
@@ -392,7 +392,7 @@ export default function LedLab() {
         })}
       </div>
 
-      <div className="mt-3 text-[0.5rem] tracking-[0.3em] uppercase text-gold/40 font-sans text-center">
+      <div className="mt-3 text-[0.5rem] tracking-[0.3em] uppercase text-gold/80 font-sans text-center">
         Drag the ring · tap the LEDs
       </div>
     </div>

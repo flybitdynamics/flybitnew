@@ -195,7 +195,7 @@ export default function ContactMain() {
                     value={formData.eventType}
                     onChange={(e) => handleInputChange('eventType', e.target.value)}
                     style={{ colorScheme: 'dark' }}
-                    className={`form-input bg-dark-3 border border-gold/10 px-4 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full ${formData.eventType ? 'text-text' : 'text-text/40'}`}
+                    className={`form-input bg-dark-3 border border-gold/10 px-4 py-3.5 font-sans text-[0.85rem] rounded-[2px] outline-none transition-all w-full ${formData.eventType ? 'text-text' : 'text-text/60'}`}
                   >
                     <option value="">Select event type</option>
                     {eventTypes.map((type) => (

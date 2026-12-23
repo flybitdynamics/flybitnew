@@ -153,7 +153,7 @@ export default function NameSkyTool() {
     }
   };
 
-  const input = 'w-full bg-white/[0.04] border border-white/20 focus:border-gold outline-none rounded-[2px] px-4 py-3 text-[16px] text-text placeholder:text-white/35 transition-colors';
+  const input = 'w-full bg-white/[0.04] border border-white/20 focus:border-gold outline-none rounded-[2px] px-4 py-3 text-[16px] text-text placeholder:text-white/55 transition-colors';
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(320px,1fr)] lg:grid-rows-[auto_1fr] gap-x-10 gap-y-6 font-sans">

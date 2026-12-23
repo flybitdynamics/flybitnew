@@ -154,6 +154,7 @@ export default function ShowStudio() {
   const [info, setInfo] = useState<DroneInfo | null>(null);
   const [depth, setDepth] = useState(false);
   const flight = useRef(0); // the latest thing asked to fly
+  const early = useRef(false); // asked to fly before the 3D engine had loaded
   const logoImg = useRef<HTMLImageElement | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
@@ -170,7 +171,7 @@ export default function ShowStudio() {
 
   function fly(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean } = {}) {
     const s = studio.current;
-    if (!s) return;
+    if (!s) { early.current = true; return; }
     const turn = ++flight.current;
     const wait = m === 'name' ? loadLettering(opts.text ?? text, opts.style ?? textStyle, opts.font ?? font) : null;
     if (wait) {
@@ -242,6 +243,14 @@ export default function ShowStudio() {
   useEffect(() => { studio.current?.setBrightness(bright / 100); }, [bright, ready]);
   useEffect(() => { studio.current?.setVenue(venue); }, [venue, ready]);
   useEffect(() => { studio.current?.setView(view); }, [view, ready]);
+
+  /* a visitor who chose something while the engine was still loading: fly it now */
+  useEffect(() => {
+    if (!ready || !early.current) return;
+    early.current = false;
+    if (!demo) fly(mode, count);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the engine arrives
+  }, [ready]);
 
   /* the demo show: steps through formations until the visitor takes over */
   useEffect(() => {
@@ -350,6 +359,7 @@ export default function ShowStudio() {
       setLogoName(name);
       setMode('logo');
       setEffect('brand'); // drones take the logo's own colours
+      if (!studio.current) early.current = true;
       const f = imageFormation(img, count, logoStyle, name);
       studio.current?.setFormation(f);
       setLabel(f.label);
@@ -362,6 +372,7 @@ export default function ShowStudio() {
     logoImg.current = null;
     setLogoName('');
     setEffect('brand');
+    if (!studio.current) early.current = true;
     const f = logoFormation(count, logoStyle);
     studio.current?.setFormation(f);
     setLabel(f.label);
@@ -509,12 +520,12 @@ export default function ShowStudio() {
                 ['North', `${info.north.toFixed(1)} m`],
               ].map(([k, v]) => (
                 <div key={k} className="leading-tight">
-                  <div className="text-[0.46rem] tracking-[0.25em] uppercase text-gold/60 font-sans">{k}</div>
+                  <div className="text-[0.46rem] tracking-[0.25em] uppercase text-gold/85 font-sans">{k}</div>
                   <div className="text-text tabular-nums">{v}</div>
                 </div>
               ))}
               <div className="col-span-2">
-                <div className="flex justify-between text-[0.46rem] tracking-[0.25em] uppercase text-gold/60 font-sans">
+                <div className="flex justify-between text-[0.46rem] tracking-[0.25em] uppercase text-gold/85 font-sans">
                   <span>Battery</span>
                   <span className="text-text font-mono tracking-normal text-[0.6rem]">{Math.round(info.battery)}%</span>
                 </div>
@@ -540,7 +551,7 @@ export default function ShowStudio() {
               ['Min gap', fmt(stats?.gap)],
             ].map(([k, v]) => (
               <div key={k} className="leading-tight">
-                <div className="text-[0.48rem] tracking-[0.08em] @[420px]:tracking-[0.25em] uppercase text-gold/60 font-sans">{k}</div>
+                <div className="text-[0.48rem] tracking-[0.08em] @[420px]:tracking-[0.25em] uppercase text-gold/85 font-sans">{k}</div>
                 <div className="text-text tabular-nums">{v}</div>
               </div>
             ))}
@@ -582,7 +593,7 @@ export default function ShowStudio() {
                 </button>
               ))}
             </div>
-            <div className="hidden @[1100px]:block text-[0.48rem] tracking-[0.3em] uppercase text-gold/50 font-sans">Drag to look · click a drone</div>
+            <div className="hidden @[1100px]:block text-[0.48rem] tracking-[0.3em] uppercase text-gold/80 font-sans">Drag to look · click a drone</div>
           </div>
         </div>
       </div>
