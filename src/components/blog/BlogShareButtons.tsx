@@ -22,6 +22,8 @@ const PATHS = {
 const box = 'flex items-center justify-center w-10 h-10 border border-border/80 hover:border-gold/60 text-text hover:text-gold rounded-[2px] transition-colors bg-transparent cursor-pointer';
 const wide = 'flex items-center gap-2 h-10 px-3.5 border border-border/80 hover:border-gold/60 text-text hover:text-gold rounded-[2px] text-xs font-sans transition-colors cursor-pointer bg-transparent';
 
+const strong = 'min-h-[46px] px-4 bg-gold hover:bg-gold-light text-black font-semibold text-[0.9rem] rounded-[2px] transition-colors cursor-pointer';
+
 const never = () => () => {};
 
 function Outline({ d }: { d: string }) {
@@ -35,6 +37,7 @@ function Outline({ d }: { d: string }) {
 export default function BlogShareButtons({ slug, title, image }: BlogShareButtonsProps) {
   const [copied, setCopied] = useState(false);
   const [note, setNote] = useState('');
+  const [choosing, setChoosing] = useState(false);
   const picture = useRef<Promise<File | null> | null>(null);
   // the phone's (or computer's) own share menu, where the browser has one
   const hasMenu = useSyncExternalStore(never, () => typeof navigator.share === 'function', () => false);
@@ -68,23 +71,40 @@ export default function BlogShareButtons({ slug, title, image }: BlogShareButton
   // started as soon as a finger or mouse reaches the button: a share menu must open soon after the tap
   const prepare = () => (picture.current ??= storyPicture(title, image).catch(() => null));
 
-  // Instagram takes no links from websites. A phone can hand it a picture; the link goes in a sticker.
+  // Instagram lets no website put a link on a story, so a phone gets two choices:
+  // a message, where the link goes along by itself, or a story, with the steps shown first.
   const handleInstagram = async () => {
+    setNote('');
+    if (hasMenu && window.matchMedia('(pointer: coarse)').matches) {
+      setChoosing((open) => !open);
+      return;
+    }
     count('instagram');
     const linkCopied = await copy();
-    const onPhone = window.matchMedia('(pointer: coarse)').matches;
-    const file = onPhone && hasMenu ? await prepare() : null;
-    if (file && navigator.canShare?.({ files: [file] })) {
-      setNote(linkCopied ? 'Link copied. Choose Instagram, then paste the link in a link sticker.' : 'Choose Instagram to share this picture.');
-      try {
-        await navigator.share({ files: [file] });
-        return;
-      } catch (e) {
-        if ((e as Error).name === 'AbortError') return; // the menu was closed
-      }
-    }
-    setNote(linkCopied ? 'Link copied. Paste it in your Instagram story, message or bio.' : `Copy this link for Instagram: ${shareUrl}`);
+    setNote(linkCopied ? 'Link copied. Paste it in an Instagram message, or in a link sticker on your story.' : `Copy this link for Instagram: ${shareUrl}`);
     window.open('https://www.instagram.com/', '_blank', 'noopener');
+  };
+
+  const sendMessage = async () => {
+    try {
+      await navigator.share({ url: shareUrl });
+      count('instagram_message');
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setNote('Sharing did not open here. Use Copy Link instead.');
+    }
+  };
+
+  const addToStory = async () => {
+    const linkCopied = await copy();
+    if (!linkCopied) setNote(`Copy this link for the sticker: ${shareUrl}`);
+    const file = await prepare();
+    try {
+      if (!file || !navigator.canShare?.({ files: [file] })) throw new Error('No picture');
+      await navigator.share({ files: [file] });
+      count('instagram_story');
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') setNote('The picture could not be shared here. Send the link in a message instead.');
+    }
   };
 
   const handleMore = async () => {
@@ -115,7 +135,7 @@ export default function BlogShareButtons({ slug, title, image }: BlogShareButton
           </a>
         ))}
 
-        <button type="button" onPointerDown={prepare} onClick={handleInstagram} className={box} title="Share on Instagram" aria-label="Share on Instagram">
+        <button type="button" onPointerDown={prepare} onClick={handleInstagram} aria-expanded={choosing} className={box} title="Share on Instagram" aria-label="Share on Instagram">
           <Outline d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zM16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM17.500 6.500h.01" />
         </button>
 
@@ -130,6 +150,24 @@ export default function BlogShareButtons({ slug, title, image }: BlogShareButton
           </button>
         )}
       </div>
+      {choosing && (
+        <div className="grid gap-5 sm:grid-cols-2 border border-gold/30 rounded-[3px] p-4 font-sans">
+          <div className="flex flex-col gap-3">
+            <p className="text-[0.95rem] text-text">Send in a message</p>
+            <p className="text-[0.85rem] leading-relaxed text-text-muted">The link goes with it. Choose Instagram, then a friend or a group.</p>
+            <button type="button" onClick={sendMessage} className={strong}>Send the link</button>
+          </div>
+          <div className="flex flex-col gap-3 border-t border-border/40 pt-5 sm:border-t-0 sm:pt-0">
+            <p className="text-[0.95rem] text-text">Add to your story</p>
+            <ol className="list-decimal pl-5 space-y-1 text-[0.85rem] leading-relaxed text-text-muted">
+              <li>Choose Instagram, then Story.</li>
+              <li>Tap the sticker icon at the top, then Link.</li>
+              <li>Paste the link (we copy it for you) and put it under the arrow.</li>
+            </ol>
+            <button type="button" onClick={addToStory} className={strong}>Copy link and open</button>
+          </div>
+        </div>
+      )}
       <p role="status" className={`text-[0.8rem] font-sans text-gold break-words ${note ? '' : 'sr-only'}`}>{note}</p>
     </div>
   );

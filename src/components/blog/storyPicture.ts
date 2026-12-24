@@ -36,15 +36,15 @@ export async function storyPicture(title: string, image: string): Promise<File> 
 
   // Instagram covers the top and bottom of a story with its own buttons
   const logoW = 320;
-  ctx.drawImage(logo, (W - logoW) / 2, 260, logoW, (logoW * logo.naturalHeight) / logo.naturalWidth);
+  ctx.drawImage(logo, (W - logoW) / 2, 220, logoW, (logoW * logo.naturalHeight) / logo.naturalWidth);
 
   if (cover) {
-    const fit = Math.min(W / cover.naturalWidth, 640 / cover.naturalHeight);
+    const fit = Math.min(W / cover.naturalWidth, 600 / cover.naturalHeight);
     const w = cover.naturalWidth * fit;
     const h = cover.naturalHeight * fit;
-    ctx.drawImage(cover, (W - w) / 2, 480 + (640 - h) / 2, w, h);
+    ctx.drawImage(cover, (W - w) / 2, 400 + (600 - h) / 2, w, h);
   }
-  const top = cover ? 1220 : 860;
+  const top = cover ? 1100 : 760;
 
   const heading = document.querySelector('h1');
   const serif = heading ? getComputedStyle(heading).fontFamily : 'Georgia, serif';
@@ -61,7 +61,21 @@ export async function storyPicture(title: string, image: string): Promise<File> 
 
   ctx.fillStyle = '#e0b84f';
   ctx.font = `500 38px ${sans}`;
-  ctx.fillText('Read it on flybitdynamics.com', W / 2, top + lines.length * size * 1.12 + 30);
+  const end = top + lines.length * size * 1.12 + 30;
+  ctx.fillText('Read it on flybitdynamics.com', W / 2, end);
+
+  // an arrow to the free space where the link sticker goes
+  ctx.strokeStyle = '#e0b84f';
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(W / 2, end + 36);
+  ctx.lineTo(W / 2, end + 96);
+  ctx.moveTo(W / 2 - 24, end + 72);
+  ctx.lineTo(W / 2, end + 96);
+  ctx.lineTo(W / 2 + 24, end + 72);
+  ctx.stroke();
 
   const blob = await new Promise<Blob | null>((done) => canvas.toBlob(done, 'image/jpeg', 0.92));
   if (!blob) throw new Error('No picture');
