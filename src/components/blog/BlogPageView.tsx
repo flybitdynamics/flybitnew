@@ -218,7 +218,7 @@ export default function BlogPageView({ blog, relatedBlogs }: BlogPageViewProps) 
             )}
 
             {/* Share buttons added here after tags */}
-            <BlogShareButtons slug={blog.slug} title={blog.title} />
+            <BlogShareButtons slug={blog.slug} title={blog.title} image={blog.image || DEFAULT_BLOG_IMAGE} />
 
             {/* Author box */}
             <AuthorBox
