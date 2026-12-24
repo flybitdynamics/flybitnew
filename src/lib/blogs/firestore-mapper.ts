@@ -38,7 +38,8 @@ export function mapFirestoreDoc(id: string, data: Record<string, unknown>): Blog
     authorImage: toLocalPath(data.authorImage, 'blogs', DEFAULT_LOGO),
     authorBio: String(data.authorBio || ''),
     category: String(data.category || 'Technology'),
-    tags: Array.isArray(data.tags) ? (data.tags as string[]) : [],
+    // some posts were saved with "#DroneShow"; the pages add the # themselves
+    tags: Array.isArray(data.tags) ? [...new Set(data.tags.map((t) => String(t).replace(/^[#\s]+/, '').trim()).filter(Boolean))] : [],
     image: toLocalPath(data.image, 'blogs', DEFAULT_BLOG_IMAGE),
     featured: Boolean(data.featured),
     published: Boolean(data.published),
