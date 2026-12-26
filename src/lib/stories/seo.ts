@@ -1,4 +1,4 @@
-import { absoluteUrl, shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, ORG_ID, shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { ContentStory } from './types';
 import { getCanonicalUrl, getStoryMetaDescription, getStoryMetaTitle } from './utils';
 import { DEFAULT_LOGO, publicAsset } from '@/lib/public-assets';
@@ -21,6 +21,7 @@ export function buildArticleJsonLd(story: ContentStory) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'FLYBIT Dynamics',
       logo: {
         '@type': 'ImageObject',
@@ -50,6 +51,7 @@ export function buildVideoJsonLd(story: ContentStory) {
     contentUrl,
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'FLYBIT Dynamics',
       logo: { '@type': 'ImageObject', url: DEFAULT_LOGO },
     },

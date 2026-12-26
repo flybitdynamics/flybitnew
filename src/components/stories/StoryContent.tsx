@@ -2,6 +2,7 @@
 
 import type { ContentStory } from '@/lib/stories/types';
 import { formatStoryDate } from '@/lib/stories/utils';
+import { storyClosingHtml } from '@/lib/seo/closing-links';
 import Link from 'next/link';
 
 function formatStoryContent(content: string): string {
@@ -67,7 +68,7 @@ export default function StoryContent({ story, showCta = true, compact = false, t
 
       <div
         className="story-article prose-story text-[0.88rem] text-text-muted leading-[1.95] pr-1"
-        dangerouslySetInnerHTML={{ __html: formatStoryContent(story.content) }}
+        dangerouslySetInnerHTML={{ __html: formatStoryContent(story.content) + storyClosingHtml(story.slug, story.content) }}
       />
 
       {(story.tags.length > 0 || story.seoKeywords.length > 0) && (

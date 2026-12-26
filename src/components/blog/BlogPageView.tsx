@@ -15,6 +15,7 @@ import BlogCard from './BlogCard';
 import type { BlogPost } from '@/lib/blogs/types';
 import { formatStoryDate } from '@/lib/stories/utils';
 import { DEFAULT_BLOG_IMAGE } from '@/lib/public-assets';
+import { blogClosingHtml } from '@/lib/seo/closing-links';
 
 function formatBlogContent(content: string): string {
   let formatted = content;
@@ -200,7 +201,7 @@ export default function BlogPageView({ blog, relatedBlogs }: BlogPageViewProps) 
             <div
               className="prose-story font-sans text-[0.92rem] leading-relaxed text-white w-full"
               style={{ width: '100%', maxWidth: '100%' }}
-              dangerouslySetInnerHTML={{ __html: formatBlogContent(blog.content) }}
+              dangerouslySetInnerHTML={{ __html: formatBlogContent(blog.content) + blogClosingHtml(blog.slug, blog.content) }}
             />
 
             {/* Tags badges at bottom */}

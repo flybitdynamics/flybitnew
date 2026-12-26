@@ -1,4 +1,4 @@
-import { absoluteUrl, shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, ORG_ID, shareImage, SITE_NAME } from '@/lib/seo/site';
 import type { BlogPost } from './types';
 import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
 
@@ -27,6 +27,7 @@ export function buildBlogPostingJsonLd(blog: BlogPost) {
     },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: 'FLYBIT Dynamics',
       logo: {
         '@type': 'ImageObject',
