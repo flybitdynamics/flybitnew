@@ -5,6 +5,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { DroneInfo, Effect, Stats, Studio, View } from './engine';
+import { trackEvent } from '@/components/Analytics';
 import { VENUES, type VenueId } from './venues';
 import { FONTS, LINES_MAX, TEXT_MAX, drawingFormation, imageFormation, loadLettering, logoFormation, shapeFormation, textFormation, textLines, type Align, type FontId, type Formation, type LineStyle } from './formations';
 
@@ -33,6 +34,7 @@ const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'sparkle', label: 'Sparkle' },
   { id: 'tricolour', label: 'Tricolour' },
 ];
+const CAMERA = 'M3 8h4l2-3h6l2 3h4v11H3zM15.6 13a3.6 3.6 0 1 1-7.2 0 3.6 3.6 0 0 1 7.2 0z';
 const SWATCHES = ['#c9a84c', '#ffffff', '#00d4ff', '#ff2d9b', '#7b5cff', '#ff3b30', '#22e07a'];
 const ALIGNS: { id: Align; label: string; d: string }[] = [
   { id: 'left', label: 'Left', d: 'M4 6h16M4 12h9M4 18h13' },
@@ -159,6 +161,9 @@ export default function ShowStudio() {
   const [info, setInfo] = useState<DroneInfo | null>(null);
   const [depth, setDepth] = useState(false);
   const [align, setAlign] = useState<Align>('center');
+  const [saving, setSaving] = useState(false);
+  const [saveNote, setSaveNote] = useState('');
+  const noteTimer = useRef(0);
   const flight = useRef(0); // the latest thing asked to fly
   const early = useRef(false); // asked to fly before the 3D engine had loaded
   const logoImg = useRef<HTMLImageElement | null>(null);
@@ -199,6 +204,30 @@ export default function ShowStudio() {
     if (k === 'orbit') setOrbit((o) => !o);
     if (k === 'paths') setPaths((p) => !p);
     if (k === 'full') setFull((v) => !v);
+  };
+
+  /* the view as a high-resolution picture */
+  const save = async () => {
+    if (!studio.current || saving) return;
+    take();
+    setSaving(true);
+    window.clearTimeout(noteTimer.current);
+    setSaveNote('Making your picture…');
+    try {
+      await new Promise((r) => setTimeout(r, 60)); // let the note appear first
+      if (!studio.current) return;
+      const view = studio.current.picture();
+      const { stampPicture, savePicture } = await import('./picture');
+      const done = await savePicture(await stampPicture(view));
+      setSaveNote(done === 'saved' ? `Picture saved to your downloads (${view.width} × ${view.height}).` : '');
+      if (done !== 'closed') trackEvent('studio_picture_save');
+    } catch {
+      setSaveNote('The picture could not be made. Please try again.');
+    } finally {
+      setSaving(false);
+      window.clearTimeout(noteTimer.current);
+      noteTimer.current = window.setTimeout(() => setSaveNote(''), 8000);
+    }
   };
 
   /* user took control: stop the demo */
@@ -480,8 +509,20 @@ export default function ShowStudio() {
               {label || 'Ready for take-off'}
             </div>
             <div className="mt-1 text-[0.55rem] tracking-[0.25em] uppercase text-text-dim">{phaseText}</div>
+            {saveNote && <div className="mt-2 inline-block px-2 py-1 text-[0.68rem] text-gold bg-black/60" aria-hidden="true">{saveNote.startsWith('Picture saved') ? 'Picture saved' : saveNote}</div>}
           </div>
           <div className="pointer-events-auto flex gap-1.5">
+            <button
+              type="button"
+              title="Save a high-resolution picture"
+              aria-label="Save a high-resolution picture"
+              disabled={!ready || saving}
+              onClick={save}
+              className="h-8 min-w-8 px-2 flex items-center justify-center gap-2 border border-gold/70 text-gold bg-black/40 backdrop-blur-sm hover:bg-gold hover:text-black transition-colors disabled:opacity-50"
+            >
+              <Icon d={CAMERA} />
+              <span className="hidden @[660px]:inline text-[0.54rem] tracking-[0.2em] uppercase whitespace-nowrap">Save picture</span>
+            </button>
             {[
               { t: 'Reset view', on: false, d: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5', f: 'reset' },
               { t: orbit ? 'Stop camera drift' : 'Camera drift', on: orbit, d: 'M12 3a9 9 0 1 1-9 9M12 3l-3 3M12 3l3 3', f: 'orbit' },
@@ -904,12 +945,22 @@ export default function ShowStudio() {
           >
             {grounded ? '↑ Take off' : '↓ Land all'}
           </button>
+          <button
+            type="button"
+            disabled={!ready || saving}
+            onClick={save}
+            className="px-5 py-3 flex items-center gap-2 border border-gold/40 text-gold text-[0.62rem] tracking-[0.22em] uppercase hover:bg-gold/10 transition-colors disabled:opacity-50"
+          >
+            <Icon d={CAMERA} />
+            Save picture
+          </button>
           <Link
             href="/contact"
             className="bg-gold hover:bg-gold-light text-black font-medium px-7 py-3 text-[0.65rem] tracking-[0.2em] uppercase rounded-[2px] transition-all duration-200 hover:-translate-y-0.5 inline-block"
           >
             Get custom quote
           </Link>
+          <p aria-live="polite" className="basis-full min-h-[1.2em] text-[0.72rem] text-text-muted">{saveNote}</p>
         </div>
       </div>
 

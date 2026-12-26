@@ -57,6 +57,8 @@ export type Studio = {
   setActive(on: boolean): void;
   resize(): void;
   resetView(): void;
+  /** The view as it is now, drawn again in high resolution. */
+  picture(): HTMLCanvasElement;
   dispose(): void;
 };
 
@@ -93,6 +95,19 @@ function spriteTexture() {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
+}
+
+/** A round dot: enlarged stars and lamps would otherwise be little squares. */
+function dotTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 32;
+  const g = c.getContext('2d')!;
+  const gr = g.createRadialGradient(16, 16, 9, 16, 16, 16);
+  gr.addColorStop(0, 'rgba(255,255,255,1)');
+  gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr;
+  g.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(c);
 }
 
 function ringTexture() {
@@ -684,7 +699,12 @@ export function createStudio(
   const pc = pathGeo.getAttribute('color') as THREE.BufferAttribute;
   const tgt = new THREE.Vector3(), local = new THREE.Vector3(), prev = new THREE.Vector3(), look = new THREE.Vector3();
   const pickedCol = new THREE.Color();
+  let lightScale = 600;
   let statsAt = 0, infoAt = 0, raf = 0, trailK = 0, framed = false;
+
+  function scaleLights(sc: number) {
+    for (const o of [lights, trails, mirror]) (o.material as THREE.ShaderMaterial).uniforms.scale.value = sc;
+  }
 
   function frame() {
     raf = 0;
@@ -793,12 +813,9 @@ export function createStudio(
     // lights grow a little with the camera distance so big formations stay bright
     const camDist = camera.position.distanceTo(center);
     const grow = Math.pow(Math.max(1, camDist / 150), 0.6);
-    const sc = Math.max(460, canvas.clientHeight * 1.1) * grow;
-    (lights.material as THREE.ShaderMaterial).uniforms.scale.value = sc;
-    (trails.material as THREE.ShaderMaterial).uniforms.scale.value = sc;
-    const mu = (mirror.material as THREE.ShaderMaterial).uniforms;
-    mu.scale.value = sc;
-    mu.time.value = t;
+    lightScale = Math.max(460, canvas.clientHeight * 1.1) * grow;
+    scaleLights(lightScale);
+    (mirror.material as THREE.ShaderMaterial).uniforms.time.value = t;
     venue.update(t);
 
     // picked drone: marker and telemetry
@@ -881,6 +898,51 @@ export function createStudio(
       if (on) { clock.getDelta(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf);
     },
     resize,
+    picture() {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      const usual = renderer.getPixelRatio();
+      const long = Math.min(small ? 2560 : 3840, renderer.capabilities.maxTextureSize);
+      const sharp = Math.max(usual, long / Math.max(w, h));
+      const out = document.createElement('canvas');
+      const wasMarked = marker.visible;
+      const dot = dotTexture();
+      const square: THREE.PointsMaterial[] = [];
+      scene.traverse((o) => {
+        const m = (o as THREE.Points).material;
+        if (m instanceof THREE.PointsMaterial && !m.map && !square.includes(m)) square.push(m);
+      });
+      const round = (map: THREE.Texture | null) => square.forEach((m) => { m.map = map; m.needsUpdate = true; });
+      // the small glow picture is made from the big one: averaged, so no light is missed
+      const average = (on: boolean) => [composer.renderTarget1, composer.renderTarget2].forEach((target) => {
+        target.dispose(); // made anew with the new settings
+        target.texture.generateMipmaps = on;
+        target.texture.minFilter = on ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
+      });
+      try {
+        average(true);
+        round(dot);
+        renderer.setPixelRatio(sharp);
+        composer.setPixelRatio(sharp);
+        // the glow is made at its usual size and enlarged, so it looks the same as on screen
+        bloom.setSize(w * usual, h * usual);
+        scaleLights((lightScale * sharp) / usual);
+        marker.visible = false;
+        composer.render();
+        out.width = canvas.width;
+        out.height = canvas.height;
+        out.getContext('2d')!.drawImage(canvas, 0, 0); // before the browser clears the frame
+      } finally {
+        average(false);
+        round(null);
+        dot.dispose();
+        renderer.setPixelRatio(usual);
+        composer.setPixelRatio(usual);
+        scaleLights(lightScale);
+        marker.visible = wasMarked;
+        composer.render();
+      }
+      return out;
+    },
     resetView() { userYaw = 0; userPitch = 0; cam.yaw = 0.35; idleSince = t; },
     dispose() {
       running = false;
