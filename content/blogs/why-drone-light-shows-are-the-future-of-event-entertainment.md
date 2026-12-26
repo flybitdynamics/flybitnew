@@ -144,3 +144,20 @@ Our drone light show services are designed for weddings, corporate events, produ
 With a fleet of up to 200 available drones, customized formations, and end-to-end show planning, we help event organizers bring their ideas to life in the sky. Whether you are planning a wedding, launching a product, or organizing a large celebration, our team can help you explore the possibilities.
 
 Ready to create an unforgettable experience? Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) and connect with FLYBIT Dynamics to plan your next drone light show.
+
+## Frequently asked questions
+
+### What is a drone light show?
+It is a performance in the night sky. Many small drones with LED lights fly together and draw pictures, names, logos and moving scenes.
+
+### Are drone light shows better than fireworks?
+They are different. Fireworks give loud, bright bursts. Drones can draw names, logos and a whole story, without smoke or loud bangs. The right choice depends on your event and venue.
+
+### How long does a drone light show last?
+A typical show is 5 to 10 minutes in the air, matched to music.
+
+### What happens if the weather is bad?
+Drones need suitable weather to fly safely, so strong wind or rain can delay a show. We watch the forecast and discuss a backup time with you while planning.
+
+### How can I book a drone light show in India?
+Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event, city and date. Please contact us 4 to 6 weeks before the event, so there is time for design and permissions.

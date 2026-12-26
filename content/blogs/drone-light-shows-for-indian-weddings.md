@@ -143,3 +143,26 @@ Our team combines synchronized drone technology, creative aerial choreography, a
 Whether you are a couple planning your wedding or an event management company looking for a distinctive entertainment option, FLYBIT Dynamics can help you plan a customized aerial experience.
 
 Make your love story visible in the sky. Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) to explore drone light show services and discuss your wedding requirements.
+
+## Frequently asked questions
+
+### Are drone light shows suitable for Indian weddings?
+Yes. They can be planned for engagements, sangeet nights, receptions and destination weddings, as long as the venue has enough open space and the flight is permitted there.
+
+### Can drones display the bride and groom's names?
+Yes. Drones can draw names, initials, dates, hearts and other designs made for the couple.
+
+### How many drones do we need for a wedding?
+Most shows use 100 to 200 drones. Names, initials and hearts can work with 100, while a detailed love story suits 150 to 200.
+
+### Can the drone show be matched to our wedding music?
+Yes. The movement and the lights can be designed around the song you choose.
+
+### Can you fly at a destination wedding?
+Yes, we travel across India. It depends on the venue, the airspace, the weather and the permissions, so please share the venue details early.
+
+### How early should we book a wedding drone show?
+Please contact us at least 4 to 6 weeks before the wedding, and earlier for destination weddings and busy wedding dates. This leaves time for the design, the venue check and the permissions.
+
+### How much does a wedding drone show cost?
+Our shows start from ₹4 lakh. The final price depends on the drone count, the custom design, the city and the permissions.

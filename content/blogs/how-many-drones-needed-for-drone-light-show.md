@@ -181,3 +181,23 @@ At FLYBIT Dynamics, we combine synchronized drone technology, creative aerial ch
 The best drone show is not necessarily the one with the most drones. It is the one that creates the experience your audience will remember.
 
 Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) to discuss your event and get a customized drone show proposal.
+
+## Frequently asked questions
+
+### Is 100 drones enough for a drone light show?
+Yes. 100 drones can draw clear, simple pictures such as initials, a heart, a symbol or a simple logo. Detailed pictures and moving scenes look better with 150 or 200 drones.
+
+### What is the difference between a 100-drone and a 200-drone show?
+A 200-drone show has twice as many points of light, so the pictures can be larger, more detailed and more complex.
+
+### How many drones are needed for a wedding?
+It depends on what you want to show, the venue and how far away your guests will be. Names, initials and hearts can work with 100 drones, while a longer love story with detailed scenes suits 150 to 200.
+
+### How many drones are needed for a product launch?
+A simple logo or brand reveal needs fewer drones than a detailed, moving picture of the product. We suggest a drone count after we have seen your logo and your idea.
+
+### What drone counts does FLYBIT Dynamics offer?
+Our shows normally use 100, 150 or 200 drones. Our fleet has 200 drones.
+
+### Do more drones cost more?
+Usually, yes. A larger show needs more equipment, transport and planning. Our shows start from ₹4 lakh, and the final price depends on the drone count, the design, the city and the permissions.

@@ -171,3 +171,23 @@ Our services include:
 With an available fleet of up to 200 drones and in-house show planning, we work with businesses and event organizers to develop visual concepts suited to their objectives. Whether you are introducing a new product, celebrating a company milestone, or organizing a major corporate event, our team can help you explore how drone technology can become part of the experience.
 
 Take your brand beyond traditional advertising. Visit [www.flybitdynamics.com](https://www.flybitdynamics.com) and connect with FLYBIT Dynamics to discuss your next corporate drone light show.
+
+## Frequently asked questions
+
+### Can a drone show display our company logo?
+Yes. We can design formations around your logo and brand symbols. How clear it looks depends on the logo, the number of drones and the viewing distance, so simple logos work best.
+
+### Are drone light shows suitable for product launches?
+Yes. A drone show can open the event, reveal the product or close the evening.
+
+### Which corporate events suit a drone show?
+Company anniversaries, award nights, conferences, dealer meets, business summits and customer events are all a good fit, as long as the venue has enough open space and the flight is permitted there.
+
+### How can a drone show help a marketing campaign?
+It gives your guests something to film and share, and it gives your team photos and videos to use on social media, on your website and in your advertising.
+
+### How much does a corporate drone show cost?
+Our shows start from ₹4 lakh. The final price depends on the drone count, the custom design, the city and the permissions.
+
+### How do we book a corporate drone show in India?
+Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event date, city, venue and logo. Please contact us 4 to 6 weeks before the event, so there is time for design and permissions.

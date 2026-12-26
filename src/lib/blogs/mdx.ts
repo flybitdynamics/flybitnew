@@ -272,7 +272,7 @@ export function getStaticBlogs(): BlogPost[] {
         date: dateStr,
         author: frontmatter.author || 'FLYBIT Dynamics',
         authorImage: frontmatter.authorImage || DEFAULT_LOGO,
-        authorBio: frontmatter.authorBio || 'FLYBIT Dynamics team.',
+        authorBio: frontmatter.authorBio || 'FLYBIT Dynamics is a drone light show company based in Ahmedabad. We design and fly shows of 100 to 200 drones across India for weddings, companies, festivals and government events.',
         category: frontmatter.category || 'Technology',
         tags: frontmatter.tags || [],
         image: frontmatter.image || DEFAULT_BLOG_IMAGE,

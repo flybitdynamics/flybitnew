@@ -14,10 +14,6 @@ function sortBlogs(blogs: BlogPost[]): BlogPost[] {
   );
 }
 
-function publishedSeed(): BlogPost[] {
-  return sortBlogs(SEED_BLOGS.filter((b) => b.published || b.status === 'published'));
-}
-
 function isPublished(blog: BlogPost): boolean {
   return blog.status === 'published' || blog.published;
 }
@@ -132,10 +128,8 @@ export const BLOG_MEDIA_FIELD: Record<BlogMediaField, 'image' | 'authorImage'> =
 };
 
 export async function getPublishedBlogsDb(limitCount?: number): Promise<BlogPost[]> {
-  if (!isAdminSdkConfigured()) {
-    const seed = publishedSeed();
-    return limitCount ? seed.slice(0, limitCount) : seed;
-  }
+  // Without the database the posts come from content/blogs and archive.json, as they do on the live site.
+  if (!isAdminSdkConfigured()) return [];
 
   try {
     const published = (await getContentDocs(FIREBASE_BLOGS_COLLECTION))
