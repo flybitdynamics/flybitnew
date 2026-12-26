@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import HeaderLogo from '@/components/HeaderLogo';
 import { publicAsset } from '@/lib/public-assets';
 
 import { EmailLink } from '@/components/EmailAddress';
@@ -17,17 +17,7 @@ export default function Footer({ onOpenModal }: FooterProps) {
     <footer className="bg-dark border-t border-border px-6 md:px-20 py-14 font-sans">
       <div className="footer-grid grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-12 lg:gap-16 mb-10">
         <div className="foot-brand">
-          <a href="#" className="inline-block md:cursor-none">
-            <Image
-              src="/logo.png"
-              alt="FLYBIT Dynamics"
-              width={666}
-              height={276}
-              sizes="200px"
-              className="footer-logo-img"
-              style={{ height: '44px', width: 'auto', objectFit: 'contain', display: 'block' }}
-            />
-          </a>
+          <HeaderLogo href="#" priority={false} />
           <p className="foot-tagline text-[0.82rem] text-white/90 leading-relaxed mt-5 max-w-[260px]">
             India&apos;s premier drone light show company — illuminating celebrations with technology and artistry.
           </p>

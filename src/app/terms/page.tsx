@@ -21,7 +21,7 @@ export default function TermsPage() {
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 overflow-hidden bg-black border-b border-gold/10">
+      <section className="relative pt-36 pb-16 md:pt-40 md:pb-20 overflow-hidden bg-black border-b border-gold/10">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{

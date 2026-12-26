@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { pageMetadata } from '@/lib/seo/site';
 
 export const metadata: Metadata = pageMetadata({
-  title: "About FLYBIT Dynamics | Premium Drone Show Company in India",
+  title: "About FLYBIT Dynamics | The Drone Show Company in India",
   description: "Meet FLYBIT Dynamics, the Ahmedabad drone show company flying custom drone light shows across India, with in-house show design and DGCA compliance.",
   keywords: [
     "premium drone show company in india",

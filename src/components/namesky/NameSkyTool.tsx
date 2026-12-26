@@ -210,7 +210,7 @@ export default function NameSkyTool() {
 
       {/* sky */}
       <div className="lg:col-start-1 lg:row-start-1 lg:row-span-2">
-        <div className="relative lg:sticky lg:top-24">
+        <div className="relative lg:sticky lg:top-28">
           <canvas
             ref={canvasRef}
             role="img"

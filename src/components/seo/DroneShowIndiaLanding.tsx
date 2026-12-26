@@ -20,7 +20,7 @@ export default function DroneShowIndiaLanding() {
     <main className="min-h-screen bg-black text-text selection:bg-gold selection:text-black">
       <Navbar onOpenModal={openModal} />
 
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
+      <section className="relative pt-36 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-black">
         <div
           className="absolute inset-0 pointer-events-none"
           style={{ backgroundImage: 'radial-gradient(ellipse 70% 60% at 50% 15%, rgba(201, 168, 76, 0.1) 0%, transparent 60%)' }}

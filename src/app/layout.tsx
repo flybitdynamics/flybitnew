@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bebas_Neue, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
 import { REPAIR_FILES } from "@/lib/repairFiles";
-import { SITE_URL, SITE_NAME, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, GOOGLE_PROFILE_URL, jsonLdString } from "@/lib/seo/site";
+import { SITE_URL, SITE_NAME, TAGLINE, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, GOOGLE_PROFILE_URL, jsonLdString } from "@/lib/seo/site";
 
 const bebasNeue = Bebas_Neue({
   weight: "400",
@@ -26,7 +26,7 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Best Drone Show Company in India | FLYBIT Dynamics",
-  description: "FLYBIT Dynamics designs and flies drone light shows across India for weddings, corporate launches, festivals and government events. DGCA-compliant. Get a quote.",
+  description: "FLYBIT Dynamics, The Drone Show Company: drone light shows across India for weddings, corporate launches, festivals and government events. Get a quote.",
   applicationName: SITE_NAME,
   keywords: [
     "drone show india",
@@ -94,6 +94,8 @@ export default function RootLayout({
         "@type": "Organization",
         "@id": ORG_ID,
         "name": SITE_NAME,
+        "alternateName": `${SITE_NAME} – ${TAGLINE}`,
+        "slogan": TAGLINE,
         "url": SITE_URL,
         "logo": {
           "@type": "ImageObject",
@@ -132,6 +134,7 @@ export default function RootLayout({
         "@type": "EntertainmentBusiness",
         "@id": BUSINESS_ID,
         "name": SITE_NAME,
+        "slogan": TAGLINE,
         "parentOrganization": { "@id": ORG_ID },
         "image": [OG_IMAGE.url, `${SITE_URL}/logo.png`],
         "logo": `${SITE_URL}/logo.png`,

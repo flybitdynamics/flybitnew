@@ -4,6 +4,8 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.flybitdynamics.com').replace(/\/$/, '');
 export const SITE_NAME = 'FLYBIT Dynamics';
+/** The company line, written the same everywhere: under the logo, in the footer and in the data search engines read. */
+export const TAGLINE = 'The Drone Show Company';
 
 /** Default share image (1200 × 630 JPEG; WhatsApp, Facebook and LinkedIn all show JPEG). */
 export const OG_IMAGE = {

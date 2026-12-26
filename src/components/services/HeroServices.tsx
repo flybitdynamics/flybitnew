@@ -4,7 +4,7 @@ import SkyFormation from './SkyFormation';
 
 export default function HeroServices() {
   return (
-    <section id="hero" className="relative pt-32 pb-16 px-6 md:px-20 overflow-hidden bg-black">
+    <section id="hero" className="relative pt-36 pb-16 px-6 md:px-20 overflow-hidden bg-black">
       {/* Background Radiance */}
       <div 
         className="absolute inset-0 pointer-events-none" 

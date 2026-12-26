@@ -87,7 +87,7 @@ export default function CompanyProfilePage() {
       <Navbar onOpenModal={openModal} />
 
       {/* Hero */}
-      <section className="relative pt-32 pb-16 md:pt-40 md:pb-20 border-b border-gold/10">
+      <section className="relative pt-36 pb-16 md:pt-40 md:pb-20 border-b border-gold/10">
         <div className="max-w-[1240px] mx-auto px-6 md:px-12 grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-6 flex items-center gap-3 font-sans font-medium">

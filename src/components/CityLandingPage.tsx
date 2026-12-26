@@ -93,7 +93,7 @@ export default function CityLandingPage({
       <Navbar onOpenModal={openModal} />
 
       {/* Hero Section */}
-      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-black pt-32 pb-10">
+      <section className="relative min-h-[85vh] flex items-center overflow-hidden bg-black pt-36 pb-10">
         {image && (
           <>
             {/* On wide screens the picture fills the right side, so the drone formation sits beside the heading, not behind it. */}

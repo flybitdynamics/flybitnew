@@ -2,11 +2,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import styles from './HeaderLogo.module.css';
 
-/** Header logo with the platform line, spelled as in the brand guidelines: always "Powered by RĀGHAVA". */
-export default function HeaderLogo() {
+interface HeaderLogoProps {
+  href?: string;
+  /** Load the picture straight away. Off in the footer, which is far below the first screen. */
+  priority?: boolean;
+}
+
+/** Logo with the company line and the platform line, spelled as in the brand guidelines: always "Powered by RĀGHAVA". */
+export default function HeaderLogo({ href = '/', priority = true }: HeaderLogoProps) {
   return (
-    <Link href="/" className={styles.lockup}>
-      <Image src="/logo.png" alt="FLYBIT Dynamics" width={666} height={276} sizes="200px" priority className={styles.logo} />
+    <Link href={href} className={styles.lockup}>
+      <Image src="/logo.png" alt="FLYBIT Dynamics" width={666} height={276} sizes="200px" priority={priority} className={styles.logo} />
+      <span className={styles.tagline}>
+        <span>The</span> <span className={styles.show}>Drone Show</span> <span>Company</span>{' '}
+      </span>
       <span className={styles.trail} aria-hidden="true">
         <span className={styles.line} />
         <span className={styles.light}>

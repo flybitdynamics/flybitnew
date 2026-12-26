@@ -32,8 +32,23 @@
 }
 .logo { display: block; width: var(--logo-w); height: var(--logo-h); }
 
+/* "The Drone Show Company", as wide as the logo, in the site's heading font. */
+.tagline {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-family: var(--font-bebas-neue), 'Arial Narrow', sans-serif;
+  font-size: 13.8px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #fff;
+}
+.tagline > :last-child { margin-right: -0.02em; }
+.show { color: #f5a309; }
+
 /* The path of a small light that flies under the logo and draws the gold line. */
-.trail { position: relative; display: block; height: 1px; margin-top: 6px; }
+.trail { position: relative; display: block; height: 1px; margin-top: 4px; }
 .line {
   position: absolute;
   inset: 0;

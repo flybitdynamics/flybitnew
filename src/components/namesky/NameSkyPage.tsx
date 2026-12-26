@@ -47,7 +47,7 @@ export default function NameSkyPage() {
       <JsonLd data={breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'See Your Name in the Sky', path: '/name-in-the-sky' }])} />
       <Navbar onOpenModal={openModal} />
 
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24">
+      <section className="pt-36 pb-16 md:pb-24">
         <div className="max-w-[1440px] mx-auto px-6 md:px-20">
           <h1 className="font-cormorant text-[2.6rem] md:text-6xl font-light leading-[1.05] mb-3">
             See your name <em className="text-gold italic">in the sky</em>

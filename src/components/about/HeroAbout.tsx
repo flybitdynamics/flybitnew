@@ -63,7 +63,7 @@ export default function HeroAbout({ onOpenModal }: HeroAboutProps) {
         }}
       />
 
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center px-6 md:px-20 pt-36 pb-14 max-w-[1440px] w-full mx-auto">
+      <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-12 items-center px-6 md:px-20 pt-40 pb-14 max-w-[1440px] w-full mx-auto">
         <div className="fade-left transition-all duration-700 ease-out">
           {/* <div className="text-[0.6rem] tracking-[0.45em] uppercase text-gold mb-8 flex items-center gap-4 font-sans">
             <span className="w-[36px] h-[1px] bg-gold-dim" />

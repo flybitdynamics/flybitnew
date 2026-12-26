@@ -4,7 +4,7 @@ import DroneViewer from './drone3d/DroneViewer';
 
 export default function HeroTechnology() {
   return (
-    <section id="hero" className="relative pt-32 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[75vh] flex items-center">
+    <section id="hero" className="relative pt-36 pb-16 px-6 md:px-20 overflow-hidden bg-black min-h-[75vh] flex items-center">
       {/* Background Radiance */}
       <div 
         className="absolute inset-0 pointer-events-none" 
