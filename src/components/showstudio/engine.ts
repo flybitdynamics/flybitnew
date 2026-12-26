@@ -462,7 +462,8 @@ export function createStudio(
   let t = 0;
 
   /** Frames the show. With grow = true (every shape change) the camera keeps where it is and
-      only backs away, slowly, if the new shape would not fit; it never jumps or zooms in. */
+      only backs away, slowly, if the new shape would not fit; it never jumps. It comes closer
+      only for a longer message, whose letters would be too small to read from far off. */
   function fitCamera(grow = false) {
     // with the camera's aim kept still, a shape higher or lower than before needs room on that side
     const top = center.y + size.h / 2, bottom = center.y - size.h / 2;
@@ -474,7 +475,7 @@ export function createStudio(
     const need = grow
       ? Math.max((h * 0.68) / tan, (w * 0.62) / (tan * aspect)) + 12
       : Math.max((h * 0.82) / tan, (w * 0.62) / (tan * aspect)) + 14;
-    if (grow && need <= cam.distTo) return;
+    if (grow && need <= cam.distTo && !(formation?.near && need < cam.distTo * 0.8)) return;
     cam.distTo = need;
     // big formations sit further away: keep the fog behind them
     const fog = scene.fog as THREE.Fog;

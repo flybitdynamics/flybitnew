@@ -31,7 +31,7 @@ export interface Design {
 }
 
 export const PAGE_PATH = '/name-in-the-sky';
-export const MAX_LETTERS = 16;
+export const MAX_LETTERS = 50; // in each text box
 export const DRONES = [100, 150, 200];
 
 interface Occasion {
@@ -251,26 +251,54 @@ const rgbOf = (hex: string): [number, number, number] => [1, 3, 5].map((i) => pa
 /** Letters and vowel signs: in Indian scripts every sign needs its own lights. */
 export const countLetters = (lines: string[]) => lines.join('').replace(/[\s\u094d\u0acd\u200c\u200d]/g, '').length;
 
-/** Two long names together would leave too few drones for each letter. Real shows
-    then fly them one after the other, with the symbol in between. */
-export function inTurns(d: Design): boolean {
+/** Splits a long text at its spaces into the fewest even parts of at most `most` letters. */
+function parts(text: string, most: number): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const size = (from: number, to: number) => countLetters(words.slice(from, to));
+  for (let k = 1; k < words.length; k++) {
+    let best: string[] | null = null, bestTop = Infinity;
+    const cut = (from: number, left: number, done: string[], top: number) => {
+      if (top >= bestTop) return;
+      if (left === 1) {
+        const t = Math.max(top, size(from, words.length));
+        if (t < bestTop) { bestTop = t; best = [...done, words.slice(from).join(' ')]; }
+        return;
+      }
+      for (let i = from + 1; i <= words.length - left + 1; i++) cut(i, left - 1, [...done, words.slice(from, i).join(' ')], Math.max(top, size(from, i)));
+    };
+    cut(0, k, [], 0);
+    if (best && bestTop <= most) return best;
+  }
+  return words;
+}
+
+/** What each picture of the show writes. Long names would leave too few drones for
+    each letter, so they fly one part after the other, as in a real show, with the
+    symbol between the two names or at the end. */
+export function picturesOf(d: Design): { words: string[]; symbol: SymbolId }[] {
   const lines = linesOf(d);
   const each = lines.every(isLatin) ? 11.5 : 13;
-  return lines.length > 1 && d.drones / (countLetters(lines) + (d.symbol === 'none' ? 0 : 2)) < each;
+  if (d.drones / (countLetters(lines) + (d.symbol === 'none' ? 0 : 2)) >= each) return [{ words: lines, symbol: d.symbol }];
+  const text = lines.map((l) => parts(l, d.drones / each));
+  // one word that cannot be split keeps its symbol above it
+  if (text.length === 1 && text[0].length === 1) return [{ words: lines, symbol: d.symbol }];
+  const write = (list: string[] = []) => list.map((w) => ({ words: [w], symbol: 'none' as SymbolId }));
+  return [...write(text[0]), ...(d.symbol === 'none' ? [] : [{ words: [], symbol: d.symbol }]), ...write(text[1])];
 }
 
 /** The pictures the drones make, in order. */
 export async function buildScenes(d: Design): Promise<Formation[]> {
-  const lines = linesOf(d);
-  if (!inTurns(d)) return [await buildFormation(d, lines, d.symbol)];
-  const first = await buildFormation(d, [lines[0]], 'none');
-  const last = await buildFormation(d, [lines[1]], 'none');
-  if (d.symbol === 'none') return [first, last];
-  const middle = await buildFormation(d, [], d.symbol);
-  // a still picture shows the symbol small, between the names: fewer lights give it the same spacing
-  const few = Math.round((d.drones * (first.height + last.height)) / 2 / middle.height);
-  middle.small = await buildFormation(d, [], d.symbol, Math.min(60, Math.max(18, few)));
-  return [first, middle, last];
+  const plan = picturesOf(d);
+  const scenes: Formation[] = [];
+  for (const p of plan) scenes.push(await buildFormation(d, p.words, p.symbol));
+  const at = plan.findIndex((p) => !p.words.length);
+  if (at >= 0) {
+    // a still picture shows the symbol small, between the names: fewer lights give it the same spacing
+    const beside = [scenes[at - 1], scenes[at + 1]].filter(Boolean);
+    const few = Math.round((d.drones * beside.reduce((sum, f) => sum + f.height, 0)) / beside.length / scenes[at].height);
+    scenes[at].small = await buildFormation(d, [], d.symbol, Math.min(60, Math.max(18, few)));
+  }
+  return scenes;
 }
 
 /** All pictures of a show under each other, for a still image. */

@@ -25,7 +25,7 @@ export default function NameSkyStrip({ occasion = 'wedding' }: { occasion?: stri
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
-            maxLength={16}
+            maxLength={50}
             autoComplete="off"
             aria-label="Name to write in the sky"
             placeholder="Your name"

@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import type { DroneInfo, Effect, Stats, Studio, View } from './engine';
 import { VENUES, type VenueId } from './venues';
-import { FONTS, drawingFormation, imageFormation, loadLettering, logoFormation, shapeFormation, textFormation, type FontId, type Formation, type LineStyle } from './formations';
+import { FONTS, LINES_MAX, TEXT_MAX, drawingFormation, imageFormation, loadLettering, logoFormation, shapeFormation, textFormation, textLines, type Align, type FontId, type Formation, type LineStyle } from './formations';
 
 const MAX = 500; // largest fleet the studio shows; keep in step with engine.ts
 const MIN = 50;
@@ -34,6 +34,11 @@ const EFFECTS: { id: Effect; label: string }[] = [
   { id: 'tricolour', label: 'Tricolour' },
 ];
 const SWATCHES = ['#c9a84c', '#ffffff', '#00d4ff', '#ff2d9b', '#7b5cff', '#ff3b30', '#22e07a'];
+const ALIGNS: { id: Align; label: string; d: string }[] = [
+  { id: 'left', label: 'Left', d: 'M4 6h16M4 12h9M4 18h13' },
+  { id: 'center', label: 'Centre', d: 'M4 6h16M7.5 12h9M5.5 18h13' },
+  { id: 'right', label: 'Right', d: 'M4 6h16M11 12h9M7 18h13' },
+];
 const SUGGEST = ['HAPPY DIWALI', 'MARRY ME?', 'WELCOME', 'नमस्ते'];
 
 type Step = { label: string; mode: Mode; shape?: string; text?: string; effect: Effect; a?: string; b?: string };
@@ -153,14 +158,15 @@ export default function ShowStudio() {
   const [view, setView] = useState<View>('orbit');
   const [info, setInfo] = useState<DroneInfo | null>(null);
   const [depth, setDepth] = useState(false);
+  const [align, setAlign] = useState<Align>('center');
   const flight = useRef(0); // the latest thing asked to fly
   const early = useRef(false); // asked to fly before the 3D engine had loaded
   const logoImg = useRef<HTMLImageElement | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
 
   /* build the formation for the current settings */
-  function build(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean } = {}): Formation | null {
-    if (m === 'name') return textFormation(opts.text ?? text, n, opts.style ?? textStyle, opts.font ?? font, opts.depth ?? depth);
+  function build(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean; align?: Align } = {}): Formation | null {
+    if (m === 'name') return textFormation(opts.text ?? text, n, opts.style ?? textStyle, opts.font ?? font, opts.depth ?? depth, opts.align ?? align);
     if (m === 'logo') {
       const st = opts.style ?? logoStyle;
       return logoImg.current ? imageFormation(logoImg.current, n, st, logoName || 'Your logo') : logoFormation(n, st);
@@ -169,7 +175,7 @@ export default function ShowStudio() {
     return drawingFormation(strokes.current, n);
   }
 
-  function fly(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean } = {}) {
+  function fly(m: Mode, n: number, opts: { text?: string; shape?: string; style?: LineStyle; font?: FontId; depth?: boolean; align?: Align } = {}) {
     const s = studio.current;
     if (!s) { early.current = true; return; }
     const turn = ++flight.current;
@@ -379,6 +385,9 @@ export default function ShowStudio() {
     setGrounded(false);
   };
 
+  // drones per letter decide how readable the words are
+  const letters = textLines(text).join('').replace(/\s/g, '').length;
+
   const submitName = (value = text) => {
     take();
     if (!value.trim()) return;
@@ -467,7 +476,7 @@ export default function ShowStudio() {
               </span>
               Live viewport
             </div>
-            <div className="mt-1.5 font-bebas text-[1.05rem] sm:text-[1.3rem] tracking-[0.12em] text-text leading-none">
+            <div className="mt-1.5 pr-3 font-bebas text-[1.05rem] sm:text-[1.3rem] tracking-[0.12em] text-text leading-none line-clamp-2 max-w-[24rem]">
               {label || 'Ready for take-off'}
             </div>
             <div className="mt-1 text-[0.55rem] tracking-[0.25em] uppercase text-text-dim">{phaseText}</div>
@@ -643,19 +652,47 @@ export default function ShowStudio() {
             <div>
               <form
                 onSubmit={(e) => { e.preventDefault(); submitName(); }}
-                className="flex border border-gold/30 focus-within:border-gold transition-colors"
+                className="border border-gold/30 focus-within:border-gold transition-colors"
               >
-                <input
+                <textarea
                   value={text}
-                  onChange={(e) => setText(e.target.value)}
-                  maxLength={24}
-                  placeholder="Type a name or message"
+                  onChange={(e) => {
+                    // no more lines than the drones can fly
+                    const rows = e.target.value.split('\n');
+                    setText(rows.length > LINES_MAX ? [...rows.slice(0, LINES_MAX - 1), rows.slice(LINES_MAX - 1).join(' ')].join('\n') : e.target.value);
+                  }}
+                  onKeyDown={(e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); submitName(); } }}
+                  maxLength={TEXT_MAX}
+                  rows={Math.min(LINES_MAX, Math.max(3, text.split('\n').length))}
+                  placeholder={'Type a name or message\nPress Enter for a new line'}
                   aria-label="Name or message for the drones"
-                  className="flex-1 min-w-0 bg-transparent px-3 py-3 text-[0.95rem] text-text placeholder:text-text-dim outline-none"
+                  className="block w-full resize-none bg-transparent px-3 py-3 text-[1rem] leading-relaxed text-text placeholder:text-text-dim outline-none"
+                  style={{ textAlign: align }}
                 />
-                <button type="submit" className="px-4 bg-gold text-black text-[0.6rem] tracking-[0.25em] uppercase hover:bg-gold-light transition-colors">
-                  Fly it
-                </button>
+                <div className="flex items-stretch border-t border-gold/15">
+                  <div className="flex" role="radiogroup" aria-label="Text alignment">
+                    {ALIGNS.map((a) => (
+                      <button
+                        key={a.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={align === a.id}
+                        aria-label={`${a.label} align`}
+                        title={`${a.label} align`}
+                        onClick={() => { take(); setAlign(a.id); if (text.trim()) fly('name', count, { align: a.id }); }}
+                        className={`w-11 h-11 flex items-center justify-center border-r border-gold/15 transition-colors ${
+                          align === a.id ? 'text-gold bg-gold/10' : 'text-text-muted hover:text-gold'
+                        }`}
+                      >
+                        <Icon d={a.d} />
+                      </button>
+                    ))}
+                  </div>
+                  <span className="flex-1 self-center px-2 text-right font-mono text-[0.62rem] text-text-dim tabular-nums">{text.length}/{TEXT_MAX}</span>
+                  <button type="submit" className="px-5 bg-gold text-black text-[0.6rem] tracking-[0.25em] uppercase hover:bg-gold-light transition-colors">
+                    Fly it
+                  </button>
+                </div>
               </form>
               <div className="mt-3 flex flex-wrap gap-1.5">
                 {SUGGEST.map((s) => (
@@ -708,7 +745,8 @@ export default function ShowStudio() {
                   <span className={`absolute top-0.5 w-3 h-3 rounded-full bg-black transition-all ${depth ? 'left-[18px]' : 'left-0.5'}`} />
                 </span>
               </button>
-              <p className="mt-3 text-[0.68rem] text-text-dim leading-relaxed">Any language, up to 24 characters. Long messages split onto two lines.</p>
+              <p className="mt-3 text-[0.68rem] text-text-dim leading-relaxed">Any language, up to {TEXT_MAX} characters and {LINES_MAX} lines. Press Enter for a new line.
+                {letters > 0 && count / letters < (depth ? 24 : 12) && <span className="text-gold"> {count < MAX || depth ? `For clearer letters, ${count < MAX ? 'add drones' : 'turn off 3D depth'} or use fewer words.` : 'Fewer words will give clearer letters.'}</span>}</p>
             </div>
           )}
           {mode === 'logo' && (

@@ -16,6 +16,7 @@ export type Formation = {
   spin?: number; // rad/s about the vertical axis
   roll?: number; // rad/s turning in its own plane (a wheel)
   sway?: boolean; // turns gently left and right to show its depth
+  near?: boolean; // small letters: the camera may come closer
   wave?: boolean; // flag-style ripple
   chakra?: number; // the Indian flag: radius of the blue wheel in the middle
 };
@@ -242,41 +243,70 @@ export function loadLettering(text: string, style: LineStyle, font: FontId): Pro
   return Promise.race([document.fonts.load(css, text).catch(() => []), new Promise((r) => setTimeout(r, 4000))]);
 }
 
-/** A name or message. Single line flies the centre line of each stroke (one
-    drone wide, like a pen line); double line flies the letter outlines; fill
-    fills the letters. */
-export function textFormation(text: string, n: number, style: LineStyle = 'fill', font: FontId = 'bold', depth = false): Formation {
-  const clean = text.trim().slice(0, 24) || 'FLYBIT';
-  // two lines when long
-  let lines = [clean];
-  if (clean.length > 10 && clean.includes(' ')) {
-    const words = clean.split(/\s+/);
-    let best = 1, bestDiff = Infinity;
-    for (let i = 1; i < words.length; i++) {
-      const a = words.slice(0, i).join(' ').length, b = words.slice(i).join(' ').length;
-      if (Math.abs(a - b) < bestDiff) { bestDiff = Math.abs(a - b); best = i; }
+export type Align = 'left' | 'center' | 'right';
+export const TEXT_MAX = 100; // characters in a message
+export const LINES_MAX = 6;
+
+/** The lines a message flies on. Lines typed by the visitor are kept; a long
+    message typed without line breaks is split at spaces into even lines. */
+export function textLines(text: string): string[] {
+  const typed = text.slice(0, TEXT_MAX).split(/\r?\n/).map((l) => l.trim().replace(/\s+/g, ' ')).filter(Boolean);
+  if (typed.length > 1) return [...typed.slice(0, LINES_MAX - 1), ...(typed.length >= LINES_MAX ? [typed.slice(LINES_MAX - 1).join(' ')] : [])];
+  const one = typed[0] ?? '';
+  const words = one.split(' ');
+  const want = Math.min(words.length, one.length <= 10 ? 1 : one.length <= 24 ? 2 : one.length <= 45 ? 3 : one.length <= 70 ? 4 : 5);
+  if (want < 2) return one ? [one] : [];
+  // the split whose lines are closest to equal length
+  let best: string[] = [one], bestCost = Infinity;
+  const split = (from: number, left: number, done: string[], cost: number) => {
+    if (cost >= bestCost) return;
+    if (left === 1) {
+      const last = words.slice(from).join(' ');
+      const c = cost + last.length ** 2;
+      if (c < bestCost) { bestCost = c; best = [...done, last]; }
+      return;
     }
-    lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-  }
-  const W = 1000, H = lines.length > 1 ? 460 : 260;
+    for (let i = from + 1; i <= words.length - left + 1; i++) {
+      const l = words.slice(from, i).join(' ');
+      split(i, left - 1, [...done, l], cost + l.length ** 2);
+    }
+  };
+  split(0, want, [], 0);
+  return best;
+}
+
+/** A name or message, on one or more lines. Single line flies the centre line
+    of each stroke (one drone wide, like a pen line); double line flies the
+    letter outlines; fill fills the letters. */
+export function textFormation(text: string, n: number, style: LineStyle = 'fill', font: FontId = 'bold', depth = false, align: Align = 'center'): Formation {
+  const typed = textLines(text);
+  const lines = typed.length ? typed : ['FLYBIT'];
+  const clean = lines.join(' ');
   const longest = Math.max(...lines.map((l) => l.length));
   const css = fontCss(clean, style, font);
   // signs above and below Hindi letters need room between two lines
   const tall = lines.length > 1 && isHindi(clean);
+  const W = 1000;
+  // the largest lettering that fits the width
+  const pen = document.createElement('canvas').getContext('2d')!;
+  let fs = tall ? 150 : 180;
+  pen.font = css(fs);
+  const widest = Math.max(...lines.map((l) => pen.measureText(l).width));
+  fs = Math.min(fs, (fs * (W - 60)) / widest);
+  const lh = fs * (tall ? 1.4 : 1.15);
+  const H = Math.ceil(Math.max(lines.length > 1 ? 460 : 260, (lines.length - 1) * lh + fs * 1.5));
   const raster = rasterize(W, H, (ctx) => {
     ctx.fillStyle = '#fff';
-    ctx.textAlign = 'center';
+    ctx.textAlign = align;
     ctx.textBaseline = 'middle';
-    let fs = tall ? 150 : 180;
     ctx.font = css(fs);
-    const widest = Math.max(...lines.map((l) => ctx.measureText(l).width));
-    fs = Math.min(fs, (fs * (W - 60)) / widest);
-    ctx.font = css(fs);
-    const lh = fs * (tall ? 1.4 : 1.15);
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, H / 2 + (i - (lines.length - 1) / 2) * lh));
+    const block = Math.min(W - 60, Math.max(...lines.map((l) => ctx.measureText(l).width)));
+    const x = align === 'left' ? (W - block) / 2 : align === 'right' ? (W + block) / 2 : W / 2;
+    lines.forEach((l, i) => ctx.fillText(l, x, H / 2 + (i - (lines.length - 1) / 2) * lh));
   });
   const widthM = Math.min(90, 26 + longest * 7);
-  if (!depth) return { id: 'text', label: `“${clean}”`, pts: sampleRaster(raster, n, style, widthM, 'centre') };
+  const near = clean.length > 10;
+  if (!depth) return { id: 'text', label: `“${clean}”`, near, pts: sampleRaster(raster, n, style, widthM, 'centre') };
   // 3D: the same lettering repeated in layers one behind the other, back layers dimmer,
   // so from the front each drone hides the ones behind it and turning shows the depth
   const layers = n >= 150 ? 3 : 2;
@@ -303,7 +333,7 @@ export function textFormation(text: string, n: number, style: LineStyle = 'fill'
     const k = 1 - L * 0.3;
     for (let i = 0; i < backN && i < spine.length; i++) pts.push({ ...spine[i], z: z0 - dz * L, dim: k });
   }
-  return { id: 'text3d', label: `“${clean}” in 3D`, pts, sway: true };
+  return { id: 'text3d', label: `“${clean}” in 3D`, near, pts, sway: true };
 }
 
 export function logoFormation(n: number, style: LineStyle = 'fill'): Formation {

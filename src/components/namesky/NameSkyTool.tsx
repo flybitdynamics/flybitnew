@@ -5,7 +5,7 @@ import dynamic from 'next/dynamic';
 import { trackEvent } from '@/components/Analytics';
 import {
   COLOURS, DRONES, LANGUAGES, LETTERS, OCCASIONS, SCENES, START, SYMBOLS,
-  buildScenes, cleanText, countLetters, designFromHash, inTurns, isHindi, isLatin, linesOf, occasionOf, whatsAppUrl,
+  buildScenes, cleanText, countLetters, designFromHash, isHindi, isLatin, linesOf, occasionOf, picturesOf, whatsAppUrl,
   type Design, type OccasionId,
 } from './design';
 import { hasEnglish, toHindi } from './hindi';
@@ -65,8 +65,7 @@ export default function NameSkyTool() {
   const occasion = occasionOf(design);
   const lines = linesOf(design);
   const typed = design.a.trim() !== '';
-  const turns = inTurns(design);
-  const perLetter = design.drones / Math.max(...(turns ? lines.map((l) => countLetters([l])) : [countLetters(lines)]));
+  const perLetter = design.drones / Math.max(...picturesOf(design).map((p) => countLetters(p.words)));
   const set = (part: Partial<Design>) => setDesign((d) => ({ ...d, ...part }));
 
   useEffect(() => {
@@ -173,7 +172,7 @@ export default function NameSkyTool() {
       <div className="lg:col-start-2 space-y-5">
         <Choice label="What is it for?" value={design.occasion} options={OCCASIONS} onPick={pickOccasion} />
         <Choice label="Write it in" value={design.language} options={LANGUAGES} onPick={(language) => set({ language })} />
-        <div className="grid grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-3">
+        <div className="grid gap-3">
           <label className="block">
             <span className="block text-[0.78rem] text-text-muted mb-2">{occasion.a}</span>
             <input
