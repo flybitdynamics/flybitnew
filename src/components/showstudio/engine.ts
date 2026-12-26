@@ -912,19 +912,16 @@ export function createStudio(
         if (m instanceof THREE.PointsMaterial && !m.map && !square.includes(m)) square.push(m);
       });
       const round = (map: THREE.Texture | null) => square.forEach((m) => { m.map = map; m.needsUpdate = true; });
-      // the small glow picture is made from the big one: averaged, so no light is missed
-      const average = (on: boolean) => [composer.renderTarget1, composer.renderTarget2].forEach((target) => {
-        target.dispose(); // made anew with the new settings
-        target.texture.generateMipmaps = on;
-        target.texture.minFilter = on ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter;
-      });
+      // every light passes the glow filter at full size, so all glow alike; the finest glow
+      // layers are left out and the wider ones used, so the glow is as wide as on screen
+      const factors = bloom.compositeMaterial.uniforms.bloomFactors;
+      const usualFactors = factors.value as number[];
+      const skip = Math.min(2, Math.max(0, Math.round(Math.log2(sharp / usual))));
       try {
-        average(true);
+        factors.value = usualFactors.map((_, i) => (i < skip ? 0 : usualFactors[i - skip]));
         round(dot);
         renderer.setPixelRatio(sharp);
         composer.setPixelRatio(sharp);
-        // the glow is made at its usual size and enlarged, so it looks the same as on screen
-        bloom.setSize(w * usual, h * usual);
         scaleLights((lightScale * sharp) / usual);
         marker.visible = false;
         composer.render();
@@ -932,7 +929,7 @@ export function createStudio(
         out.height = canvas.height;
         out.getContext('2d')!.drawImage(canvas, 0, 0); // before the browser clears the frame
       } finally {
-        average(false);
+        factors.value = usualFactors;
         round(null);
         dot.dispose();
         renderer.setPixelRatio(usual);
