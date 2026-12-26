@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Bebas_Neue, Cormorant_Garamond, DM_Sans } from "next/font/google";
 import "./globals.css";
+import { REPAIR_FILES } from "@/lib/repairFiles";
 import { SITE_URL, SITE_NAME, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, GOOGLE_PROFILE_URL, jsonLdString } from "@/lib/seo/site";
 
 const bebasNeue = Bebas_Neue({
@@ -155,6 +156,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: REPAIR_FILES }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdString(schemaData) }}
