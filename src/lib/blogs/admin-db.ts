@@ -4,6 +4,7 @@ import { getAdminFirestore, isAdminSdkConfigured } from '../firebase/admin-serve
 import { clearContentCache, getContentDocs } from '../firebase/content-cache';
 import { buildBlogMediaKey, isZataConfigured, uploadBufferToZata, type BlogMediaField } from '../zata/client';
 import { mapFirestoreDoc, blogToFirestore } from './firestore-mapper';
+import { tidyBlog } from './tidy-blog';
 import { SEED_BLOGS } from './seed';
 import type { BlogPost, BlogPostInput } from './types';
 import { calculateReadingTime } from '../stories/utils';
@@ -133,7 +134,7 @@ export async function getPublishedBlogsDb(limitCount?: number): Promise<BlogPost
 
   try {
     const published = (await getContentDocs(FIREBASE_BLOGS_COLLECTION))
-      .map((d) => mapFirestoreDoc(d.id, d.data))
+      .map((d) => tidyBlog(mapFirestoreDoc(d.id, d.data)))
       .filter(isPublished);
 
     if (published.length > 0) {
