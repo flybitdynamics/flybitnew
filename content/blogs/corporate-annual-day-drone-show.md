@@ -116,6 +116,10 @@ Our shows start from ₹4 lakh, with 100 to 200 drones. The price depends on the
 
 You can see what is included on our [pricing page](/pricing), and more formats on our [corporate drone show page](/drone-show-for-corporate).
 
+## Planning your annual day?
+
+Send us your **date, city, venue and logo** through our [contact page](/contact). We will check the venue first, then tell you what is possible and what it will cost. If you are still choosing between two venues, send both, and we will tell you which one suits a drone show better.
+
 ## Frequently asked questions
 
 ### How early should we book a drone show for an annual day?
@@ -133,7 +137,3 @@ One or two short names can work if they are final before the design is approved.
 ### Can we use the video afterwards?
 
 Plan for it. Put one camera on a tripod for the full show and another on the audience. The clips are useful for internal messages, hiring posts and next year's invitation.
-
-## Planning your annual day?
-
-Send us your **date, city, venue and logo** through our [contact page](/contact). We will check the venue first, then tell you what is possible and what it will cost. If you are still choosing between two venues, send both, and we will tell you which one suits a drone show better.
