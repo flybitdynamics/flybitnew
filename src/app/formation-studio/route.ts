@@ -6,11 +6,15 @@ export const dynamic = 'force-dynamic';
 export async function GET(request: Request) {
   if (await hasStudioSession()) {
     const studio = (await studioFile('index.html')).toString('utf8');
-    // small sign-out control on top of the studio page
-    const signOut = `<form method="post" action="${STUDIO_PATH}/logout" style="position:fixed;right:12px;bottom:44px;z-index:50;margin:0">
-  <button type="submit" style="background:rgba(18,24,41,.9);color:#e6eaf5;border:1px solid #26304d;border-radius:7px;padding:6px 10px;font:12px system-ui;cursor:pointer">Sign out</button>
+    // Sign-out sits beside the title in the side panel, so it never covers the drawing or the show track.
+    const title = '<h1>Drone Formation Studio</h1>';
+    const signOut = `<form method="post" action="${STUDIO_PATH}/logout" style="margin:0;flex:none">
+  <button type="submit" style="background:transparent;color:#8b95b3;border:1px solid #26304d;border-radius:7px;padding:4px 9px;font:12px system-ui;cursor:pointer">Sign out</button>
 </form>`;
-    return html(studio.replace('</body>', `${signOut}\n</body>`));
+    if (studio.includes(title)) {
+      return html(studio.replace(title, `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${title}${signOut}</div>`));
+    }
+    return html(studio.replace('</body>', `<div style="position:fixed;left:12px;bottom:12px;z-index:50">${signOut}</div>\n</body>`));
   }
 
   const failed = new URL(request.url).searchParams.has('error');

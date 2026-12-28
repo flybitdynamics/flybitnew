@@ -94,6 +94,11 @@
   .inset { width: 220px; height: 132px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
     background: #050a18; cursor: pointer; position: relative; box-shadow: 0 10px 28px rgba(0,0,0,.4); }
   .inset:hover { border-color: var(--accent); }
+  .stage.short .inset { width: 150px; height: 90px; }
+  .stage.short .insets { gap: 6px; }
+  .stage.short #hud { padding: 6px 10px; }
+  .stage.short #hud .big { font-size: 18px; }
+  .stage.short #hud .addBtn { margin-top: 6px; padding: 4px; }
   .inset canvas { width: 100%; height: 100%; display: block; }
   .inset span { position: absolute; left: 7px; top: 6px; font-size: 10px; letter-spacing: .7px; text-transform: uppercase;
     color: var(--text); background: rgba(8,12,24,.78); border-radius: 4px; padding: 2px 6px; pointer-events: none; }
@@ -145,11 +150,18 @@
   #hud .alertRow { margin-top: 6px; padding: 5px 7px; border-radius: 6px; background: rgba(255,93,108,.16); color: #ffd9dd; font-size: 12px; }
   .hint { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-size: 12px; }
   @media (max-width: 820px) {
-    .app { grid-template-columns: 1fr; grid-template-rows: auto 70vh; height: auto; }
+    /* Phones: the info box, buttons and small views stack around the sky instead of covering it */
+    .app { grid-template-columns: 1fr; grid-template-rows: auto auto; height: auto; }
     aside { border-right: 0; border-bottom: 1px solid var(--line); }
-    main { height: 70vh; }
-    .insets { flex-direction: row; right: 8px; left: 8px; bottom: 28px; }
-    .inset { width: auto; flex: 1; height: 92px; }
+    main { height: auto; overflow: visible; }
+    .stage { display: flex; flex-direction: column; flex: none; }
+    .toolbar { position: static; order: 1; max-width: none; justify-content: flex-start; padding: 8px 8px 0; }
+    #hud, #playBadge { position: static; order: 2; max-width: none; margin: 8px 8px 0; }
+    #sky { order: 3; flex: none; height: 62vh; margin-top: 8px; }
+    .hint { position: static; order: 4; padding: 6px 8px 0; }
+    .insets { position: static; order: 5; flex-direction: row; padding: 8px; }
+    .inset, .stage.short .inset { width: auto; flex: 1; height: 110px; }
+    #track { max-height: none; }
   }
 </style>
 </head>
@@ -183,7 +195,7 @@
           <option value="dark">Dark dots on light</option>
         </select></label>
       <label class="f"><span>Dot sensitivity <em id="dotSensVal" style="color:var(--muted);font-style:normal">50</em></span><input type="range" id="dotSens" min="0" max="100" value="50"></label>
-      <label class="check"><input type="checkbox" id="dotsMain" checked> Ignore dots outside the main group (ground lights, glare, phones)</label>
+      <label class="check"><input type="checkbox" id="dotsMain" checked> Ignore lights away from the picture (ground lights, glare, phones)</label>
       <label class="check"><input type="checkbox" id="dotColours" checked> Give each drone its dot's colour</label>
       <div class="small">Uses the <b>Number of drones</b> below: fewer than the dots → spread evenly over them; more → every dot is used.</div>
     </div>
@@ -275,10 +287,10 @@
       <button id="pngBtn" disabled>Save PNG</button>
     </div>
     <div class="row2" style="margin-top:8px">
-      <button id="fbxBtn" disabled title="Binary FBX: one vertex per drone, opens in Blender, Maya, Unity…">Export FBX (3D)</button>
+      <button id="fbxBtn" disabled title="Binary FBX: one vertex per drone, joined by edges along the drawn lines. Opens in Blender, Maya, Unity…">Export FBX (3D)</button>
       <button id="plyBtn" disabled title="Point cloud with each drone's colour — File › Import › Stanford PLY in Blender">Export PLY (colours)</button>
     </div>
-    <div class="small" style="margin-top:6px">FBX/PLY: 1 vertex = 1 drone, in metres. Origin is on the ground under the centre of the area; height = real altitude.</div>
+    <div class="small" style="margin-top:6px">FBX/PLY: 1 vertex = 1 drone, in metres. FBX also joins the drones with edges along the drawn lines (Image and Text tabs). Origin is on the ground under the centre of the area; height = real altitude.</div>
   </aside>
 
   <main>
@@ -937,10 +949,32 @@ function detectDots(img, p) {
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) for (const j of grid.get(key(gx + dx, gy + dy)) || [])
         if (j > i && Math.hypot(dots[j].x - q.x, dots[j].y - q.y) <= link) parent[find(i)] = find(j);
     });
-    const size = new Map(); dots.forEach((_, i) => size.set(find(i), (size.get(find(i)) || 0) + 1));
-    let best = -1, bestN = 0; for (const [r, n] of size) if (n > bestN) { bestN = n; best = r; }
-    removed = removed.concat(dots.filter((_, i) => find(i) !== best));
-    dots = dots.filter((_, i) => find(i) === best);
+    // A picture is often several separate parts (letters, a logo beside text, an eye inside a face).
+    // Start from the largest group and keep every group close to one already kept; only groups
+    // far away from the picture (ground lights, phones) are dropped.
+    const groups = new Map();
+    dots.forEach((q, i) => {
+      const r = find(i);
+      let g = groups.get(r);
+      if (!g) groups.set(r, g = { n: 0, x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity, keep: false });
+      g.n++; g.x0 = Math.min(g.x0, q.x); g.x1 = Math.max(g.x1, q.x); g.y0 = Math.min(g.y0, q.y); g.y1 = Math.max(g.y1, q.y);
+    });
+    let best = null; for (const g of groups.values()) if (!best || g.n > best.n) best = g;
+    best.keep = true;
+    const reach = link * 2.5, all = [...groups.values()];
+    for (let grew = true; grew;) {
+      grew = false;
+      for (const g of all) {
+        if (g.keep) continue;
+        for (const k of all) {
+          if (!k.keep) continue;
+          const gap = Math.hypot(Math.max(0, g.x0 - k.x1, k.x0 - g.x1), Math.max(0, g.y0 - k.y1, k.y0 - g.y1));
+          if (gap <= (g.n >= 3 ? reach : 0)) { g.keep = true; grew = true; break; }   // one or two stray dots only count inside the picture
+        }
+      }
+    }
+    removed = removed.concat(dots.filter((_, i) => !groups.get(find(i)).keep));
+    dots = dots.filter((_, i) => groups.get(find(i)).keep);
   }
   return { dots, removed, w, h, lightDots, canvas: c, median };
 }
@@ -1084,6 +1118,7 @@ function traceStrokes(cand) {
     const px = [];
     // join to an already-traced pixel so branches stay connected at junctions
     for (const o of nb) { const j = start + o; if (inside(j) && m[j] && vis[j]) { px.push(j); break; } }
+    const joinStart = px.length === 1;      // this line starts on another line
     let cur = start; vis[cur] = 1; px.push(cur);
     for (;;) {
       let next = -1;
@@ -1091,7 +1126,9 @@ function traceStrokes(cand) {
       if (next < 0) break;
       vis[next] = 1; px.push(next); cur = next;
     }
+    const lenBeforeEnd = px.length;
     for (const o of nb) { const j = cur + o; if (inside(j) && m[j] && vis[j] && j !== px[px.length - 2]) { px.push(j); break; } }
+    const joinEnd = px.length > lenBeforeEnd; // ...and/or ends on one (or closes on itself)
     if (px.length < 2) return;
     // pixel staircase -> metres, lightly smoothed (ends fixed)
     const x = px.map(i => offX + (i % w + 0.5) * mpp), y = px.map(i => offY + (((i / w) | 0) + 0.5) * mpp);
@@ -1102,7 +1139,7 @@ function traceStrokes(cand) {
     }
     const cum = [0];
     for (let k = 1; k < px.length; k++) cum.push(cum[k - 1] + Math.hypot(sx[k] - sx[k - 1], sy[k] - sy[k - 1]));
-    strokes.push({ x: sx, y: sy, px, cum, len: cum[cum.length - 1] });
+    strokes.push({ x: sx, y: sy, px, cum, len: cum[cum.length - 1], joinStart, joinEnd });
   };
   for (let i = 0; i < w * h; i++) if (m[i] && !vis[i] && degree(i) === 1) run(i);  // open strokes from their ends
   for (let i = 0; i < w * h; i++) if (m[i] && !vis[i]) run(i);                      // closed loops
@@ -1115,6 +1152,28 @@ function traceStrokes(cand) {
 // straight-line gap is a bit shorter than `sp`), so a tight bend just drops one drone.
 function placeAlong(strokes, sp, rej, prevMin = rej) {
   const xs = [], ys = [], pix = [];
+  // edges: pairs of drones that follow each other on a drawn line (used for the FBX export)
+  const edges = [], seen = new Set(), reachMax = 2.6 * sp;
+  const link = (a, b) => {
+    if (a < 0 || b < 0 || a === b || Math.hypot(xs[a] - xs[b], ys[a] - ys[b]) > reachMax) return;
+    const k = a < b ? a * 1048576 + b : b * 1048576 + a;
+    if (!seen.has(k)) { seen.add(k); edges.push([a, b]); }
+  };
+  const linked = (a, b) => seen.has(a < b ? a * 1048576 + b : b * 1048576 + a);
+  // nearest drone to a point, optionally leaving out one drone and the drones already joined to it
+  const blocker = (x, y, skip = -1, within = Infinity) => {
+    const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+    let best = -1, bd = within;
+    for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) {
+      const b = grid.get(key(gx + dx, gy + dy));
+      if (b) for (const j of b) {
+        if (j === skip || (skip >= 0 && linked(j, skip))) continue;
+        const d = Math.hypot(xs[j] - x, ys[j] - y); if (d < bd) { bd = d; best = j; }
+      }
+    }
+    return best;
+  };
+  const junctions = [];                       // line ends that touch another line: [end drone, x, y]
   const cell = Math.max(rej, 0.05), grid = new Map();
   const key = (a, b) => a * 100003 + b;
   const free = (x, y, prev) => {
@@ -1126,7 +1185,7 @@ function placeAlong(strokes, sp, rej, prevMin = rej) {
     return true;
   };
   for (const st of strokes) {
-    let prev = -1;
+    let prev = -1, joinStart = -1;
     const segs = Math.max(1, Math.round(st.len / sp));
     let k = 0;
     for (let i = 0; i <= segs; i++) {
@@ -1134,14 +1193,24 @@ function placeAlong(strokes, sp, rej, prevMin = rej) {
       while (k < st.cum.length - 2 && st.cum[k + 1] < t) k++;
       const span = st.cum[k + 1] - st.cum[k] || 1, f = Math.min(1, Math.max(0, (t - st.cum[k]) / span));
       const x = st.x[k] + (st.x[k + 1] - st.x[k]) * f, y = st.y[k] + (st.y[k + 1] - st.y[k]) * f;
-      if (!free(x, y, prev)) continue;
-      const id = prev = xs.length;
+      if (!free(x, y, prev)) {
+        // a line that starts or ends on another line (or closes on itself) joins the drone that is there
+        if (i === 0) joinStart = blocker(x, y);
+        else if (i === segs) link(prev, blocker(x, y, prev));
+        continue;
+      }
+      const id = xs.length;
       xs.push(x); ys.push(y); pix.push(st.px[f < 0.5 ? k : k + 1]);
+      link(prev >= 0 ? prev : joinStart, id);
+      prev = id;
+      if ((i === 0 && st.joinStart) || (i === segs && st.joinEnd)) junctions.push([id, x, y]);
       const gk = key(Math.floor(x / cell), Math.floor(y / cell));
       (grid.get(gk) || grid.set(gk, []).get(gk)).push(id);
     }
   }
-  return { xs, ys, pix };
+  // where a line meets another line, join its end drone to the nearest drone of that line
+  for (const [id, x, y] of junctions) link(id, blocker(x, y, id, 1.6 * sp));
+  return { xs, ys, pix, edges };
 }
 
 function placeOnStrokes(cand, p0) {
@@ -1176,7 +1245,7 @@ function placeOnStrokeList(strokes, p0, pathLen) {
   }
   let res = place(lo);
   // trim the few extra drones, always from the most crowded spot
-  let xs = res.xs, ys = res.ys, pix = res.pix;
+  let xs = res.xs, ys = res.ys, pix = res.pix, edges = res.edges;
   while (xs.length > p.n) {
     const extra = xs.length - p.n;
     const nn = nearestNeighbours(Float32Array.from(xs), Float32Array.from(ys), p.area);
@@ -1190,9 +1259,18 @@ function placeOnStrokeList(strokes, p0, pathLen) {
       if (!pairTaken) drop.add(i);
     }
     const keep = (_, i) => !drop.has(i);
+    // a removed drone's two neighbours on the line are joined to each other; then renumber
+    for (const i of drop) {
+      const nbs = [];
+      edges = edges.filter(([a, b]) => { if (a === i) { nbs.push(b); return false; } if (b === i) { nbs.push(a); return false; } return true; });
+      if (nbs.length === 2 && nbs[0] !== nbs[1] && !edges.some(([a, b]) => (a === nbs[0] && b === nbs[1]) || (a === nbs[1] && b === nbs[0]))) edges.push(nbs);
+    }
+    const newIdx = new Int32Array(xs.length); let c = 0;
+    for (let i = 0; i < xs.length; i++) newIdx[i] = drop.has(i) ? -1 : c++;
+    edges = edges.map(([a, b]) => [newIdx[a], newIdx[b]]);
     xs = xs.filter(keep); ys = ys.filter(keep); pix = pix.filter(keep);
   }
-  return { xs: Float32Array.from(xs), ys: Float32Array.from(ys), pix: Int32Array.from(pix), capacity, recommended };
+  return { xs: Float32Array.from(xs), ys: Float32Array.from(ys), pix: Int32Array.from(pix), capacity, recommended, edges };
 }
 
 function nearestNeighbours(xs, ys, area, outIds = null) {
@@ -1390,6 +1468,7 @@ let textDebounce;
 
 function runGenerate() {
   stopShow();
+  $('tip').style.display = 'none';
   const p = params();
   const dotsRun = state.source === 'dots' ? prepareDots(p) : null;
   if (state.source === 'dots' && !dotsRun) return;
@@ -1425,6 +1504,7 @@ function runGenerate() {
   state.drones = ids.map((k, rank) => {
     const ci = pix[k] * 3;
     return {
+      id: rank,
       x: xs[k], y: ys[k], nn: nn[k], nnIdx: nnId[k] >= 0 ? rankOf[nnId[k]] : -1,
       r: cand.pixCol[ci], g: cand.pixCol[ci + 1], b: cand.pixCol[ci + 2],
       heat: spacingColour(nn[k], p),
@@ -1433,6 +1513,10 @@ function runGenerate() {
       delay: (ys[k] / p.areaH) * 1.4 + (rank % 7) * 0.03,
     };
   });
+
+  // lines between drones (by drone id), so hand edits and undo keep them
+  state.edges = (pl.edges || []).map(([a, b]) => [rankOf[a], rankOf[b]]);
+  state.nextId = n;
 
   let minNN = Infinity, maxNN = 0, sumNN = 0, tooClose = 0, tooFar = 0, minI = -1, maxI = -1;
   state.drones.forEach((d, i) => {
@@ -1543,7 +1627,7 @@ function renderStatus() {
   // the "not flyable" warning lives inside the drone counter box so the two never overlap
   const alertHtml = s.tooClose > 0
     ? (state.handEdited
-      ? `<div class="alertRow"><b>Too close:</b> ${s.tooClose} drones are under ${p.minS} m (closest ${f1(s.minNN)}).</div>`
+      ? `<div class="alertRow"><b>Too close:</b> ${s.tooClose} ${s.tooClose === 1 ? 'drone is' : 'drones are'} under ${p.minS} m (closest ${f1(s.minNN)}).</div>`
       : `<div class="alertRow"><b>Not flyable:</b> ${s.tooClose} drones closer than ${p.minS} m (closest ${f1(s.minNN)}). Use at most <b>${s.capacity}</b>.</div>`) : '';
   $('alert').style.display = 'none';
   const hud = $('hud');
@@ -1560,8 +1644,8 @@ function renderStatus() {
     const note = ' Hand-edited. Generate again to discard these moves.';
     if (!state.drones.length) showStatus('warn', `<b class="warn">No drones left.</b>${note}`);
     else if (state.drones.length < 2) showStatus('ok', `<b class="ok">${state.drones.length} drone.</b>${note}`);
-    else if (s.tooClose > 0) showStatus('bad', `<b class="bad">Too tight.</b> ${s.tooClose} drones are closer than ${p.minS} m (closest ${f1(s.minNN)}).${note}`);
-    else if (s.tooFar > 0) showStatus('warn', `<b class="warn">Sparse in places.</b> ${s.tooFar} drones are more than ${p.maxS} m from their neighbour.${note}`);
+    else if (s.tooClose > 0) showStatus('bad', `<b class="bad">Too tight.</b> ${s.tooClose} ${s.tooClose === 1 ? 'drone is' : 'drones are'} closer than ${p.minS} m (closest ${f1(s.minNN)}).${note}`);
+    else if (s.tooFar > 0) showStatus('warn', `<b class="warn">Sparse in places.</b> ${s.tooFar} ${s.tooFar === 1 ? 'drone is' : 'drones are'} more than ${p.maxS} m from their neighbour.${note}`);
     else showStatus('ok', `<b class="ok">${s.placed} drones, hand-edited.</b> Neighbours are ${f1(s.minNN)}–${f1(s.maxNN)} apart.${note}`);
     return;
   }
@@ -1574,7 +1658,7 @@ function renderStatus() {
     const D = state.dotsInfo;
     const setArea = f => () => { $('areaW').value = Math.ceil(p.areaW * f); $('areaH').value = Math.ceil(p.areaH * f); generate(); };
     const setCount = v => () => { $('count').value = v; generate(); };
-    const ign = D.removed ? ` ${D.removed} lights outside the main group were ignored (red ✕ in the preview).` : '';
+    const ign = D.removed ? ` ${D.removed} ${D.removed === 1 ? 'light' : 'lights'} away from the picture ${D.removed === 1 ? 'was' : 'were'} ignored (red ✕ in the preview).` : '';
     const using = s.placed < D.dots ? `Using ${s.placed} of the picture's ${D.dots} dots, spread evenly.`
       : s.requested > D.dots ? `The picture has only ${D.dots} dots, so all ${D.dots} are used (you asked for ${s.requested}).`
       : `All ${D.dots} dots are used.`;
@@ -1582,18 +1666,18 @@ function renderStatus() {
       const f = p.minS / s.minNN * 1.02, acts = [];
       if (s.capacity < s.placed) acts.push([`Use ${s.capacity} drones`, setCount(s.capacity)]);
       acts.push([`Enlarge to ${Math.ceil(p.areaW * f)} × ${Math.ceil(p.areaH * f)} m`, setArea(f)]);
-      showStatus('bad', `<b class="bad">Too tight.</b> ${using} ${s.tooClose} drones are closer than ${p.minS} m (closest ${f1(s.minNN)}). ` +
+      showStatus('bad', `<b class="bad">Too tight.</b> ${using} ${s.tooClose} ${s.tooClose === 1 ? 'drone is' : 'drones are'} closer than ${p.minS} m (closest ${f1(s.minNN)}). ` +
         `At ${p.areaW} × ${p.areaH} m at most <b>${s.capacity}</b> of these dots can be used ${p.minS} m apart.${ign}`, acts);
     } else {
       showStatus(s.tooFar ? 'warn' : 'ok', `<b class="${s.tooFar ? 'warn' : 'ok'}">${s.placed} drones on the dots.</b> ${using} Neighbours are ${f1(s.minNN)}–${f1(s.maxNN)} apart.` +
-        `${s.tooFar ? ` ${s.tooFar} drones are more than ${p.maxS} m from their neighbour.` : ''}${ign}`);
+        `${s.tooFar ? ` ${s.tooFar} ${s.tooFar === 1 ? 'drone is' : 'drones are'} more than ${p.maxS} m from their neighbour.` : ''}${ign}`);
     }
     return;
   }
   if (s.requested > s.capacity && s.tooClose > 0) {
     acts.unshift([`Use max ${s.capacity}`, setCount(s.capacity)]);
     showStatus('bad', `<b class="bad">Too many drones.</b> This drawing only fits <b>${s.capacity}</b> drones while keeping ${p.minS} m apart. ` +
-      `${s.tooClose} drones are closer than ${p.minS} m (shown red; closest ${f1(s.minNN)}). Reduce the count, enlarge the area, or tick <b>Never place drones closer than min spacing</b>.`, acts);
+      `${s.tooClose} ${s.tooClose === 1 ? 'drone is' : 'drones are'} closer than ${p.minS} m (shown red; closest ${f1(s.minNN)}). Reduce the count, enlarge the area, or tick <b>Never place drones closer than min spacing</b>.`, acts);
   } else if (s.tooFar > 0) {
     if (s.recommended) acts.unshift([`Use ${s.recommended}`, setCount(s.recommended)]);
     const msg = s.recommended && s.recommended > s.capacity
@@ -1637,22 +1721,45 @@ function resize() {
   state.stars = Array.from({ length: Math.round(W * H / 3500) }, () => ({
     x: Math.random() * W, y: Math.random() * H * 0.9, r: Math.random() * 1.1 + 0.2, a: Math.random() * 0.6 + 0.15,
   }));
+  FR = { x: 0, y: 0, w: W, h: H };
   state.dirty = true;
+}
+
+// The free part of the stage. The picture is fitted inside it, so the info box, the buttons
+// and the two small views never sit on top of the drawing.
+let FR = { x: 0, y: 0, w: 0, h: 0 };
+function measureFrame() {
+  const st = sky.getBoundingClientRect();
+  const box = el => {            // only boxes that really lie over the sky (on phones they are stacked around it)
+    const r = el && !el.hidden ? el.getBoundingClientRect() : null;
+    return r && r.width > 1 && r.height > 1 && r.bottom > st.top + 1 && r.top < st.bottom - 1 ? r : null;
+  };
+  const hud = box($('hud')) || box($('playBadge')), tb = box(document.querySelector('.toolbar')), ins = box($('insets'));
+  const right = ins ? W - (ins.left - st.left) + 12 : 12, bottom = 32;
+  const tbB = tb ? tb.bottom - st.top + 10 : 10;
+  const hudB = hud ? hud.bottom - st.top + 10 : 10, hudR = hud ? hud.right - st.left + 12 : 12;
+  const below = { x: 12, y: Math.max(tbB, hudB), w: W - 12 - right, h: H - Math.max(tbB, hudB) - bottom };  // under both boxes
+  const beside = { x: hudR, y: tbB, w: W - hudR - right, h: H - tbB - bottom };                             // next to the info box
+  const [aw, ah] = areaWH();
+  const fit = f => state.viewMode === 'flat' ? Math.min(f.w / (aw + 14), f.h / (ah + GROUND_GAP + 16)) : Math.min(f.w, f.h);
+  const best = fit(beside) > fit(below) ? beside : below;
+  FR = best.w >= 160 && best.h >= 120 ? best : { x: 0, y: 0, w: W, h: H };
+  $('insets').parentElement.classList.toggle('short', H < 540);
 }
 
 function areaWH() {
   if (state.play) return [state.play.build.W, state.play.build.H];
   return state.params ? [state.params.areaW, state.params.areaH] : [+$('areaW').value || 80, +$('areaH').value || 80];
 }
-function viewScale() { const [aw, ah] = areaWH(); return Math.min(W / (aw + 14), H / (ah + GROUND_GAP + 16)) * state.view.zoom; }
+function viewScale() { const [aw, ah] = areaWH(); return Math.min(FR.w / (aw + 14), FR.h / (ah + GROUND_GAP + 16)) * state.view.zoom; }
 function worldCenter() { const [aw, ah] = areaWH(); return [aw / 2, (ah + GROUND_GAP + 4) / 2]; }
 function toScreen(x, y) {
   const s = viewScale(), [cx, cy] = worldCenter();
-  return [W / 2 + state.view.ox + (x - cx) * s, H / 2 + state.view.oy + (y - cy) * s];
+  return [FR.x + FR.w / 2 + state.view.ox + (x - cx) * s, FR.y + FR.h / 2 + state.view.oy + (y - cy) * s];
 }
 function toWorld(sx, sy) {
   const s = viewScale(), [cx, cy] = worldCenter();
-  return [(sx - W / 2 - state.view.ox) / s + cx, (sy - H / 2 - state.view.oy) / s + cy];
+  return [(sx - FR.x - FR.w / 2 - state.view.ox) / s + cx, (sy - FR.y - FR.h / 2 - state.view.oy) / s + cy];
 }
 
 const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -1675,7 +1782,7 @@ function cloneDrones(list) {
   return list.map(d => ({ ...d, heat: d.heat ? d.heat.slice() : d.heat }));
 }
 function pushUndo() {
-  state.undo.push({ drones: cloneDrones(state.drones), selected: state.selected, hand: state.handEdited });
+  state.undo.push({ drones: cloneDrones(state.drones), selected: state.selected, hand: state.handEdited, edges: (state.edges || []).map(e => e.slice()) });
   if (state.undo.length > 40) state.undo.shift();
 }
 function gapToOthers(i) {
@@ -1727,6 +1834,7 @@ function undoEdit() {
   const snap = state.undo.pop();
   if (!snap) return;
   state.drones = snap.drones;
+  if (snap.edges) state.edges = snap.edges;
   state.selected = snap.selected >= 0 && snap.selected < state.drones.length ? snap.selected : -1;
   state.ghost = null;
   recomputeNeighbours(snap.hand);
@@ -1743,6 +1851,7 @@ function dropDrone(mx, my) {
     if (dist < best) { best = dist; r = d.r; g = d.g; b = d.b; }
   }
   state.drones.push({
+    id: state.nextId = (state.nextId || state.drones.length) + 1,
     x, y, r, g, b, nn: Infinity, nnIdx: -1, heat: [61, 220, 151],
     sx: x, sy: p.areaH + GROUND_GAP, delay: 0,
   });
@@ -1752,6 +1861,9 @@ function dropDrone(mx, my) {
 function deleteSelected() {
   if (state.selected < 0 || !state.drones[state.selected]) return;
   pushUndo();
+  const goneId = state.drones[state.selected].id, nbs = [];
+  state.edges = (state.edges || []).filter(([a, b]) => { if (a === goneId) { nbs.push(b); return false; } if (b === goneId) { nbs.push(a); return false; } return true; });
+  if (nbs.length === 2 && nbs[0] !== nbs[1]) state.edges.push(nbs);      // keep the line joined across the gap
   state.drones.splice(state.selected, 1);
   state.selected = state.drones.length ? Math.min(state.selected, state.drones.length - 1) : -1;
   recomputeNeighbours(true);
@@ -1931,10 +2043,12 @@ function worldDots() { return collectWorld(); }
 
 function paintAudience(g, w, h, main) {
   if (w < 2 || h < 2) return;
-  const cam = cameraBasis(h), stand = cam;
+  const fr = main ? FR : { x: 0, y: 0, w, h };
+  const cam = cameraBasis(Math.min(fr.h, fr.w)), stand = cam;
+  const midX = fr.x + fr.w / 2, midY = fr.y + fr.h / 2;
   const project = (x, y, z) => {
     const p = cam.project(x, y, z);
-    return p ? [w / 2 + p[3], h / 2 - p[4], p[2]] : null;
+    return p ? [midX + p[3], midY - p[4], p[2]] : null;
   };
   const skyG = g.createLinearGradient(0, 0, 0, h);
   skyG.addColorStop(0, '#02040c'); skyG.addColorStop(0.55, '#0a1430'); skyG.addColorStop(1, '#1a2748');
@@ -1989,7 +2103,7 @@ function paintAudience(g, w, h, main) {
   g.globalAlpha = 1; g.globalCompositeOperation = 'source-over';
   if (main) {
     g.fillStyle = 'rgba(230,234,245,.88)'; g.font = '12px system-ui'; g.textAlign = 'center';
-    g.fillText(`From the crowd · ${Math.round(stand.dist)} m away`, w / 2, h - 18);
+    g.fillText(`From the crowd · ${Math.round(stand.dist)} m away`, midX, h - 38);
   }
 }
 function drawStand(g, project, stand) {
@@ -2013,10 +2127,11 @@ function paintTop(g, w, h, main) {
   const padX = (maxX - minX) * 0.08 + 4, padY = (maxY - minY) * 0.08 + 4;
   minX -= padX; maxX += padX; minY -= padY; maxY += padY;
   const zoom = main ? state.topView.zoom : 1;
-  const sc = Math.min((w - 20) / Math.max(1, maxX - minX), (h - 20) / Math.max(1, maxY - minY)) * zoom;
+  const fr = main ? FR : { x: 0, y: 0, w, h };
+  const sc = Math.min((fr.w - 20) / Math.max(1, maxX - minX), (fr.h - 20) / Math.max(1, maxY - minY)) * zoom;
   const cxw = (minX + maxX) / 2, cyw = (minY + maxY) / 2;
   const panX = main ? state.topView.ox : 0, panY = main ? state.topView.oy : 0;
-  const project = (x, y) => [w / 2 + (x - cxw) * sc + panX, h / 2 - (y - cyw) * sc + panY];
+  const project = (x, y) => [fr.x + fr.w / 2 + (x - cxw) * sc + panX, fr.y + fr.h / 2 - (y - cyw) * sc + panY];
   g.fillStyle = '#070b16'; g.fillRect(0, 0, w, h);
   g.strokeStyle = stand.vertical ? 'rgba(90,209,255,.85)' : 'rgba(90,209,255,.55)';
   g.lineWidth = stand.vertical ? 3 : 1.25;
@@ -2115,6 +2230,7 @@ function draw(now) {
   const animating = !state.play && state.drones.length && t < FLIGHT + 1.8;
   if (!state.dirty && !animating && !(state.play && state.play.running)) return;
   state.dirty = false;
+  measureFrame();
   beginFrame(now);
 
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -2159,7 +2275,7 @@ function draw(now) {
   // launch line
   const [, gyL] = toScreen(0, ah + GROUND_GAP + 2.5);
   ctx.fillStyle = 'rgba(5,8,18,.9)'; ctx.fillRect(0, gyL, W, H - gyL);
-  ctx.fillStyle = 'rgba(160,175,215,.5)'; ctx.fillText('launch pads (ground)', x0, gyL + 16);
+  ctx.fillStyle = 'rgba(160,175,215,.5)'; ctx.textAlign = 'right'; ctx.fillText('launch pads (ground)', x1, gyL + 16); ctx.textAlign = 'left';
 
   if (state.play) { drawPlayback(now, sc); drawScaleBar(sc); paintInsets(); return; }
 
@@ -2205,6 +2321,7 @@ function draw(now) {
   // closest / farthest pair markers
   if (p && state.stats && !animating && ($('showPairs').checked || state.focus)) {
     const blink = state.focus && performance.now() < state.focus.until;
+    let lastLabel = null;
     const mark = (pair, colour, label) => {
       if (!pair || pair[1] < 0) return;
       const a = state.drones[pair[0]], b = state.drones[pair[1]];
@@ -2215,7 +2332,10 @@ function draw(now) {
       ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
       for (const [x, y] of [[ax, ay], [bx, by]]) { ctx.beginPath(); ctx.arc(x, y, glow + 4, 0, 6.283); ctx.stroke(); }
       ctx.font = '600 12px system-ui'; ctx.textAlign = 'left';
-      const tx = Math.max(ax, bx) + glow + 8, ty = Math.min(ay, by) - 6, tw = ctx.measureText(label).width;
+      const tx = Math.max(ax, bx) + glow + 8, tw = ctx.measureText(label).width;
+      let ty = Math.min(ay, by) - 6;
+      if (lastLabel && Math.abs(lastLabel.y - ty) < 20 && tx < lastLabel.x + lastLabel.w + 8 && lastLabel.x < tx + tw + 8) ty = lastLabel.y + 22;
+      lastLabel = { x: tx, y: ty, w: tw };
       ctx.fillStyle = 'rgba(8,12,24,.85)'; ctx.fillRect(tx - 4, ty - 13, tw + 8, 18);
       ctx.fillStyle = colour; ctx.fillText(label, tx, ty);
     };
@@ -2234,8 +2354,8 @@ function draw(now) {
 
 function drawScaleBar(sc) {
   const barM = sc > 30 ? 1 : sc > 12 ? 5 : 10;
-  ctx.fillStyle = 'rgba(230,234,245,.85)'; ctx.fillRect(W - 24 - barM * sc, H - 26, barM * sc, 3);
-  ctx.textAlign = 'right'; ctx.font = '11px system-ui'; ctx.fillText(`${barM} m`, W - 24, H - 32);
+  ctx.fillStyle = 'rgba(230,234,245,.85)'; ctx.fillRect(FR.x + FR.w - barM * sc, H - 40, barM * sc, 3);
+  ctx.textAlign = 'right'; ctx.font = '11px system-ui'; ctx.fillText(`${barM} m`, FR.x + FR.w, H - 46);
 }
 
 function loop(now) { draw(now); requestAnimationFrame(loop); }
@@ -2364,7 +2484,7 @@ sky.addEventListener('wheel', e => {
   const [wx, wy] = toWorld(mx, my);
   state.view.zoom = Math.max(0.3, Math.min(40, state.view.zoom * Math.exp(-e.deltaY * 0.0015)));
   const s = viewScale(), [cx, cy] = worldCenter();
-  state.view.ox = mx - W / 2 - (wx - cx) * s; state.view.oy = my - H / 2 - (wy - cy) * s;
+  state.view.ox = mx - FR.x - FR.w / 2 - (wx - cx) * s; state.view.oy = my - FR.y - FR.h / 2 - (wy - cy) * s;
   state.dirty = true;
 }, { passive: false });
 window.addEventListener('keydown', e => {
@@ -3063,10 +3183,21 @@ function writeNode(w, n, isLast) {
   w.dv.setUint32(start, w.pos, true); w.dv.setUint32(start + 8, propLen, true);
 }
 
-function buildFBX(points, name) {
+// Lines between drones as vertex index pairs, for the current drones (after any hand edits).
+function exportEdges() {
+  const at = new Map();
+  state.drones.forEach((d, i) => at.set(d.id, i));
+  return (state.edges || []).map(([a, b]) => [at.get(a), at.get(b)]).filter(([a, b]) => a !== undefined && b !== undefined && a !== b);
+}
+
+function buildFBX(points, name, edges = []) {
   // FBX scene is Y-up: (X, Y, Z)_fbx = (x, z, -y) of our Z-up points
   const verts = [];
   for (const q of points) verts.push(q.x, q.z, -q.y);
+  // An edge with no face is stored the way Blender's own exporter stores it: a "polygon" of two
+  // vertices (the last index of a polygon is written as -index - 1), listed again under Edges.
+  const polyIdx = [], edgeIdx = [];
+  edges.forEach(([a, b], i) => { polyIdx.push(a, -b - 1); edgeIdx.push(i * 2); });
   const geomId = 2000000001, modelId = 2000000002;
   const now = new Date();
   const root = [
@@ -3104,7 +3235,8 @@ function buildFBX(points, name) {
         node('Properties70'),
         node('GeometryVersion', [fI(124)]),
         node('Vertices', [fd(verts)]),
-        node('PolygonVertexIndex', [fi([])]),               // no faces: a pure point cloud
+        node('PolygonVertexIndex', [fi(polyIdx)]),          // no faces: only the lines between drones
+        ...(edgeIdx.length ? [node('Edges', [fi(edgeIdx)])] : []),
       ]),
       node('Model', [fL(modelId), fS(`${name}\u0000\u0001Model`), fS('Mesh')], [
         node('Version', [fI(232)]),
@@ -3147,7 +3279,7 @@ function buildPLY(points) {
 $('fbxBtn').onclick = () => {
   if (!state.drones.length) return;
   const name = exportName();
-  const bytes = buildFBX(exportPoints(), name);
+  const bytes = buildFBX(exportPoints(), name, exportEdges());
   download(`${name}-${state.drones.length}-drones.fbx`, URL.createObjectURL(new Blob([bytes], { type: 'application/octet-stream' })));
 };
 $('plyBtn').onclick = () => {
