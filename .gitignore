@@ -46,6 +46,7 @@ next-env.d.ts
 
 # Ignore large local video files
 public/**/*.mp4
+!public/highlights/**/*.mp4
 _local_assets_backup/
 
 # Source images for the city pages (the site uses public/cities)

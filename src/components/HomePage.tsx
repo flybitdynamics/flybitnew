@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
+import LatestProjects from '@/components/latest/LatestProjects';
 import NameSkyStrip from '@/components/namesky/NameSkyStrip';
 
 // import SpecsBar from '@/components/SpecsBar';
@@ -42,6 +43,9 @@ export default function Home() {
       <main>
         {/* Hero Banner Section */}
         <Hero onOpenModal={openModal} />
+
+        {/* Newest show: reels first, then its pictures */}
+        <LatestProjects onOpenModal={openModal} />
 
         {/* Type a name, see it drawn by drones */}
         <NameSkyStrip />
