@@ -20,6 +20,20 @@ const HERO_IMAGES = [
   '/hero_section_images/magnific_ultrarealistic-spiritual-_UybVIJcwny.png',
 ].map((path) => ({ full: publicAsset(path), phone: cardAsset(path) }));
 
+/** How early we must apply for permission, by the airspace zone of the venue. */
+const ZONES = [
+  { zone: 'Red zone', time: '45', unit: 'days before', color: '#ff5a4f' },
+  { zone: 'Yellow zone', time: '15', unit: 'days before', color: '#ffd24a' },
+  { zone: 'Green zone', time: '48', unit: 'hours are enough', color: '#4ade80' },
+];
+const ZONE_MAP = 'https://digitalsky.aai.aero/digital-sky-map';
+
+/** The two banner titles, and how long each one stays. */
+const TITLES = [
+  { tab: 'Welcome', ms: 7000 },
+  { tab: 'Call us 45 days before your event', ms: 11000 },
+];
+
 interface HeroProps {
   onOpenModal: (title: string, description: string) => void;
 }
@@ -30,6 +44,19 @@ export default function Hero({ onOpenModal }: HeroProps) {
   // Highest slide shown so far. Only slides up to one ahead of it get their picture,
   // so the page downloads 2 images at first instead of all 15.
   const [furthest, setFurthest] = useState(0);
+  const [title, setTitle] = useState(0);
+  // The titles stop changing by themselves once the visitor picks one, and wait while one is being read.
+  const [picked, setPicked] = useState(false);
+  const [reading, setReading] = useState(false);
+
+  useEffect(() => {
+    if (picked || reading) return;
+    const id = setTimeout(() => setTitle((n) => (n + 1) % TITLES.length), TITLES[title].ms);
+    return () => clearTimeout(id);
+  }, [title, picked, reading]);
+
+  const titleClass = (n: number) =>
+    `col-start-1 row-start-1 transition-[opacity,transform] duration-700 motion-reduce:transition-none ${title === n ? 'opacity-100' : 'pointer-events-none opacity-0 translate-y-4'}`;
 
 
   // Extend images array with a clone of the first image for seamless looping
@@ -232,16 +259,39 @@ export default function Hero({ onOpenModal }: HeroProps) {
       </svg>
 
       {/* Hero Content */}
-      <div className="relative z-10 text-left px-6 md:px-20 max-w-[1440px] w-full mx-auto select-none pt-36 pb-10">
-        <h1 className="text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-10 flex items-center justify-start gap-4 font-sans font-medium">
+      <div className="relative z-10 text-left px-6 md:px-20 max-w-[1440px] w-full mx-auto select-none pt-28 pb-28 md:pb-10">
+        {/* Always in view, so the notice is found even before the title changes */}
+        <div role="group" aria-label="Banner messages" className="mb-7 flex gap-x-2 md:mb-9 md:gap-x-3 font-sans">
+          {TITLES.map((x, n) => (
+            <button
+              key={x.tab}
+              type="button"
+              aria-pressed={title === n}
+              onClick={() => { setTitle(n); setPicked(true); }}
+              className={`min-h-11 cursor-pointer whitespace-nowrap rounded-t-[3px] bg-black/75 px-3 border-b-2 text-left text-[0.8rem] min-[400px]:text-[0.88rem] md:text-[0.95rem] transition-colors md:cursor-none ${title === n ? 'border-gold text-gold' : 'border-white/25 text-white/85 hover:border-gold hover:text-gold'}`}
+            >
+              {x.tab}
+            </button>
+          ))}
+        </div>
+
+        <div
+          className="grid items-center"
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') setReading(true); }}
+          onPointerLeave={() => setReading(false)}
+          onFocus={() => setReading(true)}
+          onBlur={() => setReading(false)}
+        >
+        <div className={titleClass(0)} inert={title !== 0}>
+        <h1 className="text-[0.65rem] tracking-[0.4em] uppercase text-gold mb-6 flex items-center justify-start gap-4 font-sans font-medium">
           <span className="w-10 h-[1px] bg-gold-dim" />
           India&apos;s Premier Drone Light Show Company
         </h1>
-        <div className="font-bebas text-[clamp(4.5rem,13vw,12rem)] leading-[0.86] tracking-[0.03em] mb-8">
+        <div className="font-bebas text-[clamp(4.5rem,min(13vw,20vh),12rem)] leading-[0.86] tracking-[0.03em] mb-8">
           <span className="text-gold block">FLYBIT</span>
           <span className="text-text block">DYNAMICS</span>
         </div>
-        <p className="text-[0.95rem] text-white max-w-[480px] mb-14 leading-[1.9] tracking-[0.02em] font-sans">
+        <p className="text-[0.95rem] text-white max-w-[480px] mb-10 leading-[1.9] tracking-[0.02em] font-sans">
           FLYBIT Dynamics is a drone light show company in India, based in Ahmedabad. Up to 200 drones draw your names, logo or story in the night sky, for weddings, corporate launches and festivals. Shows from ₹4 lakh.
         </p>
         <div className="flex gap-5 justify-start flex-wrap">
@@ -262,6 +312,59 @@ export default function Hero({ onOpenModal }: HeroProps) {
           >
             See Showcase
           </a>
+        </div>
+        </div>
+
+        {/* Second title: how early to call, by zone */}
+        <div className={titleClass(1)} inert={title !== 1}>
+          <p className="mb-5 font-sans text-[0.95rem] font-medium text-gold">Important: drone shows need permission</p>
+          <h2 className="mb-6 font-bebas text-[clamp(3.1rem,min(8vw,13vh),7.4rem)] leading-[0.9] tracking-[0.02em]">
+            <span className="block text-gold">Call us 45 days</span>
+            <span className="block text-text">before your event</span>
+          </h2>
+          <p className="mb-6 max-w-[600px] font-sans text-[0.95rem] leading-[1.8] text-white">
+            The zone of your venue decides how early we must apply for permission.
+          </p>
+          <ul className="mb-8 grid max-w-[760px] gap-2 font-sans sm:grid-cols-3 sm:gap-3">
+            {ZONES.map((z) => (
+              <li
+                key={z.zone}
+                className="flex items-center gap-4 rounded-[4px] border bg-black/70 px-4 py-2.5 sm:flex-col sm:items-start sm:gap-1 sm:px-5 sm:py-4"
+                style={{ borderColor: `${z.color}80` }}
+              >
+                <span className="flex w-32 items-center whitespace-nowrap gap-2.5 text-[0.9rem] font-medium text-white sm:w-auto">
+                  <span aria-hidden="true" className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: z.color, boxShadow: `0 0 12px ${z.color}` }} />
+                  {z.zone}
+                </span>
+                <span className="flex items-baseline gap-2">
+                  <span className="font-bebas text-[2.3rem] leading-none sm:text-[3.4rem]" style={{ color: z.color }}>{z.time}</span>
+                  <span className="text-[0.9rem] text-white">{z.unit}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-wrap gap-3 sm:gap-5">
+            <button
+              onClick={() =>
+                onOpenModal(
+                  'Tell us your date and venue',
+                  'Share your event date and venue. The earlier you tell us, the more time we have to apply for permission.'
+                )
+              }
+              className="cursor-pointer rounded-[2px] bg-gold px-7 py-4 font-sans text-[0.88rem] font-semibold text-black transition-colors hover:bg-gold-light md:cursor-none md:px-9"
+            >
+              Tell us your date
+            </button>
+            <a
+              href={ZONE_MAP}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block rounded-[2px] border border-white/40 bg-black/50 px-7 py-4 font-sans text-[0.88rem] text-text transition-colors hover:border-gold hover:text-gold md:cursor-none md:px-9"
+            >
+              Check your zone on the map ↗
+            </a>
+          </div>
+        </div>
         </div>
       </div>
 
