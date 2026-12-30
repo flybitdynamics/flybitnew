@@ -3,6 +3,7 @@ import { getPublishedStoriesServer } from '@/lib/stories/queries-server';
 import { getPublishedBlogsServer } from '@/lib/blogs/queries-server';
 import { SITE_URL as BASE } from '@/lib/seo/site';
 import { CITY_INDEX } from '@/lib/seo/city-index';
+import { PROJECTS } from '@/lib/projects';
 
 export const revalidate = 3600;
 
@@ -75,5 +76,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.65,
   }));
 
-  return [...staticRoutes, ...cityRoutes, ...storyRoutes, ...blogRoutes];
+  const projectRoutes: MetadataRoute.Sitemap = PROJECTS.map((p) => ({
+    url: `${BASE}/portfolio/${p.id}`,
+    lastModified: validDate(p.published),
+    changeFrequency: 'monthly' as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...projectRoutes, ...cityRoutes, ...storyRoutes, ...blogRoutes];
 }

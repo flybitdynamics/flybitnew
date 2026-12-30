@@ -6,6 +6,8 @@ import Footer from '@/components/Footer';
 import BookingModal from '@/components/BookingModal';
 import Showcase from '@/components/Showcase';
 import Portfolio from '@/components/about/Portfolio';
+import ProjectCards from '@/components/projects/ProjectCards';
+import { PROJECTS } from '@/lib/projects';
 
 export default function PortfolioPage() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -38,6 +40,14 @@ export default function PortfolioPage() {
           <p className="text-text-muted text-sm md:text-base max-w-2xl mx-auto font-light leading-relaxed">
             Explore our photos, video show reels, and behind-the-scenes stories painting the night sky across India with precision drones.
           </p>
+        </section>
+
+        {/* Every show in src/lib/projects.ts, newest first */}
+        <section id="shows" aria-labelledby="shows-title" className="mx-auto max-w-[1440px] px-6 py-14 font-sans md:px-20">
+          <h2 id="shows-title" className="mb-8 font-cormorant text-4xl font-light text-text md:text-5xl">
+            Shows we have <em className="italic text-gold">flown</em>
+          </h2>
+          <ProjectCards projects={PROJECTS} wideFirst />
         </section>
 
         {/* Video & Photo Showcase Section */}

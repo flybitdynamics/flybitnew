@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
-import LatestProjects from '@/components/latest/LatestProjects';
+import LatestProjects from '@/components/projects/LatestProjects';
 import NameSkyStrip from '@/components/namesky/NameSkyStrip';
 
 // import SpecsBar from '@/components/SpecsBar';
