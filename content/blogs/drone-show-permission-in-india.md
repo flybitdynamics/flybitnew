@@ -62,7 +62,7 @@ With this we check the airspace map, plan the launch area and tell you straight 
 
 For a venue in a green zone, the paperwork is usually quick. Venues in controlled airspace near an airport take longer, because the air traffic control approval has its own timeline.
 
-Our advice is to **book 4 to 6 weeks before the event**. That leaves time for the design and storyboard, the permissions and a site visit. During the wedding and festival season, dates fill up early, so earlier is better.
+Our advice is to **call us 6 to 7 weeks before the event**. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Calling early also leaves time for the design and storyboard, the permissions and a site visit. During the wedding and festival season, dates fill up early, so earlier is better.
 
 ## Can a drone show happen near an airport?
 

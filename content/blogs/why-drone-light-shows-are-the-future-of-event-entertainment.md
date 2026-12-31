@@ -160,4 +160,4 @@ A typical show is 5 to 10 minutes in the air, matched to music.
 Drones need suitable weather to fly safely, so strong wind or rain can delay a show. We watch the forecast and discuss a backup time with you while planning.
 
 ### How can I book a drone light show in India?
-Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event, city and date. Please contact us 4 to 6 weeks before the event, so there is time for design and permissions.
+Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event, city and date. Please contact us 6 to 7 weeks before the event, so there is time for design and permissions.

@@ -24,7 +24,10 @@ export default function Home() {
   const [modalTitle, setModalTitle] = useState('');
   const [modalDesc, setModalDesc] = useState('');
 
-  const openModal = (title: string, desc: string) => {
+  const [modalCity, setModalCity] = useState('');
+
+  const openModal = (title: string, desc: string, city = '') => {
+    setModalCity(city);
     setModalTitle(title);
     setModalDesc(desc);
     setModalOpen(true);
@@ -88,6 +91,8 @@ export default function Home() {
 
       {/* Booking Form and Info Detail Modal */}
       <BookingModal
+        key={modalCity}
+        initialCity={modalCity}
         isOpen={modalOpen}
         onClose={closeModal}
         title={modalTitle}

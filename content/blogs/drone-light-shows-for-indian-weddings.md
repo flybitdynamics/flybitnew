@@ -162,7 +162,7 @@ Yes. The movement and the lights can be designed around the song you choose.
 Yes, we travel across India. It depends on the venue, the airspace, the weather and the permissions, so please share the venue details early.
 
 ### How early should we book a wedding drone show?
-Please contact us at least 4 to 6 weeks before the wedding, and earlier for destination weddings and busy wedding dates. This leaves time for the design, the venue check and the permissions.
+Please contact us at least 7 weeks before the wedding, and earlier for destination weddings and busy wedding dates. This leaves time for the design, the venue check and the permissions.
 
 ### How much does a wedding drone show cost?
 Our shows start from ₹4 lakh. The final price depends on the drone count, the custom design, the city and the permissions.

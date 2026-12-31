@@ -2,7 +2,7 @@ import type { FaqEntry } from './site';
 
 /**
  * Extra content for each occasion page. Facts used here come from the site's own pricing and
- * FAQ pages (from ₹4 lakh, 5–10 minutes in the air, book 4–6 weeks ahead, winds up to 8 m/s,
+ * FAQ pages (from ₹4 lakh, 5–10 minutes in the air, call 6 to 7 weeks ahead (red zone 45 days, yellow 15 days, green 48 hours), winds up to 8 m/s,
  * 100 m safety zone, DGCA / Digital Sky, ATC and police permissions handled by FLYBIT).
  */
 
@@ -48,7 +48,7 @@ export const BOOKING_STEPS: { title: string; body: string }[] = [
   },
   {
     title: 'We handle permissions',
-    body: 'We apply for the flight permission on the DGCA Digital Sky platform and coordinate with air traffic control and the local police. Booking 4 to 6 weeks ahead leaves time for this.',
+    body: 'We apply for the flight permission on the DGCA Digital Sky platform and coordinate with air traffic control and the local police. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Call us 6 to 7 weeks before your event and there is time for any of them.',
   },
   {
     title: 'Show night',
@@ -96,7 +96,7 @@ export const OCCASIONS: Record<string, OccasionContent> = {
       { question: 'Can the drones write our names in Hindi or Gujarati?', answer: 'Yes. Names, initials and short messages can be designed in English, Hindi, Gujarati and other scripts, along with symbols such as hearts, rings and kalash.' },
       { question: 'Which wedding function is best for a drone show?', answer: 'Most couples choose the sangeet finale or the reception, when all guests are outdoors after dark. The baraat arrival and the varmala are also popular. The show needs a dark sky, so it is planned after sunset.' },
       { question: 'Is a drone show safe at a crowded wedding?', answer: 'Yes. The drones launch from a marked area at least 100 metres from guests, fly a pre-tested path and carry no explosives. There is no smoke, fire or falling debris.' },
-      { question: 'How early should we book a wedding drone show?', answer: 'Book 4 to 6 weeks before the wedding. Peak wedding dates fill early, and the time is needed for your storyboard and the flight permissions.' },
+      { question: 'How early should we book a wedding drone show?', answer: 'Call us 6 to 7 weeks before the wedding. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Peak wedding dates fill early.' },
     ],
     related: ['drone-show-for-proposing', 'drone-show-for-social-events', 'drone-show-for-birthday'],
   },
@@ -181,7 +181,7 @@ export const OCCASIONS: Record<string, OccasionContent> = {
     faqs: [
       { question: 'Can drones show our product shape?', answer: 'Yes. We design the formation from your product images or 3D files. Simple, bold outlines read best from the ground, and you see a 3D preview before approving.' },
       { question: 'Can a QR code in the sky really be scanned?', answer: 'Yes, when it is large and bright enough. We size the code for your audience’s distance and test it in the preview so phones can read it.' },
-      { question: 'How long before the launch should we book?', answer: 'Book 4 to 6 weeks ahead so there is time for the design, your approvals and the flight permissions.' },
+      { question: 'How long before the launch should we book?', answer: 'Call us 6 to 7 weeks before the launch so there is time for the design, your approvals and the flight permissions. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours.' },
       { question: 'What does a product launch drone show cost?', answer: 'Launch shows start from ₹4 lakh. The drone count, the amount of custom 3D design and the city decide the final price.' },
     ],
     related: ['drone-show-for-corporate', 'drone-show-for-sports-entertainment', 'drone-show-for-social-events'],

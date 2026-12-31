@@ -47,7 +47,7 @@ The show is set to music, often a devotional track that builds into a well-known
 
 ## Planning tips for organisers
 
-- **Book early.** Navratri dates are fixed, and every organiser wants the same nine nights. Booking 6 to 8 weeks ahead gives time for the design and the permissions.
+- **Book early.** Navratri dates are fixed, and every organiser wants the same nine nights. Calling us at least 7 weeks ahead gives time for the design and the permissions.
 - **Plan a launch area.** The drones need a cordoned space away from the crowd, often at one side or behind the ground.
 - **Check the venue's airspace.** Grounds near an airport need extra approval. Share your venue location early and we will check it. Our guide on [drone show permission in India](/blog/drone-show-permission-in-india) explains how this works.
 - **Think about the screen.** If your stage has LED screens, a live feed of the show makes the moment bigger still.

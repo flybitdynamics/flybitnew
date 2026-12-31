@@ -63,7 +63,7 @@ The show is set to music. Patriotic songs work well, and many organisers like a 
 
 ## Planning tips for organisers
 
-- **Book early.** Every Republic Day event falls on the same evening, so available dates go quickly. Booking 4 to 6 weeks ahead leaves time for design and permissions. If you are reading this in December, now is the time to start.
+- **Book early.** Every Republic Day event falls on the same evening, so available dates go quickly. Calling us 6 to 7 weeks ahead leaves time for design and permissions. If you are reading this in December, now is the time to start.
 - **Share your venue location first.** The airspace at your venue decides how simple the approval will be. Our guide to [drone show permission in India](/blog/drone-show-permission-in-india) explains how this works.
 - **Plan a launch area.** The drones need a cordoned space away from the audience, often at one side of the ground or behind the stage.
 - **Think about where people stand.** Guests should face the show, ideally with no tall buildings or trees in their line of sight.

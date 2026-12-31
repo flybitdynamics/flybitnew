@@ -190,4 +190,4 @@ It gives your guests something to film and share, and it gives your team photos 
 Our shows start from ₹4 lakh. The final price depends on the drone count, the custom design, the city and the permissions.
 
 ### How do we book a corporate drone show in India?
-Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event date, city, venue and logo. Please contact us 4 to 6 weeks before the event, so there is time for design and permissions.
+Call or WhatsApp FLYBIT Dynamics on +91 82382 20357 with your event date, city, venue and logo. Please contact us 6 to 7 weeks before the event, so there is time for design and permissions.

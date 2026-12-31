@@ -116,7 +116,7 @@ A company with eight or nine points is worth a call, even if it is not the cheap
 
 ## When should you start asking?
 
-Contact companies as soon as you know your date and venue. For most events, booking 4 to 6 weeks ahead leaves time for the design, the permissions and a venue check. Wedding and festival dates fill earlier.
+Contact companies as soon as you know your date and venue. For most events, 6 to 7 weeks ahead leaves time for the design, the permissions and a venue check. Wedding and festival dates fill earlier.
 
 ## Ask us all 12 questions
 
@@ -134,7 +134,7 @@ It depends on the number of drones, the design, the city and the permissions nee
 
 ### How early should I book a drone show?
 
-Book 4 to 6 weeks before the event. This leaves time for the design, the airspace check, the permissions and a venue visit. For busy wedding and festival dates, start earlier.
+Call 6 to 7 weeks before the event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Calling early also leaves time for the design, the airspace check, the permissions and a venue visit. For busy wedding and festival dates, start earlier.
 
 ### Is permission needed for a drone show in India?
 

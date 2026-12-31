@@ -79,7 +79,7 @@ export default function PrivacyPage() {
           <div className="space-y-4">
             <h2 className="text-gold text-2xl font-cormorant font-light uppercase tracking-wide">4. Third-Party Analytics &amp; Cookies</h2>
             <p>
-              Our website uses basic Google Analytics tracking and cookies to monitor web traffic performance and understand how users interact with our pricing estimators and page sections.
+              Our website uses basic Google Analytics tracking and cookies to monitor web traffic performance and understand how users interact with our pricing estimators and page sections. If you use the zone check on the home page, the place you type is sent to Google Maps, which finds it and shows the map, under the Google privacy policy. When Google Maps is not available, the place is looked up on our own server or with the Photon map search, and the map is loaded from OpenStreetMap. Place names come from OpenStreetMap, Wikidata and GeoNames.
             </p>
           </div>
 

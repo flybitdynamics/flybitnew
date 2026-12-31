@@ -61,7 +61,7 @@ export const INDIA_FAQS: FaqEntry[] = [
   },
   {
     question: 'How early should I book?',
-    answer: 'We recommend 4 to 6 weeks, because some venues are in yellow or red airspace zones and need more time for approval. If your event is sooner, call us and we will tell you what is possible.',
+    answer: 'Call us 6 to 7 weeks before your event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. If your event is sooner, call us and we will tell you what is possible.',
   },
   {
     question: 'How many drones do I need?',

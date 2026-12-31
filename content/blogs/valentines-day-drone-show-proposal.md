@@ -112,7 +112,7 @@ You will want to remember your partner's face as much as the sky. Tell your phot
 
 ## When should you book?
 
-Book 4 to 6 weeks ahead. For 14 February 2027, that means getting in touch between the first days of January and the middle of the month. This leaves time for the storyboard, your changes and the permissions.
+Call us 6 to 7 weeks ahead. For 14 February 2027, that means getting in touch by 31 December. If you are later than that, call anyway: a yellow zone needs 15 days and a green zone 48 hours. This leaves time for the storyboard, your changes and the permissions.
 
 If the 14th is not available, or your venue is full, consider the Friday or Saturday before. The surprise may even be easier to keep, because your partner will not be expecting it.
 

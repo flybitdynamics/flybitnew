@@ -12,7 +12,7 @@ featured: true
 published: true
 ---
 
-**Quick answer:** to plan a wedding drone show, choose one evening function, check that your venue has open sky and a launch area at least 100 metres from guests, and book 4 to 6 weeks ahead. Start the show after dark, when everyone is already outside. Most shows last 5 to 10 minutes and start from ₹4 lakh.
+**Quick answer:** to plan a wedding drone show, choose one evening function, check that your venue has open sky and a launch area at least 100 metres from guests, and call us 6 to 7 weeks before the wedding. Start the show after dark, when everyone is already outside. Most shows last 5 to 10 minutes and start from ₹4 lakh.
 
 The drones are only half of a good wedding show. The other half is planning: the right function, the right spot on the lawn and the right minute in the evening. Get these wrong and your guests are inside at the buffet when your names appear in the sky.
 
@@ -117,13 +117,13 @@ Get the answers in writing. Ours are in our [terms](/terms). It also helps to ke
 
 ## Your week-by-week checklist
 
-**6 weeks before**
+**8 weeks before**
 
 - Choose the function and send the venue's map pin
 - Ask for the airspace check and a written price
 - Tell the venue that you are planning a drone show
 
-**4 to 5 weeks before**
+**7 weeks before**
 
 - Confirm the booking so the permission work can begin
 - Share your names, date, story and song

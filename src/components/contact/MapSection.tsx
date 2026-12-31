@@ -18,7 +18,7 @@ export default function MapSection() {
           </div>
           
           <p className="sec-body text-[0.9rem] text-white/90 leading-[1.95] font-sans">
-            Located in Ahmedabad, our studio is equipped with the latest drone technology and testing facilities. Our operations span pan-India with deployment teams ready within 48 hours. For venues in red or yellow airspace zones, book 4–6 weeks ahead so the permissions can be cleared.
+            Located in Ahmedabad, our studio is equipped with the latest drone technology and testing facilities. Our operations span pan-India with deployment teams ready within 48 hours. Permission takes time, so call us 6 to 7 weeks before your event. A red zone needs 45 days, a yellow zone 15 days and a green zone 48 hours.
           </p>
         </div>
 
@@ -33,7 +33,7 @@ export default function MapSection() {
             style={{ border: 'none' }}
           />
           
-          <div className="map-overlay-card absolute top-8 left-8 bg-[#131313] border border-border/60 rounded-[3px] p-6 max-w-[260px] hidden sm:block">
+          <div className="map-overlay-card absolute top-3 right-3 bg-[#131313] border border-border/60 rounded-[3px] p-6 max-w-[260px] hidden sm:block">
             <h4 className="map-ov-title font-cormorant text-[1.1rem] text-text mb-1.5 font-medium">
               Flybit Dynamics Pvt Ltd
             </h4>

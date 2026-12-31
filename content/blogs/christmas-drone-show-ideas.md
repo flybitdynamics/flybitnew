@@ -20,7 +20,7 @@ Nobody tells the crowd to be quiet. They just are.
 
 That is what a **Christmas drone show** can do. The first Christmas story begins with people looking up at a light in the sky. Two thousand years later, we can invite a whole neighbourhood to look up together again.
 
-**Quick answer:** a Christmas drone show uses 100 to 200 lit drones to draw scenes such as a star, a tree, Santa and a Christmas message in the night sky, timed to music. Most of our shows last 5 to 10 minutes and start from ₹4 lakh. You need open sky, a closed launch area at least 100 metres from the crowd, and 4 to 6 weeks to plan.
+**Quick answer:** a Christmas drone show uses 100 to 200 lit drones to draw scenes such as a star, a tree, Santa and a Christmas message in the night sky, timed to music. Most of our shows last 5 to 10 minutes and start from ₹4 lakh. You need open sky, a closed launch area at least 100 metres from the crowd, and a call to us 6 to 7 weeks before the event.
 
 ## A Christmas story in six scenes
 
@@ -133,7 +133,7 @@ Yes, if there is open sky and a separate launch area at least 100 metres from pe
 
 ### How early should we book a Christmas drone show?
 
-Plan for at least 4 to 6 weeks. For Christmas week it is better to start in September or October, because dates fill up and permissions take time.
+Call us at least 7 weeks before your event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. For Christmas week it is better to start in September or October, because dates fill up and permissions take time.
 
 ### What happens if it rains or there is fog?
 

@@ -80,7 +80,7 @@ export const CITIES: Record<string, CityContent> = {
     faqs: [
       { question: 'How much does a drone show cost in Jaipur?', answer: 'Drone shows in Jaipur start from ₹4 lakh. Drone count, custom design, travel and permissions decide the final price.' },
       { question: 'Can a drone show be done at a Jaipur palace hotel?', answer: 'Often, yes. It depends on open sky above the lawn, a safe launch area and the airspace around the property. We check with the hotel and on the airspace map first.' },
-      { question: 'How early should we book for a Jaipur wedding?', answer: 'Book 4 to 6 weeks ahead, and earlier for peak wedding season dates.' },
+      { question: 'How early should we book for a Jaipur wedding?', answer: 'Call us 6 to 7 weeks before the wedding, and earlier for peak wedding season dates. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours.' },
       { question: 'Do you travel to Jaipur from Ahmedabad?', answer: 'Yes. Our crew and fleet travel to Jaipur and across Rajasthan for each show.' },
     ],
   },
@@ -109,7 +109,7 @@ export const CITIES: Record<string, CityContent> = {
       { question: 'Can drones fly over the lakes in Udaipur?', answer: 'A show can be designed to appear above or beside a lake if the permissions allow it. We plan the launch site on land and check the flight area and approvals for each venue.' },
       { question: 'How much does a drone show in Udaipur cost?', answer: 'Drone shows in Udaipur start from ₹4 lakh. Drone count, design, travel and permissions decide the final price.' },
       { question: 'Is a drone show allowed at a heritage hotel?', answer: 'It depends on the property and the airspace. We confirm with the hotel and apply for the permissions before booking is final.' },
-      { question: 'How early should we book?', answer: 'Book 4 to 6 weeks ahead. Udaipur wedding season dates fill early.' },
+      { question: 'How early should we book?', answer: 'Call us 6 to 7 weeks before your event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Udaipur wedding season dates fill early.' },
     ],
   },
 
@@ -136,7 +136,7 @@ export const CITIES: Record<string, CityContent> = {
       { question: 'Can you do a drone show in Delhi?', answer: 'Yes, at venues outside restricted airspace. Central Delhi and the area around the airport are no-fly zones, so we check each venue before confirming.' },
       { question: 'How much does a drone show cost in Delhi NCR?', answer: 'Drone shows in Delhi NCR start from ₹4 lakh. Drone count, design, travel and permissions decide the final price.' },
       { question: 'Do Gurugram and Noida venues work for drone shows?', answer: 'Many do. It depends on each venue’s distance from the airport and other restricted areas.' },
-      { question: 'How long do permissions take in Delhi?', answer: 'Book 4 to 6 weeks ahead. Venues in sensitive airspace may need more time or may not be possible.' },
+      { question: 'How long do permissions take in Delhi?', answer: 'Most of Delhi is in a red zone, which needs 45 days, so call us at least 7 weeks before your event. Venues in sensitive airspace may need more time or may not be possible.' },
     ],
   },
 
@@ -163,7 +163,7 @@ export const CITIES: Record<string, CityContent> = {
       { question: 'Can you do a drone show in Mumbai city?', answer: 'Some venues are possible, but much of Mumbai is near its airports and needs extra approvals. We check your venue first and suggest nearby alternatives if needed.' },
       { question: 'How much does a drone show cost in Mumbai?', answer: 'Drone shows in Mumbai start from ₹4 lakh. Drone count, design, travel and permissions decide the final price.' },
       { question: 'Are beach weddings in Alibaug possible?', answer: 'Often, yes, with a safe launch area and permission. Wind near the sea is checked on the day; drones fly in winds up to about 8 m/s.' },
-      { question: 'How early should we book?', answer: 'Book 4 to 6 weeks ahead so there is time for design and permissions.' },
+      { question: 'How early should we book?', answer: 'Call us 6 to 7 weeks before your event so there is time for design and permissions. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours.' },
     ],
   },
 };

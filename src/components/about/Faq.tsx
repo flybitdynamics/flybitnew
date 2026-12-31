@@ -35,7 +35,7 @@ export default function Faq() {
     },
     {
       q: "How early should I enquire?",
-      a: "Earlier is always better — it improves planning quality, scheduling flexibility, and allows time for the creative design process. We recommend reaching out at least 4–6 weeks before your event."
+      a: "Earlier is always better — it improves planning quality, scheduling flexibility, and allows time for the creative design process. Please call us 6 to 7 weeks before your event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours."
     },
     {
       q: "What affects pricing?",

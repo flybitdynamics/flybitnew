@@ -11,7 +11,7 @@ featured: false
 published: true
 ---
 
-**Quick answer:** a drone show works best on a company annual day straight after the awards and before dinner, when everyone is together. You need an outdoor venue with open sky and a launch area at least 100 metres from guests. Most shows last 5 to 10 minutes and start from ₹4 lakh. Book 4 to 6 weeks ahead.
+**Quick answer:** a drone show works best on a company annual day straight after the awards and before dinner, when everyone is together. You need an outdoor venue with open sky and a launch area at least 100 metres from guests. Most shows last 5 to 10 minutes and start from ₹4 lakh. Call us 6 to 7 weeks before your event.
 
 An annual day has a lot to fit in: speeches, awards, performances and dinner. By the end, people remember a few moments and forget the rest. This guide is for the HR, admin and events teams who want one of those moments to be in the sky, without making the evening harder to run.
 
@@ -124,7 +124,7 @@ Send us your **date, city, venue and logo** through our [contact page](/contact)
 
 ### How early should we book a drone show for an annual day?
 
-Book 4 to 6 weeks before the event. This leaves time for the design, your approvals and the permissions. If your date is closer, ask anyway, because some venues are simpler to clear than others.
+Call us 6 to 7 weeks before the event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Calling early also leaves time for the design and your approvals. If your date is closer, ask anyway, because some venues are simpler to clear than others.
 
 ### Can employees bring their children?
 

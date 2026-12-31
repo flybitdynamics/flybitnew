@@ -10,6 +10,8 @@ interface BookingModalProps {
   onClose: () => void;
   title: string;
   description: string;
+  /** Fills in the event location, when the visitor already gave it. */
+  initialCity?: string;
   onMouseEnterLink?: () => void;
   onMouseLeaveLink?: () => void;
 }
@@ -19,6 +21,7 @@ export default function BookingModal({
   onClose,
   title,
   description,
+  initialCity = '',
   onMouseEnterLink,
   onMouseLeaveLink,
 }: BookingModalProps) {
@@ -29,7 +32,7 @@ export default function BookingModal({
     phone: '',
     eventType: '',
     date: '',
-    city: '',
+    city: initialCity,
     vision: '',
     budget: '',
     extra_note: ''
@@ -66,7 +69,7 @@ export default function BookingModal({
           phone: '',
           eventType: '',
           date: '',
-          city: '',
+          city: initialCity,
           vision: '',
           budget: '',
           extra_note: ''
@@ -83,7 +86,7 @@ export default function BookingModal({
       }, 300);
       return () => clearTimeout(timer);
     }
-  }, [isOpen]);
+  }, [isOpen, initialCity]);
 
   // Escape closes the popup, Tab stays inside it, and the keyboard returns to where it was afterwards
   useEffect(() => {

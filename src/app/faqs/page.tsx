@@ -55,7 +55,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     category: 'pricing',
     question: "How far in advance should we book?",
-    answer: "We recommend booking 4 to 6 weeks in advance. This ensures sufficient time to obtain local regulatory NOC approvals and design custom 3D animations for weddings or brand launches."
+    answer: "Call us 6 to 7 weeks before your event. A red zone needs 45 days for permission, a yellow zone 15 days, and a green zone 48 hours. Calling early also leaves time to design your 3D animation."
   }
 ];
 
