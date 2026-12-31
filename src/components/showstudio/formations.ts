@@ -227,7 +227,7 @@ const isHindi = (s: string) => /\p{Script=Devanagari}/u.test(s);
 function fontCss(text: string, style: LineStyle, font: FontId): (px: number) => string {
   const css = (FONTS.find((f) => f.id === font) ?? FONTS[0]).css;
   if (style !== 'single' || !isHindi(text)) return css;
-  const own = (font === 'script' ? hindiScript : hindi).style.fontFamily;
+  const own = font === 'script' ? hindiScript : hindi;
   const latin = /\p{Script=Latin}/u.test(text);
   return (px) => {
     const [, families] = css(px).split('px ');

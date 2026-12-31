@@ -1,27 +1,12 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Cormorant_Garamond, DM_Sans } from "next/font/google";
+import { preload } from "react-dom";
+import "./fonts.css";
 import "./globals.css";
 import { REPAIR_FILES } from "@/lib/repairFiles";
 import { SITE_URL, SITE_NAME, TAGLINE, OG_IMAGE, BUSINESS, ORG_ID, BUSINESS_ID, WEBSITE_ID, GOOGLE_PROFILE_URL, jsonLdString } from "@/lib/seo/site";
 
-const bebasNeue = Bebas_Neue({
-  weight: "400",
-  variable: "--font-bebas-neue",
-  subsets: ["latin"],
-});
-
-const cormorantGaramond = Cormorant_Garamond({
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant-garamond",
-  subsets: ["latin"],
-});
-
-const dmSans = DM_Sans({
-  weight: ["300", "400", "500"],
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-});
+// The font files every page needs at once, fetched before the stylesheet asks for them.
+const FONTS_FIRST = ["bebas-neue-latin", "cormorant-garamond-latin", "cormorant-garamond-italic-latin", "dm-sans-latin"];
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -152,10 +137,12 @@ export default function RootLayout({
     ]
   };
 
+  FONTS_FIRST.forEach((name) => preload(`/fonts/${name}-v1.woff2`, { as: "font", type: "font/woff2", crossOrigin: "" }));
+
   return (
     <html
       lang="en-IN"
-      className={`${bebasNeue.variable} ${cormorantGaramond.variable} ${dmSans.variable} scroll-smooth`}
+      className="site-fonts scroll-smooth"
       suppressHydrationWarning
     >
       <head>

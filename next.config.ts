@@ -64,6 +64,11 @@ const nextConfig: NextConfig = {
         headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, s-maxage=2592000' }],
       },
       {
+        // The website's fonts: a changed file gets a new name (v1 to v2).
+        source: '/fonts/:file*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
+      {
         source: '/flybit-dynamics-drone-show-company-profile.pdf',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=86400, s-maxage=86400, stale-while-revalidate=604800' },
