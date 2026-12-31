@@ -42,7 +42,7 @@ function page(title: string, inner: string) {
   body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 16px;
     background: radial-gradient(ellipse at top, #16213f, #02040b 70%); color: #e6eaf5; font: 15px/1.5 system-ui, sans-serif; }
   .card { width: 100%; max-width: 360px; background: #121829; border: 1px solid #26304d; border-radius: 14px; padding: 26px 24px; }
-  .logo { display: block; height: 34px; margin: 0 auto 14px; }
+  .logo { display: block; height: 26px; margin: 0 auto 14px; }
   h1 { font-size: 18px; text-align: center; margin: 0 0 4px; }
   .sub { text-align: center; color: #8b95b3; font-size: 13px; margin: 0 0 18px; }
   label { display: block; font-size: 13px; color: #c5cbe0; margin-bottom: 12px; }
@@ -53,7 +53,7 @@ function page(title: string, inner: string) {
   .err { color: #ff5d6c; font-size: 13px; margin: 0 0 10px; }
 </style></head>
 <body><main class="card">
-  <img class="logo" src="/logo.png" alt="FLYBIT Dynamics">
+  <img class="logo" src="/logo-flybit.png" alt="FLYBIT Dynamics">
   <h1>Drone Formation Studio</h1>
   <p class="sub">Internal tool — sign in to continue</p>
   ${inner}

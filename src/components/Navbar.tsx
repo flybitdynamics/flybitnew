@@ -7,7 +7,7 @@ import HeaderLogo from '@/components/HeaderLogo';
 /** Public company profile (PDF in /public). The file name carries the search words. */
 export const COMPANY_PROFILE_PDF_PATH = '/flybit-dynamics-drone-show-company-profile.pdf';
 /** Link for buttons. Change the date when the PDF changes, so caches fetch the new file at once. */
-export const COMPANY_PROFILE_PDF = `${COMPANY_PROFILE_PDF_PATH}?v=20261222`;
+export const COMPANY_PROFILE_PDF = `${COMPANY_PROFILE_PDF_PATH}?v=20261231`;
 
 function DownloadIcon() {
   return (

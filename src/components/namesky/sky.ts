@@ -361,8 +361,8 @@ export function createSky(canvas: HTMLCanvasElement): Sky {
       lights(g, w, h, 0, true);
       drones = keep;
       const logo = new Image();
-      logo.src = '/logo.png';
-      await logo.decode().then(() => g.drawImage(logo, 60, 54, 210, (210 * logo.height) / logo.width)).catch(() => undefined);
+      logo.src = '/logo-flybit.png';
+      await logo.decode().then(() => g.drawImage(logo, 60, 66, 210, (210 * logo.height) / logo.width)).catch(() => undefined);
       const sans = getComputedStyle(document.body).getPropertyValue('--font-dm-sans').trim() || 'Arial';
       g.font = `400 27px ${sans}, Arial, sans-serif`;
       g.textAlign = 'right';

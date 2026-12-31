@@ -23,8 +23,8 @@
 }
 
 .lockup {
-  --logo-h: 52px;
-  --logo-w: calc(var(--logo-h) * 666 / 276);
+  --logo-h: 39.2px;
+  --logo-w: calc(var(--logo-h) * 666 / 208);
   display: block;
   flex: none;
   width: var(--logo-w);

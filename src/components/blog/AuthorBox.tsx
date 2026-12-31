@@ -12,11 +12,13 @@ interface AuthorBoxProps {
 
 export default function AuthorBox({ author, authorImage, authorBio }: AuthorBoxProps) {
   const isCompany = /flybit/i.test(author);
+  // the company's own picture is the short FLYBIT logo; the full one stays for search engines
+  const picture = !authorImage || authorImage === DEFAULT_LOGO || /\/logo\.(png|avif)$/.test(authorImage) ? '/logo-flybit.png' : authorImage;
   return (
     <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5 p-6 bg-dark-3 border border-border/80 rounded-[3px] mt-12">
       <div className="relative w-16 h-16 rounded-full overflow-hidden shrink-0 border border-gold/30 bg-dark-2">
         <Image
-          src={authorImage || DEFAULT_LOGO}
+          src={picture}
           alt={author}
           fill
           sizes="64px"

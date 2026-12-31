@@ -12,7 +12,7 @@ interface HeaderLogoProps {
 export default function HeaderLogo({ href = '/', priority = true }: HeaderLogoProps) {
   return (
     <Link href={href} className={styles.lockup}>
-      <Image src="/logo.png" alt="FLYBIT Dynamics" width={666} height={276} sizes="200px" priority={priority} className={styles.logo} />
+      <Image src="/logo-flybit.png" alt="FLYBIT Dynamics" width={666} height={208} sizes="200px" priority={priority} className={styles.logo} />
       <span className={styles.tagline}>
         <span>The</span> <span className={styles.show}>Drone Show</span> <span>Company</span>{' '}
       </span>

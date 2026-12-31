@@ -14,7 +14,7 @@ export async function stampPicture(view: HTMLCanvasElement): Promise<Blob> {
   g.fillRect(0, h - 150 * u, w, 150 * u);
 
   const logo = new Image();
-  logo.src = '/logo.png';
+  logo.src = '/logo-flybit.png';
   await logo
     .decode()
     .then(() => {

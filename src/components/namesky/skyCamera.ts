@@ -102,7 +102,7 @@ export function createSkyCamera(canvas: HTMLCanvasElement): SkyCamera {
   let onDrawn: ((now: number) => void) | null = null;
 
   const logo = new Image();
-  logo.src = '/logo.png';
+  logo.src = '/logo-flybit.png';
   const sans = `${getComputedStyle(document.body).getPropertyValue('--font-dm-sans').trim() || 'Arial'}, Arial, sans-serif`;
 
   const onTurn = (e: DeviceOrientationEvent) => {

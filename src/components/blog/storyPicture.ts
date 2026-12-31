@@ -24,7 +24,7 @@ function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): strin
 export async function storyPicture(title: string, image: string): Promise<File> {
   // the site's own image service, so a cover stored elsewhere can also be drawn
   const cover = await load(`/_next/image?url=${encodeURIComponent(image)}&w=1080&q=75`).catch(() => null);
-  const logo = await load('/logo.png');
+  const logo = await load('/logo-flybit.png');
 
   const canvas = document.createElement('canvas');
   canvas.width = W;
@@ -36,7 +36,7 @@ export async function storyPicture(title: string, image: string): Promise<File> 
 
   // Instagram covers the top and bottom of a story with its own buttons
   const logoW = 320;
-  ctx.drawImage(logo, (W - logoW) / 2, 220, logoW, (logoW * logo.naturalHeight) / logo.naturalWidth);
+  ctx.drawImage(logo, (W - logoW) / 2, 236, logoW, (logoW * logo.naturalHeight) / logo.naturalWidth);
 
   if (cover) {
     const fit = Math.min(W / cover.naturalWidth, 600 / cover.naturalHeight);

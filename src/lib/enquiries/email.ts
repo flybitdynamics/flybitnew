@@ -37,7 +37,7 @@ export async function emailEnquiry(enquiry: EnquiryInput): Promise<void> {
     ...(enquiry.email ? { replyTo: enquiry.email } : {}),
     subject: `✦ New Event Inquiry from ${enquiry.name} - ${enquiry.eventType || 'General'} - ${enquiry.city}`,
     html: enquiryHtml(enquiry),
-    attachments: [{ filename: 'logo.png', path: path.join(process.cwd(), 'public', 'logo.png'), cid: 'logo' }],
+    attachments: [{ filename: 'logo.png', path: path.join(process.cwd(), 'public', 'logo-flybit.png'), cid: 'logo' }],
   });
 }
 
@@ -169,7 +169,7 @@ function enquiryHtml(enquiry: EnquiryInput): string {
   <div class="wrapper">
     <div class="container">
       <div class="header">
-        <img src="cid:logo" alt="Flybit Dynamics" style="height: 44px; width: auto; display: block; margin: 0 auto;" />
+        <img src="cid:logo" alt="Flybit Dynamics" style="height: 33px; width: auto; display: block; margin: 0 auto;" />
       </div>
       <div class="content">
         <div class="eyebrow">✦ New Inquiry Details</div>
