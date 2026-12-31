@@ -32,6 +32,10 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
   const pickFirst = useRef(false);
   /** Counts the choices, so a slow answer for an earlier place is ignored. */
   const choice = useRef(0);
+  /** The text of the place that was chosen last: the button then shows its result instead of searching again. */
+  const chosen = useRef('');
+  const box = useRef<HTMLInputElement>(null);
+  const answer = useRef<HTMLUListElement>(null);
 
   useEffect(() => () => { request.current?.abort(); if (timer.current) clearTimeout(timer.current); }, []);
 
@@ -45,7 +49,8 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
     request.current?.abort();
     const isPosition = place.id === 'position';
     const address = isPosition ? `Map position ${place.name}` : [place.name, ...place.detail.split(', ').filter((part) => part && !place.name.includes(part))].join(', ');
-    setQuery(isPosition ? place.name : address);
+    chosen.current = isPosition ? place.name : address;
+    setQuery(chosen.current);
     setOpen(false);
     onUse();
     const mine = ++choice.current;
@@ -104,16 +109,32 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
     setVenue(null);
   };
 
+  /** The button at the end of the box, and the Enter key. */
+  const go = () => {
+    if (!query.trim()) return void box.current?.focus();
+    if (venue && query === chosen.current) {
+      box.current?.blur(); // puts the phone keyboard away
+      return void answer.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    if (places.length) {
+      box.current?.blur();
+      return void pick(places[active]);
+    }
+    if (state === 'loading') pickFirst.current = true;
+    if (state === 'failed' || state === 'idle') { type(query); pickFirst.current = true; }
+    setOpen(true);
+  };
+
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Escape') setOpen(false);
-    if (e.key === 'Enter' && open && !places.length && state === 'loading') pickFirst.current = true;
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      return go();
+    }
     if (!open || !places.length) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
       setActive((n) => (n + (e.key === 'ArrowDown' ? 1 : places.length - 1)) % places.length);
-    } else if (e.key === 'Enter') {
-      e.preventDefault();
-      void pick(places[active]);
     }
   };
 
@@ -136,6 +157,7 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
             <circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" strokeLinecap="round" />
           </svg>
           <input
+            ref={box}
             id="zone-place"
             type="text"
             role="combobox"
@@ -151,13 +173,23 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
             onFocus={() => { onUse(); wakeSearch(); if (places.length && !venue) setOpen(true); }}
             onBlur={() => setOpen(false)}
             onKeyDown={onKeyDown}
-            className="h-14 w-full cursor-text rounded-full border-2 border-transparent bg-white pl-12 pr-14 text-[1rem] text-[#202124] shadow-lg outline-none placeholder:text-[#5f6368] focus:border-gold"
+            className={`h-14 w-full cursor-text rounded-full border-2 border-transparent bg-white pl-12 text-ellipsis text-[1rem] text-[#202124] ${query ? 'pr-[8.2rem] sm:pr-[11.6rem]' : 'pr-[5.6rem] sm:pr-[9rem]'} shadow-lg outline-none placeholder:text-[#5f6368] focus:border-gold`}
           />
           {query && (
-            <button type="button" aria-label="Clear the location" onClick={clear} className="absolute right-1.5 top-1/2 h-11 w-11 -translate-y-1/2 cursor-pointer rounded-full text-[1.5rem] leading-none text-[#5f6368] hover:text-black md:cursor-none">
+            <button type="button" aria-label="Clear the location" onClick={clear} className="absolute right-[5.4rem] top-1/2 h-11 w-10 -translate-y-1/2 sm:right-[8.8rem] cursor-pointer rounded-full text-[1.5rem] leading-none text-[#5f6368] hover:text-black md:cursor-none">
               &times;
             </button>
           )}
+          <button
+            type="button"
+            aria-label="Check the zone"
+            onMouseDown={(e) => e.preventDefault()} // the list of places stays open under the click
+            onClick={go}
+            className="absolute right-1.5 top-1/2 flex h-11 -translate-y-1/2 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full bg-gold px-4 text-[0.95rem] font-semibold text-black transition-colors hover:bg-gold-light md:cursor-none"
+          >
+            <span>Check<span className="max-sm:hidden"> zone</span></span>
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-black stroke-[2.5] max-sm:hidden"><path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          </button>
           {open && (
             <div className="absolute inset-x-0 top-full mt-2 overflow-hidden rounded-[14px] bg-white text-[#202124] shadow-2xl">
               <ul id="zone-places" role="listbox" aria-label="Places">
@@ -199,7 +231,7 @@ export default function ZoneNotice({ onOpenModal, onUse }: ZoneNoticeProps) {
           )}
         </div>
 
-        <ul className="mb-4 grid max-w-[760px] gap-2 font-sans sm:grid-cols-3 sm:gap-3">
+        <ul ref={answer} className="mb-4 grid max-w-[760px] gap-2 font-sans sm:grid-cols-3 sm:gap-3">
           {ZONES.map((z) => {
             const on = zone?.id === z.id;
             return (
