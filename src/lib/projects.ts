@@ -55,17 +55,16 @@ const ALL: Project[] = [
     place: 'Savanna Party Lawn, Ahmedabad',
     text: 'Shankar Mahadevan, Shaan, Bhoomi Trivedi and four more voices sang on stage. Above them, our drones drew Mahadev, Maa Durga, Hanuman ji and Jai Shri Ram in lights.',
     facts: [
-      { value: '130', label: 'Drones' },
       { value: '8,000+', label: 'In the audience' },
       { value: '7', label: 'Singers' },
     ],
     ours: 'FLYBIT, Technology Partner',
     others: 'DreamSetGo and Jio Creative Labs',
-    note: 'We are a drone show company, so the drone show was our part. The rest of the event was managed by DreamSetGo and Jio Creative Labs. Anandam is a Shankar Mahadevan offering, presented by Rediff.',
+    note: 'FLYBIT is a drone show company. We designed and flew the story in the sky, while DreamSetGo and Jio Creative Labs managed the event. Anandam is a Shankar Mahadevan offering, presented by Rediff.',
     seo: {
       title: 'Anandam Drone Show, Ahmedabad | FLYBIT Dynamics',
       description:
-        'Watch the 130-drone show at Anandam in Ahmedabad on 27 December 2026, with Shankar Mahadevan, Shaan and Bhoomi Trivedi. Drone show by FLYBIT Dynamics.',
+        'Watch the drone show at Anandam in Ahmedabad on 27 December 2026, with Shankar Mahadevan, Shaan and Bhoomi Trivedi. Drone show by FLYBIT Dynamics.',
       image: anandam('share.jpg'),
     },
     reels: [
@@ -92,7 +91,7 @@ const ALL: Project[] = [
       },
     ],
     pictures: [
-      { src: anandam('01-cover.webp'), alt: 'Trishul made of 130 drones at Anandam, Ahmedabad, 27 December 2026' },
+      { src: anandam('01-cover.webp'), alt: 'Trishul made of drones at Anandam, Ahmedabad, 27 December 2026' },
       { src: anandam('02-shankar-mahadevan.webp'), alt: 'Mahadev drone formation, with singer Shankar Mahadevan' },
       { src: anandam('03-shaan.webp'), alt: 'Om drone formation, with singer Shaan' },
       { src: anandam('04-durga.webp'), alt: "Lion drone formation, with Maa Durga on the stage screen" },
