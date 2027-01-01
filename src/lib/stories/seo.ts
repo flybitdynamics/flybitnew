@@ -1,7 +1,7 @@
-import { absoluteUrl, ORG_ID, shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, ORG_ID, shareImage, SITE_NAME, SITE_URL } from '@/lib/seo/site';
 import type { ContentStory } from './types';
 import { getCanonicalUrl, getStoryMetaDescription, getStoryMetaTitle } from './utils';
-import { DEFAULT_LOGO, publicAsset } from '@/lib/public-assets';
+import { publicAsset } from '@/lib/public-assets';
 
 export function buildArticleJsonLd(story: ContentStory) {
   const url = getCanonicalUrl(story.slug);
@@ -25,7 +25,7 @@ export function buildArticleJsonLd(story: ContentStory) {
       name: 'FLYBIT Dynamics',
       logo: {
         '@type': 'ImageObject',
-        url: DEFAULT_LOGO,
+        url: `${SITE_URL}/flybit-logo.png`,
       },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
@@ -53,7 +53,7 @@ export function buildVideoJsonLd(story: ContentStory) {
       '@type': 'Organization',
       '@id': ORG_ID,
       name: 'FLYBIT Dynamics',
-      logo: { '@type': 'ImageObject', url: DEFAULT_LOGO },
+      logo: { '@type': 'ImageObject', url: `${SITE_URL}/flybit-logo.png` },
     },
   };
 }

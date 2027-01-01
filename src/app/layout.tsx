@@ -84,7 +84,7 @@ export default function RootLayout({
         "url": SITE_URL,
         "logo": {
           "@type": "ImageObject",
-          "url": `${SITE_URL}/logo.png`
+          "url": `${SITE_URL}/flybit-logo.png`
         },
         "image": OG_IMAGE.url,
         "foundingDate": BUSINESS.foundingDate,
@@ -121,8 +121,8 @@ export default function RootLayout({
         "name": SITE_NAME,
         "slogan": TAGLINE,
         "parentOrganization": { "@id": ORG_ID },
-        "image": [OG_IMAGE.url, `${SITE_URL}/logo.png`],
-        "logo": `${SITE_URL}/logo.png`,
+        "image": [OG_IMAGE.url, `${SITE_URL}/flybit-logo.png`],
+        "logo": `${SITE_URL}/flybit-logo.png`,
         "telephone": BUSINESS.phones[0],
         "email": BUSINESS.email,
         "url": SITE_URL,

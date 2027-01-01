@@ -9,10 +9,10 @@ export const TAGLINE = 'The Drone Show Company';
 
 /** Default share image (1200 × 630 JPEG; WhatsApp, Facebook and LinkedIn all show JPEG). */
 export const OG_IMAGE = {
-  url: `${SITE_URL}/og/flybit-drone-show.jpg`,
+  url: `${SITE_URL}/og/flybit-drone-show-company.jpg`,
   width: 1200,
   height: 630,
-  alt: 'FLYBIT Dynamics drone light show over the night sky in India',
+  alt: 'FLYBIT, The Drone Show Company: drone light show in the night sky in India',
 };
 
 /** Our Google Business Profile on Maps, and the link that opens its "write a review" box. */

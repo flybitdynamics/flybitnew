@@ -1,6 +1,6 @@
-import { absoluteUrl, ORG_ID, shareImage, SITE_NAME } from '@/lib/seo/site';
+import { absoluteUrl, ORG_ID, shareImage, SITE_NAME, SITE_URL } from '@/lib/seo/site';
 import type { BlogPost } from './types';
-import { DEFAULT_BLOG_IMAGE, DEFAULT_LOGO } from '@/lib/public-assets';
+import { DEFAULT_BLOG_IMAGE } from '@/lib/public-assets';
 
 const BASE = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.flybitdynamics.com';
 
@@ -31,7 +31,7 @@ export function buildBlogPostingJsonLd(blog: BlogPost) {
       name: 'FLYBIT Dynamics',
       logo: {
         '@type': 'ImageObject',
-        url: DEFAULT_LOGO,
+        url: `${SITE_URL}/flybit-logo.png`,
       },
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
